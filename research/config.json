@@ -1,0 +1,12 @@
+{
+  "cmd": null,
+  "test_cmd": null,
+  "metric_regex": "RESULT\\s+\\w+=([-+0-9.eE]+)",
+  "direction": "max",
+  "seeds": [0, 1, 2],
+  "timeout_s": 900,
+  "min_effect": null,
+  "frozen": [],
+  "campaign_defaults": {"n_experiments": 6, "hours": 4, "type": "explore"},
+  "compute": {"max_gpus": 0, "max_minutes_per_run": 15, "device": "Apple M3, 8 CPU cores, 24 GB RAM, MPS only (no CUDA)"}
+}

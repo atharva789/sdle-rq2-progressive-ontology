@@ -1,0 +1,5 @@
+# Nightly campaign at 1:13am: 6 experiments, 4h budget. `crontab -e` and adapt paths.
+# cron has a minimal PATH; make sure `claude`, `python3` and `flock` resolve (macOS: `brew install flock`, or use launchd).
+13 1 * * * cd /path/to/repo && PATH=/usr/local/bin:/opt/homebrew/bin:$HOME/.local/bin:$PATH ./research/run_campaign.sh 6 4 >> research/logs/cron.log 2>&1
+# Weekly exploit campaign on Saturday:
+# 13 9 * * 6 cd /path/to/repo && ./research/run_campaign.sh 8 6 exploit >> research/logs/cron.log 2>&1

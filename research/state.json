@@ -1,0 +1,9 @@
+{
+  "phase": "SURVEY",
+  "run": {"active": false, "until": null, "started_at": null, "max_hours": null},
+  "directions": [],
+  "campaign": {"id": 0, "type": null, "budget_experiments": 0, "budget_hours": 0, "question": null, "experiments": [], "done": 0},
+  "best": {"name": null, "mean": null, "commit": null},
+  "recommendation": null,
+  "writeup": {}
+}

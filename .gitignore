@@ -1,0 +1,13 @@
+# research kit: transient state
+research/runs/
+research/logs/
+research/.stop_hook.json
+research/.campaign.lock
+research/STOP
+
+# personal settings and source material (not part of the research record)
+.claude/settings.local.json
+.DS_Store
+tmp/
+*.pdf
+*.rtf
