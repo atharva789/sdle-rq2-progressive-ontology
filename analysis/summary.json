@@ -1,0 +1,483 @@
+{
+ "tier_summary": [
+  {
+   "tier": 1,
+   "n": 5,
+   "gemma3-4b_pct_sat": 100,
+   "gemma3-4b_n_sat": 5,
+   "gemma3-4b_median_min_v": "v3",
+   "gemma3-4b_at_v0": 0,
+   "gemma3-27b_pct_sat": 80,
+   "gemma3-27b_n_sat": 4,
+   "gemma3-27b_median_min_v": "v0",
+   "gemma3-27b_at_v0": 3
+  },
+  {
+   "tier": 2,
+   "n": 5,
+   "gemma3-4b_pct_sat": 60,
+   "gemma3-4b_n_sat": 3,
+   "gemma3-4b_median_min_v": "v2",
+   "gemma3-4b_at_v0": 0,
+   "gemma3-27b_pct_sat": 80,
+   "gemma3-27b_n_sat": 4,
+   "gemma3-27b_median_min_v": "v2",
+   "gemma3-27b_at_v0": 1
+  },
+  {
+   "tier": 3,
+   "n": 5,
+   "gemma3-4b_pct_sat": 40,
+   "gemma3-4b_n_sat": 2,
+   "gemma3-4b_median_min_v": "v2.5",
+   "gemma3-4b_at_v0": 1,
+   "gemma3-27b_pct_sat": 80,
+   "gemma3-27b_n_sat": 4,
+   "gemma3-27b_median_min_v": "v5",
+   "gemma3-27b_at_v0": 1
+  },
+  {
+   "tier": 4,
+   "n": 5,
+   "gemma3-4b_pct_sat": 0,
+   "gemma3-4b_n_sat": 0,
+   "gemma3-4b_median_min_v": "\u2014",
+   "gemma3-4b_at_v0": 0,
+   "gemma3-27b_pct_sat": 80,
+   "gemma3-27b_n_sat": 4,
+   "gemma3-27b_median_min_v": "v2.5",
+   "gemma3-27b_at_v0": 2
+  },
+  {
+   "tier": 5,
+   "n": 5,
+   "gemma3-4b_pct_sat": 40,
+   "gemma3-4b_n_sat": 2,
+   "gemma3-4b_median_min_v": "v2.5",
+   "gemma3-4b_at_v0": 1,
+   "gemma3-27b_pct_sat": 60,
+   "gemma3-27b_n_sat": 3,
+   "gemma3-27b_median_min_v": "v5",
+   "gemma3-27b_at_v0": 0
+  }
+ ],
+ "curve_pct": {
+  "gemma3-4b": [
+   8.0,
+   16.0,
+   24.0,
+   36.0,
+   36.0,
+   48.0
+  ],
+  "gemma3-27b": [
+   28.0,
+   32.0,
+   32.0,
+   36.0,
+   36.0,
+   76.0
+  ]
+ },
+ "marginal": [
+  {
+   "model": "gemma3-4b",
+   "version": "v0",
+   "layer_added": "none",
+   "cqs_attempted": 25,
+   "newly_satisfied": 2,
+   "hit_rate_pct": 8.0,
+   "mean_prompt_tokens": 119
+  },
+  {
+   "model": "gemma3-4b",
+   "version": "v1",
+   "layer_added": "L0 vocabulary",
+   "cqs_attempted": 23,
+   "newly_satisfied": 2,
+   "hit_rate_pct": 8.7,
+   "mean_prompt_tokens": 3562
+  },
+  {
+   "model": "gemma3-4b",
+   "version": "v2",
+   "layer_added": "L1 taxonomy",
+   "cqs_attempted": 21,
+   "newly_satisfied": 2,
+   "hit_rate_pct": 9.5,
+   "mean_prompt_tokens": 4827
+  },
+  {
+   "model": "gemma3-4b",
+   "version": "v3",
+   "layer_added": "L2 properties",
+   "cqs_attempted": 19,
+   "newly_satisfied": 3,
+   "hit_rate_pct": 15.8,
+   "mean_prompt_tokens": 7092
+  },
+  {
+   "model": "gemma3-4b",
+   "version": "v4",
+   "layer_added": "L3 axioms",
+   "cqs_attempted": 16,
+   "newly_satisfied": 0,
+   "hit_rate_pct": 0.0,
+   "mean_prompt_tokens": 8454
+  },
+  {
+   "model": "gemma3-4b",
+   "version": "v5",
+   "layer_added": "L4 instances",
+   "cqs_attempted": 16,
+   "newly_satisfied": 3,
+   "hit_rate_pct": 18.8,
+   "mean_prompt_tokens": 12506
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v0",
+   "layer_added": "none",
+   "cqs_attempted": 25,
+   "newly_satisfied": 7,
+   "hit_rate_pct": 28.0,
+   "mean_prompt_tokens": 119
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v1",
+   "layer_added": "L0 vocabulary",
+   "cqs_attempted": 18,
+   "newly_satisfied": 1,
+   "hit_rate_pct": 5.6,
+   "mean_prompt_tokens": 3565
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v2",
+   "layer_added": "L1 taxonomy",
+   "cqs_attempted": 17,
+   "newly_satisfied": 0,
+   "hit_rate_pct": 0.0,
+   "mean_prompt_tokens": 4827
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v3",
+   "layer_added": "L2 properties",
+   "cqs_attempted": 17,
+   "newly_satisfied": 1,
+   "hit_rate_pct": 5.9,
+   "mean_prompt_tokens": 7092
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v4",
+   "layer_added": "L3 axioms",
+   "cqs_attempted": 16,
+   "newly_satisfied": 0,
+   "hit_rate_pct": 0.0,
+   "mean_prompt_tokens": 8452
+  },
+  {
+   "model": "gemma3-27b",
+   "version": "v5",
+   "layer_added": "L4 instances",
+   "cqs_attempted": 16,
+   "newly_satisfied": 10,
+   "hit_rate_pct": 62.5,
+   "mean_prompt_tokens": 12504
+  }
+ ],
+ "latency": [
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v0",
+   "n": 25,
+   "median_latency_s": 2.11,
+   "mean_prompt_tokens": 119.04
+  },
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v1",
+   "n": 18,
+   "median_latency_s": 3.51,
+   "mean_prompt_tokens": 3564.78
+  },
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v2",
+   "n": 17,
+   "median_latency_s": 3.99,
+   "mean_prompt_tokens": 4827.41
+  },
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v3",
+   "n": 17,
+   "median_latency_s": 6.31,
+   "mean_prompt_tokens": 7092.41
+  },
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v4",
+   "n": 16,
+   "median_latency_s": 3.92,
+   "mean_prompt_tokens": 8452.5
+  },
+  {
+   "model": "gemma3-27b",
+   "ontology_version": "v5",
+   "n": 16,
+   "median_latency_s": 4.89,
+   "mean_prompt_tokens": 12504.5
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v0",
+   "n": 25,
+   "median_latency_s": 3.27,
+   "mean_prompt_tokens": 119.04
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v1",
+   "n": 23,
+   "median_latency_s": 6.09,
+   "mean_prompt_tokens": 3561.78
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v2",
+   "n": 21,
+   "median_latency_s": 8.44,
+   "mean_prompt_tokens": 4826.62
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v3",
+   "n": 19,
+   "median_latency_s": 10.76,
+   "mean_prompt_tokens": 7091.89
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v4",
+   "n": 16,
+   "median_latency_s": 3.77,
+   "mean_prompt_tokens": 8453.94
+  },
+  {
+   "model": "gemma3-4b",
+   "ontology_version": "v5",
+   "n": 16,
+   "median_latency_s": 8.18,
+   "mean_prompt_tokens": 12505.94
+  }
+ ],
+ "latency_total_s": {
+  "gemma3-27b": 613.0,
+  "gemma3-4b": 967.8
+ },
+ "answer_chars_median": {
+  "gemma3-27b": 304.0,
+  "gemma3-4b": 265.0
+ },
+ "judge": {
+  "rows_judged": 40,
+  "rows_rule_plus_judge": 32,
+  "rows_judge_only": 8,
+  "disagreements": 1,
+  "disagreement_detail": [
+   {
+    "model": "gemma3-27b",
+    "cq_id": "CQ-T5-02",
+    "ontology_version": "v0",
+    "notes": "rule/judge disagree (rule=False judge=2); final_line=45 s"
+   }
+  ]
+ },
+ "regressions": {
+  "n_rows": 3,
+  "n_model_cq": 2,
+  "by_model": {
+   "gemma3-4b": 3
+  }
+ },
+ "score_dist": {
+  "gemma3-27b": {
+   "0": 88,
+   "1": 2,
+   "2": 19
+  },
+  "gemma3-4b": {
+   "0": 101,
+   "1": 7,
+   "2": 12
+  }
+ },
+ "never": {
+  "gemma3-4b": [
+   "CQ-T2-01",
+   "CQ-T2-02",
+   "CQ-T3-01",
+   "CQ-T3-03",
+   "CQ-T3-05",
+   "CQ-T4-01",
+   "CQ-T4-02",
+   "CQ-T4-03",
+   "CQ-T4-04",
+   "CQ-T4-05",
+   "CQ-T5-01",
+   "CQ-T5-02",
+   "CQ-T5-03"
+  ],
+  "gemma3-27b": [
+   "CQ-T1-03",
+   "CQ-T2-03",
+   "CQ-T3-05",
+   "CQ-T4-03",
+   "CQ-T5-03",
+   "CQ-T5-05"
+  ]
+ },
+ "both_never": [
+  "CQ-T3-05",
+  "CQ-T4-03",
+  "CQ-T5-03"
+ ],
+ "vs_design": {
+  "gemma3-4b": {
+   "never": 13,
+   "at designed": 7,
+   "before designed": 4,
+   "after designed": 1
+  },
+  "gemma3-27b": {
+   "at designed": 11,
+   "before designed": 8,
+   "never": 6
+  }
+ },
+ "before_design": {
+  "gemma3-4b": [
+   {
+    "cq_id": "CQ-T1-04",
+    "gemma3-4b": "v3",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T2-05",
+    "gemma3-4b": "v2",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T3-02",
+    "gemma3-4b": "v0",
+    "designed_min_version": "v5"
+   },
+   {
+    "cq_id": "CQ-T5-04",
+    "gemma3-4b": "v0",
+    "designed_min_version": "v5"
+   }
+  ],
+  "gemma3-27b": [
+   {
+    "cq_id": "CQ-T1-01",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v1"
+   },
+   {
+    "cq_id": "CQ-T1-02",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v1"
+   },
+   {
+    "cq_id": "CQ-T1-04",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T2-01",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v5"
+   },
+   {
+    "cq_id": "CQ-T2-05",
+    "gemma3-27b": "v1",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T3-01",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T4-01",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v4"
+   },
+   {
+    "cq_id": "CQ-T4-05",
+    "gemma3-27b": "v0",
+    "designed_min_version": "v5"
+   }
+  ]
+ },
+ "no_final_line": {
+  "gemma3-27b": 7,
+  "gemma3-4b": 14
+ },
+ "attempts": {
+  "gemma3-27b": 109,
+  "gemma3-4b": 120
+ },
+ "no_final_line_lenient": {
+  "rows": 21,
+  "would_pass": [
+   {
+    "model": "gemma3-27b",
+    "cq_id": "CQ-T1-03",
+    "version": "v2",
+    "judge_required": false
+   },
+   {
+    "model": "gemma3-27b",
+    "cq_id": "CQ-T1-03",
+    "version": "v3",
+    "judge_required": false
+   },
+   {
+    "model": "gemma3-27b",
+    "cq_id": "CQ-T1-03",
+    "version": "v4",
+    "judge_required": false
+   },
+   {
+    "model": "gemma3-27b",
+    "cq_id": "CQ-T1-03",
+    "version": "v5",
+    "judge_required": false
+   },
+   {
+    "model": "gemma3-4b",
+    "cq_id": "CQ-T1-03",
+    "version": "v2",
+    "judge_required": false
+   },
+   {
+    "model": "gemma3-4b",
+    "cq_id": "CQ-T2-01",
+    "version": "v3",
+    "judge_required": false
+   }
+  ]
+ },
+ "pilot_overlap": {
+  "pilot_rows": 6,
+  "overlap": 6,
+  "identical_answers": 6,
+  "same_score": 6
+ }
+}

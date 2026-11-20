@@ -1,0 +1,24 @@
+"run_id","timestamp_et","model","model_tag","cq_id","cq_tier","cq_text","ontology_version","ontology_hash","layers_loaded","prompt_tokens","num_ctx","answer","score_0_2","satisfied","judge","judge_rationale","latency_s","temperature","seed","hpc_job_id","notes"
+"pilot1","2026-11-20T02:05:15-05:00","gemma3-4b","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-01","1","In synchrotron beamline optics, what does the abbreviation CRL stand for?","v0","e3b0c44298fc1c14","none","99","16384","CRL stands for Convergent Region Lens. It’s a lens used to focus the synchrotron radiation beam.
+
+FINAL ANSWER: Convergent Region Lens","0","FALSE","rule","auto_check entities: fail","4.45","0","20261119","4296884","final_line=Convergent Region Lens"
+"pilot1","2026-11-20T02:05:20-05:00","gemma3-4b","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-01","1","In synchrotron beamline optics, what does the abbreviation CRL stand for?","v1","df32670b27f92c70","L0","3542","16384","CRL stands for Compound Refractive Lens.
+FINAL ANSWER: Compound Refractive Lens","2","TRUE","rule","auto_check entities: pass","5.1","0","20261119","4296884","final_line=Compound Refractive Lens"
+"pilot1","2026-11-20T02:05:15-05:00","gemma3-27b","hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M","CQ-T1-01","1","In synchrotron beamline optics, what does the abbreviation CRL stand for?","v0","e3b0c44298fc1c14","none","99","16384","Compound Refractive Lens.
+
+FINAL ANSWER: Compound Refractive Lens","2","TRUE","rule","auto_check entities: pass","21.4","0","20261119","4296885","final_line=Compound Refractive Lens"
+"pilot1","2026-11-20T02:05:37-05:00","gemma3-27b","hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M","CQ-T1-02","1","In X-ray diffraction, what is meant by the d-spacing?","v0","e3b0c44298fc1c14","none","100","16384","d-spacing refers to the interplanar spacing between atomic planes in a crystal lattice. It’s the distance a set of parallel planes within the crystal are apart. Bragg's Law (nλ = 2dsinθ) relates d-spacing to the wavelength of the X-rays (λ) and the angle of incidence (θ) that produces constructive interference.
+
+FINAL ANSWER: Interplanar spacing","2","TRUE","mistral-small3.2:24b","The answer correctly defines d-spacing as the distance between adjacent parallel lattice planes.","2.46","0","20261119","4296885","final_line=Interplanar spacing"
+"pilot1","2026-11-20T02:05:25-05:00","gemma3-4b","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-02","1","In X-ray diffraction, what is meant by the d-spacing?","v0","e3b0c44298fc1c14","none","100","16384","The d-spacing in X-ray diffraction refers to the distance between adjacent planes of atoms in a crystal lattice. It’s inversely proportional to the wavelength of the X-rays and the angle of incidence (θ) measured from the diffraction maxima.
+
+d = 2π/λ * sin(θ)
+
+Where:
+*   d = d-spacing
+*   λ = X-ray wavelength
+*   θ = Bragg angle
+
+FINAL ANSWER: d-spacing (pm)","1","FALSE","mistral-small3.2:24b","The answer mentions the distance between adjacent planes but also includes a definition by quoting Bragg's law.","2.44","0","20261119","4296884","final_line=d-spacing (pm)"
+"pilot1","2026-11-20T02:05:44-05:00","gemma3-4b","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-02","1","In X-ray diffraction, what is meant by the d-spacing?","v1","df32670b27f92c70","L0","3543","16384","D-spacing is the perpendicular distance between adjacent parallel lattice planes of one family. It is a fundamental parameter in determining diffraction conditions.
+FINAL ANSWER: interplanar spacing","2","TRUE","mistral-small3.2:24b","The answer correctly identifies d-spacing as the perpendicular distance between adjacent parallel lattice planes.","5.44","0","20261119","4296884","final_line=interplanar spacing"

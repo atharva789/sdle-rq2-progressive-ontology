@@ -1,0 +1,13 @@
+model,version,layer_added,cqs_attempted,newly_satisfied,hit_rate_pct,mean_prompt_tokens
+gemma3-4b,v0,none,25,2,8.0,119
+gemma3-4b,v1,L0 vocabulary,23,2,8.7,3562
+gemma3-4b,v2,L1 taxonomy,21,2,9.5,4827
+gemma3-4b,v3,L2 properties,19,3,15.8,7092
+gemma3-4b,v4,L3 axioms,16,0,0.0,8454
+gemma3-4b,v5,L4 instances,16,3,18.8,12506
+gemma3-27b,v0,none,25,7,28.0,119
+gemma3-27b,v1,L0 vocabulary,18,1,5.6,3565
+gemma3-27b,v2,L1 taxonomy,17,0,0.0,4827
+gemma3-27b,v3,L2 properties,17,1,5.9,7092
+gemma3-27b,v4,L3 axioms,16,0,0.0,8452
+gemma3-27b,v5,L4 instances,16,10,62.5,12504

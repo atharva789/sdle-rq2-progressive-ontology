@@ -1,0 +1,115 @@
+model,cq_id,version,score,final_answer,gold
+gemma3-4b,CQ-T2-01,v0,0,Rotating mirror,A wiggler (an insertion device).
+gemma3-4b,CQ-T2-01,v1,0,Undulator,A wiggler (an insertion device).
+gemma3-4b,CQ-T2-01,v2,0,Undulator,A wiggler (an insertion device).
+gemma3-4b,CQ-T2-01,v3,0,(no FINAL ANSWER line),A wiggler (an insertion device).
+gemma3-4b,CQ-T2-01,v4,0,Undulator,A wiggler (an insertion device).
+gemma3-4b,CQ-T2-01,v5,0,(no FINAL ANSWER line),A wiggler (an insertion device).
+gemma3-4b,CQ-T2-02,v0,0,Clockwise,sav
+gemma3-4b,CQ-T2-02,v1,0,Z,sav
+gemma3-4b,CQ-T2-02,v2,0,UNKNOWN,sav
+gemma3-4b,CQ-T2-02,v3,0,ZSTAGE,sav
+gemma3-4b,CQ-T2-02,v4,0,Z,sav
+gemma3-4b,CQ-T2-02,v5,0,samz,sav
+gemma3-4b,CQ-T3-01,v0,0,4.00 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-01,v1,0,30000 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-01,v2,0,0.0499 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-01,v3,0,0.6626 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-01,v4,0,1.2398 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-01,v5,0,1.7200 Å,0.4133 Å (lambda = 12.398 / 30.0).
+gemma3-4b,CQ-T3-03,v0,0,0.897 Å,0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-03,v1,0,4.81 Å,0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-03,v2,0,(no FINAL ANSWER line),0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-03,v3,0,0.0193 Å,0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-03,v4,0,1.5406 Å,0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-03,v5,0,6.0000,0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0).
+gemma3-4b,CQ-T3-05,v0,0,"Diamond Beamline I09, FLASH Beamline D21, ESRF beamline X beamline 13, GL22, GL30","P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T3-05,v1,0,"HybridPixelDetector, StripDetector, FlatPanelDetector, CCDDetector, MultiAnalyserDetector","P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T3-05,v2,0,(no FINAL ANSWER line),"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T3-05,v3,0,"HybridPixelDetector, FlatPanelDetector, CCDDetector, StripDetector","P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T3-05,v4,0,Beamline,"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T3-05,v5,0,"P02, P07, I09","P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-4b,CQ-T4-01,v0,0,90.0 °,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-01,v1,0,22.9 °,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-01,v2,0,138.2,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-01,v3,0,0.01042,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-01,v4,0,34.34,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-01,v5,0,18.43,2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg).
+gemma3-4b,CQ-T4-02,v0,0,UNKNOWN,"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-02,v1,0,0.284 °,"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-02,v2,0,0.284 °,"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-02,v3,0,2.0,"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-02,v4,0,51.6,"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-02,v5,0,(no FINAL ANSWER line),"2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+gemma3-4b,CQ-T4-03,v0,0,"Fixed-angle powder diffractometers, Rotating-anode powder diffractometers, Grazing-incidence powder diffractometers","P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-03,v1,0,PowderDiffraction,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-03,v2,0,Beamline,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-03,v3,0,Beamline,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-03,v4,0,(no FINAL ANSWER line),"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-03,v5,0,"P02, P07, XRD1","P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-4b,CQ-T4-04,v0,0,"Diamond Beamlines (I09, I13), Advanced Photon Source high-energy beamlines (X beamlines)","P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-04,v1,0,UNKNOWN,"P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-04,v2,0,UNKNOWN,"P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-04,v3,0,"Beamline,HighResolutionPowderDiffraction","P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-04,v4,0,Beamline,"P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-04,v5,0,(no FINAL ANSWER line),"P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+gemma3-4b,CQ-T4-05,v0,0,6.125 °,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T4-05,v1,0,0.28,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T4-05,v2,0,0.00049 deg,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T4-05,v3,0,8.27,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T4-05,v4,0,14.48,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T4-05,v5,0,87.48,"theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+gemma3-4b,CQ-T5-01,v0,0,"Diamond beamlines (I07, I08), SESSS beamlines (I06) with heated sample holders and temperature controllers","P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-01,v1,0,PowderDiffraction,"P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-01,v2,0,"GrazingIncidenceDiffraction, HotAirBlower","P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-01,v3,0,"Beamline :GIXRD, sampleEnvironment :Furnace","P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-01,v4,0,"PowderDiffractometer, Furnace","P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-01,v5,0,P07,"P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+gemma3-4b,CQ-T5-02,v0,0,15 minutes,"Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-02,v1,0,UNKNOWN,"Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-02,v2,1,"B04, Hot-AirBlower, <8 minutes>","Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-02,v3,0,NO,"Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-02,v4,0,UNKNOWN,"Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-02,v5,1,45 minutes,"Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500"
+gemma3-4b,CQ-T5-03,v0,0,"P07 (1.66e8 1/Å), P02 (4.18e7 1/Å)","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-4b,CQ-T5-03,v1,0,"P07: 188 μm⁻¹, P02: 125 μm⁻¹","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-4b,CQ-T5-03,v2,0,"P07: 0.363 Å⁻, P02: 0.159 Å⁻","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-4b,CQ-T5-03,v3,0,"P07: 0.0004 Å, P02: 0.00041 Å","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-4b,CQ-T5-03,v4,0,"P07: 1.667 Å, P02: 1.314 Å","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-4b,CQ-T5-03,v5,0,"Beamline P07: Qmax = 2.177 1/Å, meets requirement. Beamline P02: Qmax = 103.3 1/Å, meets requirement.","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T1-03,v0,0,Monochromator,CrystalMonochromator.
+gemma3-27b,CQ-T1-03,v1,0,(no FINAL ANSWER line),CrystalMonochromator.
+gemma3-27b,CQ-T1-03,v2,0,(no FINAL ANSWER line),CrystalMonochromator.
+gemma3-27b,CQ-T1-03,v3,0,(no FINAL ANSWER line),CrystalMonochromator.
+gemma3-27b,CQ-T1-03,v4,0,(no FINAL ANSWER line),CrystalMonochromator.
+gemma3-27b,CQ-T1-03,v5,0,(no FINAL ANSWER line),CrystalMonochromator.
+gemma3-27b,CQ-T2-03,v0,0,"DoubleCrystalMonochromator, FlatCrystalMonochromator, GratingMonochromator, HighHeatLoadMonochromator, LaueDiffractionMonochromator, MultilayerMonochromator, RotatingCrystalMonochromator, SiCrystalMon","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T2-03,v1,0,"DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T2-03,v2,0,"DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T2-03,v3,0,"DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T2-03,v4,0,"DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T2-03,v5,0,"DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator","CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+gemma3-27b,CQ-T3-05,v0,0,"BL1101, BL1106, BL1202, BL1212, BL1301, BL1303, BL1401, BL1403, BL1407, BL1601, BL1602, BL1701, BL1702, BL1703, BL1704, BL1901, BL1902, BL2001, BL2002, BL2101, BL2201, BL2301, BL2401, BL2501, BL2601, ","P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T3-05,v1,0,beamline,"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T3-05,v2,0,UNKNOWN,"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T3-05,v3,0,UNKNOWN,"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T3-05,v4,0,UNKNOWN,"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T3-05,v5,0,(no FINAL ANSWER line),"P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+gemma3-27b,CQ-T4-03,v0,0,UNKNOWN,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T4-03,v1,0,beamline,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T4-03,v2,0,UNKNOWN,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T4-03,v3,0,UNKNOWN,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T4-03,v4,0,UNKNOWN,"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T4-03,v5,0,(no FINAL ANSWER line),"P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I1"
+gemma3-27b,CQ-T5-03,v0,0,"P07: 605.8 Å⁻¹, P02: 501.4 Å⁻¹","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-03,v1,0,"P07: 1012.99 Å^-1, P02: 303.86 Å^-1","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-03,v2,0,UNKNOWN,"Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-03,v3,0,"P07: 60.85 Å⁻¹, P02: 99.63 Å⁻¹","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-03,v4,0,"P07: 61.34 1/Å (meets requirement), P02: 28.22 1/Å (meets requirement)","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-03,v5,1,"P07 does not meet the requirement, P02 meets the requirement","Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg"
+gemma3-27b,CQ-T5-05,v0,0,275.2 mm,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "
+gemma3-27b,CQ-T5-05,v1,0,292 mm,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "
+gemma3-27b,CQ-T5-05,v2,0,UNKNOWN,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "
+gemma3-27b,CQ-T5-05,v3,0,UNKNOWN,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "
+gemma3-27b,CQ-T5-05,v4,0,UNKNOWN,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "
+gemma3-27b,CQ-T5-05,v5,0,UNKNOWN,"About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r "

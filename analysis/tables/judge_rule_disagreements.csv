@@ -1,0 +1,2 @@
+model,cq_id,ontology_version,score_0_2,satisfied,judge,notes,judge_rationale
+gemma3-27b,CQ-T5-02,v0,0,False,rule+mistral-small3.2:24b,rule/judge disagree (rule=False judge=2); final_line=45 s,The answer correctly identifies a heating device and provides the correct time to heat the sample.

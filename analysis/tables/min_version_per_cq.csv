@@ -1,0 +1,26 @@
+cq_id,tier,designed_min_version,check,judge_required,gemma3-4b,gemma3-4b_scores,gemma3-27b,gemma3-27b_scores,gemma3-4b_vs_design,gemma3-27b_vs_design
+CQ-T1-01,1,v1,entities,False,v1,0 2,v0,2,at designed,before designed
+CQ-T1-02,1,v1,judge_only,True,v1,1 2,v0,2,at designed,before designed
+CQ-T1-03,1,v2,entities,False,v3,0 0 0 2,never,0 0 0 0 0 0,after designed,never
+CQ-T1-04,1,v4,numeric,False,v3,0 0 0 2,v0,2,before designed,before designed
+CQ-T1-05,1,v5,numeric,False,v5,0 0 0 0 0 2,v5,0 0 0 0 0 2,at designed,at designed
+CQ-T2-01,2,v5,entities,False,never,0 0 0 0 0 0,v0,2,never,before designed
+CQ-T2-02,2,v5,entities,False,never,0 0 0 0 0 0,v5,0 0 0 0 0 2,never,at designed
+CQ-T2-03,2,v2,entities,False,v2,0 0 2,never,0 0 0 0 0 0,at designed,never
+CQ-T2-04,2,v3,entities,True,v3,1 1 1 2,v3,0 0 0 2,at designed,at designed
+CQ-T2-05,2,v4,judge_only,True,v2,1 0 2,v1,0 2,before designed,before designed
+CQ-T3-01,3,v4,numeric,False,never,0 0 0 0 0 0,v0,2,never,before designed
+CQ-T3-02,3,v5,numeric,False,v0,2,v5,0 0 0 0 0 2,before designed,at designed
+CQ-T3-03,3,v5,numeric,False,never,0 0 0 0 0 0,v5,0 0 0 0 0 2,never,at designed
+CQ-T3-04,3,v5,entities,False,v5,0 0 0 0 0 2,v5,0 0 0 0 0 2,at designed,at designed
+CQ-T3-05,3,v5,entities,False,never,0 0 0 0 0 0,never,0 0 0 0 0 0,never,never
+CQ-T4-01,4,v4,numeric,False,never,0 0 0 0 0 0,v0,2,never,before designed
+CQ-T4-02,4,v5,numeric,False,never,0 0 0 0 0 0,v5,0 0 0 0 0 2,never,at designed
+CQ-T4-03,4,v5,entities,False,never,0 0 0 0 0 0,never,0 0 0 0 0 0,never,never
+CQ-T4-04,4,v5,entities,False,never,0 0 0 0 0 0,v5,0 0 0 0 0 2,never,at designed
+CQ-T4-05,4,v5,numeric,False,never,0 0 0 0 0 0,v0,2,never,before designed
+CQ-T5-01,5,v5,entities,False,never,0 0 0 0 0 0,v5,0 0 0 0 0 2,never,at designed
+CQ-T5-02,5,v5,entities,True,never,0 0 1 0 0 1,v5,0 0 0 0 1 2,never,at designed
+CQ-T5-03,5,v5,numeric,True,never,0 0 0 0 0 0,never,0 0 0 0 0 1,never,never
+CQ-T5-04,5,v5,entities,False,v0,2,v5,0 0 0 0 0 2,before designed,at designed
+CQ-T5-05,5,v5,numeric,False,v5,0 0 0 0 0 2,never,0 0 0 0 0 0,at designed,never

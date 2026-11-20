@@ -36,5 +36,7 @@ Thumbs.db
 *.swp
 *~
 
-# Run outputs (copied back to the box separately)
-results/
+# Run outputs: ignored by default; finished runs are un-ignored explicitly
+results/*
+!results/rq2-20261120/
+!results/pilot1/

@@ -1,0 +1,22 @@
+model,cq_id,version,last_line,would_pass_rule,judge_required
+gemma3-27b,CQ-T1-03,v1,Monochromator.,False,False
+gemma3-27b,CQ-T1-03,v2,CrystalMonochromator.,True,False
+gemma3-27b,CQ-T1-03,v3,CrystalMonochromator.,True,False
+gemma3-27b,CQ-T1-03,v4,CrystalMonochromator,True,False
+gemma3-27b,CQ-T1-03,v5,CrystalMonochromator,True,False
+gemma3-4b,CQ-T1-03,v1,:DoubleCrystalMonochromator,False,False
+gemma3-4b,CQ-T1-03,v2,LaueMonochromator a owl:Class ; rdfs:subClassOf :CrystalMonochromator .,True,False
+gemma3-4b,CQ-T2-01,v3,:Wiggler,True,False
+gemma3-4b,CQ-T2-01,v5,:I15_U a :Undulator,False,False
+gemma3-4b,CQ-T2-03,v1,"Double-Crystal Monochromator, Multilayer Monochromator, Laue Monochromator",False,False
+gemma3-27b,CQ-T3-05,v5,"P02, P07, I09.",False,False
+gemma3-27b,CQ-T4-03,v5,"P02, P07, B04.",False,False
+gemma3-4b,CQ-T3-03,v2,UNKNOWN,False,False
+gemma3-4b,CQ-T3-04,v1,Hybrid Pixel Detector,False,False
+gemma3-4b,CQ-T3-04,v3,HybridPixelDetector,False,False
+gemma3-4b,CQ-T3-05,v2,":HybridPixelDetector, :FlatPanelDetector, :CCDDetector, :StripDetector, :MultiAnalyserDetector",False,False
+gemma3-4b,CQ-T4-02,v5,2theta = 23.07 deg.,False,False
+gemma3-4b,CQ-T4-03,v4,":PowderDiffraction, :HighResolutionPowderDiffraction",False,False
+gemma3-4b,CQ-T4-04,v5,"P07, I15",False,False
+gemma3-4b,CQ-T5-05,v2,The question asks for the largest sample-to-detector distance.  This is not,False,False
+gemma3-4b,CQ-T5-05,v4,Let's reconsider the problem. We are given d = 1.50 Å and lambda = 12.0 keV. We want to find the maximum sample-to-detec,False,False

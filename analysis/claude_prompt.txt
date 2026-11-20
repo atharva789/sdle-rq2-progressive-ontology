@@ -1,0 +1,9 @@
+You are reviewing the results of an overnight LLM experiment (RQ2: progressive ontology loading). The full context (setup, CQ list, computed tables, analyst notes from reading answers, ontology design excerpt) follows below. Use ONLY these numbers; do not invent data. Do not use tools; answer directly in Markdown.
+
+Produce, concisely (max ~900 words):
+1. **Observations** — the 6-8 most interesting, non-obvious observations, each citing the specific numbers/CQ ids that support it.
+2. **Testable hypotheses** — 5-7 hypotheses, each with: the prediction, the concrete experiment that would test it (what to vary, what to hold fixed, N), and what result would falsify it.
+3. **Threats to validity** — at least: single seed / temperature 0, Q4_K_M quantization, LLM judge reliability, 25 CQs / 5 per tier (small N), adaptive stop-at-first-success protocol, FINAL ANSWER format scoring, fictional-name collisions with real beamlines, the ontology author also wrote the CQs and gold answers. Rate each high/medium/low and say how to mitigate.
+4. **Recommended next run** — one paragraph.
+
+---

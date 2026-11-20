@@ -1,0 +1,72 @@
+{
+ "run_id": "rq2-20261120",
+ "started_et": "2026-11-20T02:06:58-05:00",
+ "argv": [
+  "client/run_rq2.py",
+  "--url",
+  "http://gput063:63262",
+  "--model-tag",
+  "hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M",
+  "--model-name",
+  "gemma3-27b",
+  "--judge-url",
+  "http://gput063:63262",
+  "--judge-model",
+  "mistral-small3.2:24b",
+  "--inputs",
+  "inputs/run_inputs.json",
+  "--out-dir",
+  "/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/sdle-rq2/results/rq2-20261120",
+  "--run-id",
+  "rq2-20261120",
+  "--num-ctx",
+  "16384",
+  "--max-version",
+  "v5",
+  "--deadline",
+  "1795165800",
+  "--hpc-job-id",
+  "4296885"
+ ],
+ "python": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+ "cqs_sha256": "25e98910f2fa20c2271554c184adc6819eac267db08c990546c9158d9a5c6d99",
+ "cq_set_version": "0.1.0",
+ "hpc_job_id": "4296885",
+ "host": "compt303",
+ "ollama_version": "0.13.5",
+ "model": {
+  "name": "hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M",
+  "model": "hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M",
+  "modified_at": "2026-11-20T01:38:10.544593196-05:00",
+  "size": 17404429430,
+  "digest": "4cf13cccad68abc1d7446fd3b9d3b9153db3e7c6b78bd0801c68ef3c53a0e433",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "gemma3",
+   "families": [
+    "gemma3"
+   ],
+   "parameter_size": "27B",
+   "quantization_level": "unknown"
+  }
+ },
+ "judge_ollama_version": "0.13.5",
+ "judge": {
+  "name": "mistral-small3.2:24b",
+  "model": "mistral-small3.2:24b",
+  "modified_at": "2026-11-20T01:45:02.265016796-05:00",
+  "size": 15177384862,
+  "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "mistral3",
+   "families": [
+    "mistral3"
+   ],
+   "parameter_size": "24.0B",
+   "quantization_level": "Q4_K_M"
+  }
+ }
+}

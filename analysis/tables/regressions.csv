@@ -1,0 +1,4 @@
+model,cq_id,from_version,from_score,to_version,to_score
+gemma3-4b,CQ-T2-05,v0,1,v1,0
+gemma3-4b,CQ-T5-02,v2,1,v3,0
+gemma3-4b,CQ-T5-02,v2,1,v4,0

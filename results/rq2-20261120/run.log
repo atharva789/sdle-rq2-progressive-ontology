@@ -1,0 +1,10 @@
+== RQ2 run rq2-20261120  start 2026-11-20 02:06:57 EST  deadline 2026-11-20 04:10:00 EST  out=/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/sdle-rq2/results/rq2-20261120
+   models: 4b 27b  judge: mistral-small3.2:24b @ http://gput063:63262  num_ctx=16384  max_version=v5
+   model store link (read-only check): /mnt/vstor/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models
+   started 4b (pid 204385) -> /home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/sdle-rq2/results/rq2-20261120/runner_4b.log
+   started 27b (pid 204386) -> /home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/sdle-rq2/results/rq2-20261120/runner_27b.log
+   judge unloaded
+== done 2026-11-20 02:23:39 EST rc=0; rows: 229
+   summary lines:
+[27b] [2026-11-20 02:17:38 EST] summary gemma3-27b: {"attempts": 109, "skipped": 0, "satisfied": 19, "errors": 0}, elapsed 641s
+[4b] [2026-11-20 02:23:39 EST] summary gemma3-4b: {"attempts": 120, "skipped": 0, "satisfied": 12, "errors": 0}, elapsed 1001s
