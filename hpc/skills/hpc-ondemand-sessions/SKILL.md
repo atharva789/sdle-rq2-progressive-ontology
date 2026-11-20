@@ -5,9 +5,30 @@ description: Safely start, monitor, and stop the Ollama server GPU session and t
 
 # Pioneer OnDemand sessions: Ollama server + Code Server client
 
+> [!IMPORTANT]
+> ## ⚠️ MODEL STORAGE RULE — READ BEFORE ANY `ollama pull` (approved by Atharva, 2026-11-20)
+> - The shared rxf131 OnDemand **Ollama Server** app (Ollama 0.13.5) always stores models at `~/.ollama/models`.
+> - The rxf131 group `/home` is **~95% full (1.137T / 1.2T, shared by the whole lab)**. Models must **NEVER** live in `$HOME`.
+> - Therefore `~/.ollama/models` is a **symlink** to
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models` (lab vstor storage, ~467 GB free).
+> - This symlink is the **ONE approved exception** to the "write only inside the project folder" rule.
+> - **Before every pull**, run `readlink -f ~/.ollama/models` and confirm it prints a path under
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/` (it may resolve to the `/mnt/vstor/CSE_MSE_RXF131/...` mount).
+> - **If the link is missing or points anywhere else: STOP and ask Atharva.** Do not recreate, repair, or `mkdir` anything yourself.
+> - **Never** delete, move, or replace the link. **Never** `ollama pull` into `$HOME`. Never `ollama rm` outside this store without approval.
+
+> [!NOTE]
+> ## Current decisions (2026-11-20) — these supersede any older Gemma 4 / gpu2v100 / num_ctx 4096 text below
+> - **Models (Ollama 0.13.5, shared rxf131 app):** `hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M` and `hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M`.
+>   Ollama library `gemma3:*` / `gemma4:*` tags return **HTTP 412** ("requires a newer version") on 0.13.5, so do not pull them.
+> - **Judge:** `mistral-small3.2:24b`, served alongside the 27B. Model policy: American or Mistral models only, **never Chinese models** (Qwen, DeepSeek, …).
+> - **Approved node features for 2026-11-20:** `gpup100` (P100 16 GB) for the 4B; `gpul40s` (L40S 48 GB) for the 27B (+ judge). All gpu2v100 GPUs were busy. 1 GPU per session.
+> - **`num_ctx` = 16384** on every request (v5 ≈ 11.6k proxy tokens + question + answer; the 0.13.5 default of 4096 silently truncates).
+> - Runner: `client/run_rq2.py` via `client/run_rq2.sh` (see README "How to run").
+
 Read `hpc-safety-rules` first. Values come from the 2026-11-19 read-only recon (quoted where it matters; raw output is omitted from this public repo). **Nothing launches until Atharva has approved the plan for that night.**
 
-> **BLOCKER (2026-11-19):** the shared rxf131 Ollama Server app ships **Ollama 0.13.5** (`Listening on … (version 0.13.5)`). Gemma 4 needs **≥ 0.20.0**, and older versions return `412 … requires a newer version of Ollama`. It also stores models in **`/home/axg1395/.ollama/models`**. Do not use it for Gemma 4 until Atharva chooses a path (research.md §9.4: A = maintainer updates the image, B = user-space Ollama ≥ 0.20 in ALLOWED_DIR, C = a different model).
+> **RESOLVED 2026-11-20 (Option C: Unsloth Gemma 3 HF builds on 0.13.5 + symlinked model store; see boxes above). Historical BLOCKER (2026-11-19):** the shared rxf131 Ollama Server app ships **Ollama 0.13.5** (`Listening on … (version 0.13.5)`). Gemma 4 needs **≥ 0.20.0**, and older versions return `412 … requires a newer version of Ollama`. It also stores models in **`/home/axg1395/.ollama/models`**. Do not use it for Gemma 4 until Atharva chooses a path (research.md §9.4: A = maintainer updates the image, B = user-space Ollama ≥ 0.20 in ALLOWED_DIR, C = a different model).
 
 ## Pre-flight (all must pass; log the results on the agent box)
 1. **Clock:** now_et is within 18:30–06:30. A big request (≥ 2 GPU or ≥ 64 GB) needs 21:00 ≤ now ≤ 03:00. `HOURS = min(planned, floor(hours until 06:00 ET))`. If HOURS < 1, don't launch. The form sends `--time=0-<HOURS>` (whole hours).
@@ -28,7 +49,7 @@ Read `hpc-safety-rules` first. Values come from the 2026-11-19 read-only recon (
 |---|---|---|---|---|
 | Account | rxf131 | **rxf131** | rxf131 | — |
 | Partition | pioneer-gpu | **pioneer-gpu** (`gpu`) | pioneer-gpu | — |
-| Node Features | gpu2v100 | **gpu2v100** | gpu4v100 | Atharva's rule; gpu4v100 VRAM STILL UNVERIFIED, so e4b only until `nvidia-smi` shows 32 GB |
+| Node Features | gpu2v100 | **gpup100 (4B) / gpul40s (27B + judge)** — approved 2026-11-20 | gpu4v100 | Atharva's rule; gpu4v100 VRAM STILL UNVERIFIED, so e4b only until `nvidia-smi` shows 32 GB |
 | Number of hours | 4 | **3** (≤ hours to 06:00) | 3 | first run = pull + 2 models + CQs (estimate) |
 | Cores | 18 | **4** | **3** | inference is GPU-bound; 4 × 10 GB ≥ 32 GB satisfies MaxMemPerCPU |
 | Memory (GB) | 128 | **32** | **24** | ≥ the largest model file (31b q4 = 20 GB) + headroom; the Nov 13 idle server used 0.84 GB RSS; 24 GB fits gput056's free RAM |
@@ -59,7 +80,7 @@ If the **rxf131** Code Server must be used instead: Partition → **pioneer-cpu*
 ## Monitoring
 - Cards go Queued → Starting → Running → Completed. Poll the card or `squeue --me -o "%.10i %.30j %.2t %.10M %.10l %R"` **no more than once every 60 s**.
 - Queued > 20 min: run `scontrol show job <id>`. `AssocMax*`/`QOSMax*`/`ReqNodeNotAvail` → cancel and report. `Resources`/`Priority` → wait per the pre-flight, or cancel.
-- Running: read (only) `~/ondemand/data/sys/dashboard/batch_connect/usr/rxf131/ollama/output/<sid>/output.log`. Check its `OLLAMA_MODELS:` and `Listening on <ip>:<port> (version …)` lines before anything else. **If OLLAMA_MODELS is under /home or the version is < 0.20 → stop the session; don't pull.**
+- Running: read (only) `~/ondemand/data/sys/dashboard/batch_connect/usr/rxf131/ollama/output/<sid>/output.log`. Check its `OLLAMA_MODELS:` and `Listening on <ip>:<port> (version …)` lines before anything else. **OLLAMA_MODELS will print `/home/axg1395/.ollama/models`; that is expected ONLY because it is the approved symlink. Run `readlink -f ~/.ollama/models` — if it does not resolve into `.../cradle-members/mds3/axg1395/ollama-models`, stop the session; don't pull.** Version 0.13.5 is expected (Unsloth Gemma 3 HF tags work on it).
 - `connection.yml` holds host/port (mode 600).
 
 ## Stop / teardown (immediately when work ends or fails; never rely on the walltime)

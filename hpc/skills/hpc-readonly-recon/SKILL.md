@@ -5,6 +5,27 @@ description: Exact read-only commands to learn CWRU Pioneer (partitions, gpu2v10
 
 # Pioneer read-only recon
 
+> [!IMPORTANT]
+> ## ⚠️ MODEL STORAGE RULE — READ BEFORE ANY `ollama pull` (approved by Atharva, 2026-11-20)
+> - The shared rxf131 OnDemand **Ollama Server** app (Ollama 0.13.5) always stores models at `~/.ollama/models`.
+> - The rxf131 group `/home` is **~95% full (1.137T / 1.2T, shared by the whole lab)**. Models must **NEVER** live in `$HOME`.
+> - Therefore `~/.ollama/models` is a **symlink** to
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models` (lab vstor storage, ~467 GB free).
+> - This symlink is the **ONE approved exception** to the "write only inside the project folder" rule.
+> - **Before every pull**, run `readlink -f ~/.ollama/models` and confirm it prints a path under
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/` (it may resolve to the `/mnt/vstor/CSE_MSE_RXF131/...` mount).
+> - **If the link is missing or points anywhere else: STOP and ask Atharva.** Do not recreate, repair, or `mkdir` anything yourself.
+> - **Never** delete, move, or replace the link. **Never** `ollama pull` into `$HOME`. Never `ollama rm` outside this store without approval.
+
+> [!NOTE]
+> ## Current decisions (2026-11-20) — these supersede any older Gemma 4 / gpu2v100 / num_ctx 4096 text below
+> - **Models (Ollama 0.13.5, shared rxf131 app):** `hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M` and `hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M`.
+>   Ollama library `gemma3:*` / `gemma4:*` tags return **HTTP 412** ("requires a newer version") on 0.13.5, so do not pull them.
+> - **Judge:** `mistral-small3.2:24b`, served alongside the 27B. Model policy: American or Mistral models only, **never Chinese models** (Qwen, DeepSeek, …).
+> - **Approved node features for 2026-11-20:** `gpup100` (P100 16 GB) for the 4B; `gpul40s` (L40S 48 GB) for the 27B (+ judge). All gpu2v100 GPUs were busy. 1 GPU per session.
+> - **`num_ctx` = 16384** on every request (v5 ≈ 11.6k proxy tokens + question + answer; the 0.13.5 default of 4096 silently truncates).
+> - Runner: `client/run_rq2.py` via `client/run_rq2.sh` (see README "How to run").
+
 **Prerequisite:** read `hpc-safety-rules`. Everything here is read-only: no writes, no installs, no submits, no `module load`.
 The full script is `recon_commands.sh` (same repo). Run it in the OnDemand shell at `https://ondemand-pioneer.case.edu/pun/sys/shell/ssh/pioneer.case.edu` (login node `hpc7`; the `/ssh/pioneer` URL fails with an allowlist error), and paste **one section at a time** (Pioneer's OOD shell allows 4 h idle / 24 h max, but keep it short anyway). Copy the output back from the terminal; never redirect it to a file in `$HOME`.
 

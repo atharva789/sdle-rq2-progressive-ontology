@@ -5,6 +5,27 @@ description: Hard rules plus a command allowlist and blocklist for any action on
 
 # Pioneer HPC safety rules (axg1395 / rxf131)
 
+> [!IMPORTANT]
+> ## ⚠️ MODEL STORAGE RULE — READ BEFORE ANY `ollama pull` (approved by Atharva, 2026-11-20)
+> - The shared rxf131 OnDemand **Ollama Server** app (Ollama 0.13.5) always stores models at `~/.ollama/models`.
+> - The rxf131 group `/home` is **~95% full (1.137T / 1.2T, shared by the whole lab)**. Models must **NEVER** live in `$HOME`.
+> - Therefore `~/.ollama/models` is a **symlink** to
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models` (lab vstor storage, ~467 GB free).
+> - This symlink is the **ONE approved exception** to the "write only inside the project folder" rule.
+> - **Before every pull**, run `readlink -f ~/.ollama/models` and confirm it prints a path under
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/` (it may resolve to the `/mnt/vstor/CSE_MSE_RXF131/...` mount).
+> - **If the link is missing or points anywhere else: STOP and ask Atharva.** Do not recreate, repair, or `mkdir` anything yourself.
+> - **Never** delete, move, or replace the link. **Never** `ollama pull` into `$HOME`. Never `ollama rm` outside this store without approval.
+
+> [!NOTE]
+> ## Current decisions (2026-11-20) — these supersede any older Gemma 4 / gpu2v100 / num_ctx 4096 text below
+> - **Models (Ollama 0.13.5, shared rxf131 app):** `hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M` and `hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M`.
+>   Ollama library `gemma3:*` / `gemma4:*` tags return **HTTP 412** ("requires a newer version") on 0.13.5, so do not pull them.
+> - **Judge:** `mistral-small3.2:24b`, served alongside the 27B. Model policy: American or Mistral models only, **never Chinese models** (Qwen, DeepSeek, …).
+> - **Approved node features for 2026-11-20:** `gpup100` (P100 16 GB) for the 4B; `gpul40s` (L40S 48 GB) for the 27B (+ judge). All gpu2v100 GPUs were busy. 1 GPU per session.
+> - **`num_ctx` = 16384** on every request (v5 ≈ 11.6k proxy tokens + question + answer; the 0.13.5 default of 4096 silently truncates).
+> - Runner: `client/run_rq2.py` via `client/run_rq2.sh` (see README "How to run").
+
 The sources behind every rule are in `research.md` (same repo). Values come from the read-only recon of 2026-11-19 (raw recon output is omitted from this public repo). Anything still marked STILL UNVERIFIED uses the conservative default shown.
 
 ## Parameters (filled from the 2026-11-19 read-only recon; quoted lines are the evidence; raw recon output is omitted from this public repo)
@@ -43,7 +64,7 @@ The sources behind every rule are in `research.md` (same repo). Values come from
 12. **Only my own jobs.** `scancel` only with an explicit job ID that `squeue --me` shows belongs to axg1395. Never `scancel -u`, `-p`, `-A`, `--name`, or anything that matches others' jobs.
 13. **Polling.** At most one `squeue`/`sacct` per 60 s. No `watch`, no tight loops.
 14. **Credentials.** Never store, print, or type the CWRU password or a Duo code into files or logs. If SSO/Duo expires mid-run, stop launching, ask Atharva, and assume the running jobs continue until walltime.
-15. **Gemma 4 needs Ollama ≥ 0.20.0.** The shared app ships 0.13.5. Don't try `ollama pull gemma4:*` there; it fails with `412 … requires a newer version`. Wait for Atharva's choice (research.md §9.4).
+15. **Gemma 4 needs Ollama ≥ 0.20.0** (resolved 2026-11-20: we use Unsloth Gemma 3 HF builds instead). The shared app ships 0.13.5. Don't try `ollama pull gemma4:*` there; it fails with `412 … requires a newer version`. Atharva chose option C on 2026-11-20 (research.md §9.4).
 16. **Stop conditions:** a quota warning, an unexpected node or partition, a job PENDING with reason `AssocMax*`/`QOSMax*`, `ollama ps` not showing 100% GPU, any write outside ALLOWED_DIR, an unknown command, or a doc/recon contradiction. In all of these: stop, cancel own sessions, report.
 
 ## Command allowlist (anything not listed = ask first)

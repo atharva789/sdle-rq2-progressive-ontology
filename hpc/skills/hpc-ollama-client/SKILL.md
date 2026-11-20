@@ -1,9 +1,30 @@
 ---
 name: hpc-ollama-client
-description: Connect to an Ollama server on CWRU Pioneer, pull Gemma 4 models only into the allowed project directory, run the RQ2 CQ batch with timeouts, resumable output and guaranteed cleanup. Covers the shared rxf131 Ollama app (Ollama 0.13.5, too old for Gemma 4) and the user-space Ollama ≥ 0.20 path. Use after hpc-ondemand-sessions has a Running session for axg1395.
+description: Connect to an Ollama server on CWRU Pioneer, pull the approved Unsloth Gemma 3 GGUF models (stored via the approved ~/.ollama/models -> project-folder symlink), run the RQ2 CQ batch with timeouts, resumable output and guaranteed cleanup. Covers the shared rxf131 Ollama app (Ollama 0.13.5, too old for Gemma 4) and the user-space Ollama ≥ 0.20 path. Use after hpc-ondemand-sessions has a Running session for axg1395.
 ---
 
-# Ollama client on Pioneer (Gemma 4 E4B / 31B)
+# Ollama client on Pioneer (Unsloth Gemma 3 4B / 27B Q4_K_M)
+
+> [!IMPORTANT]
+> ## ⚠️ MODEL STORAGE RULE — READ BEFORE ANY `ollama pull` (approved by Atharva, 2026-11-20)
+> - The shared rxf131 OnDemand **Ollama Server** app (Ollama 0.13.5) always stores models at `~/.ollama/models`.
+> - The rxf131 group `/home` is **~95% full (1.137T / 1.2T, shared by the whole lab)**. Models must **NEVER** live in `$HOME`.
+> - Therefore `~/.ollama/models` is a **symlink** to
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models` (lab vstor storage, ~467 GB free).
+> - This symlink is the **ONE approved exception** to the "write only inside the project folder" rule.
+> - **Before every pull**, run `readlink -f ~/.ollama/models` and confirm it prints a path under
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/` (it may resolve to the `/mnt/vstor/CSE_MSE_RXF131/...` mount).
+> - **If the link is missing or points anywhere else: STOP and ask Atharva.** Do not recreate, repair, or `mkdir` anything yourself.
+> - **Never** delete, move, or replace the link. **Never** `ollama pull` into `$HOME`. Never `ollama rm` outside this store without approval.
+
+> [!NOTE]
+> ## Current decisions (2026-11-20) — these supersede any older Gemma 4 / gpu2v100 / num_ctx 4096 text below
+> - **Models (Ollama 0.13.5, shared rxf131 app):** `hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M` and `hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M`.
+>   Ollama library `gemma3:*` / `gemma4:*` tags return **HTTP 412** ("requires a newer version") on 0.13.5, so do not pull them.
+> - **Judge:** `mistral-small3.2:24b`, served alongside the 27B. Model policy: American or Mistral models only, **never Chinese models** (Qwen, DeepSeek, …).
+> - **Approved node features for 2026-11-20:** `gpup100` (P100 16 GB) for the 4B; `gpul40s` (L40S 48 GB) for the 27B (+ judge). All gpu2v100 GPUs were busy. 1 GPU per session.
+> - **`num_ctx` = 16384** on every request (v5 ≈ 11.6k proxy tokens + question + answer; the 0.13.5 default of 4096 silently truncates).
+> - Runner: `client/run_rq2.py` via `client/run_rq2.sh` (see README "How to run").
 
 Prerequisites: `hpc-safety-rules` read. A **Running** session from `hpc-ondemand-sessions`. Atharva has chosen a path for the version blocker (research.md §9.4).
 `ALLOWED_DIR=/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395` (→ `/mnt/vstor/CSE_MSE_RXF131/cradle-members/mds3/axg1395`)
@@ -46,19 +67,21 @@ timeout 120 bash -c 'until curl -s $OLLAMA_URL/api/version; do sleep 2; done'
 The process lives inside the Slurm job and dies with it. It is loopback-only, so it isn't exposed to the cluster.
 
 ## 1. Pull (idempotent; approved tags only)
-Approved tags (CONFIRM with Atharva): `gemma4:e4b-it-q4_K_M` (6.6 GB) and `gemma4:31b-it-q4_K_M` (20 GB) ([ollama.com/library/gemma4/tags](https://ollama.com/library/gemma4/tags)).
+Approved tags (2026-11-20): `hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M` (~3.3 GB) and `hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M` (~17 GB); judge `mistral-small3.2:24b`. (Old Gemma 4 tags 412 on 0.13.5.)
 ```
-ollama list | grep -q '^gemma4:e4b-it-q4_K_M' || timeout 45m ollama pull gemma4:e4b-it-q4_K_M
+readlink -f ~/.ollama/models   # MUST be under .../cradle-members/mds3/axg1395/ollama-models, else STOP and ask
+M=hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M
+ollama list | grep -qF "$M" || timeout 45m ollama pull "$M"
 ```
 Pull from inside the job, never on the login node. If compute nodes have no internet, stop and ask. One model at a time. Never `push` or `signin`.
 
 ## 2. Warm-up and GPU check
 ```
-curl -s --max-time 600 $OLLAMA_URL/api/generate -d '{"model":"gemma4:e4b-it-q4_K_M","prompt":"ok","stream":false,"options":{"num_ctx":4096}}'
+curl -s --max-time 600 $OLLAMA_URL/api/generate -d '{"model":"hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","prompt":"ok","stream":false,"options":{"num_ctx":16384}}'
 ollama ps        # PROCESSOR must be 100% GPU
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
 ```
-Keep `num_ctx` explicit (4096). Keep 1 request in flight.
+Keep `num_ctx` explicit (**16384**; the full v5 ontology needs it). Keep 1 request in flight.
 
 ## 3. Run the CQs (stdlib client; nothing to install)
 `client/run_cqs.py` contract:
@@ -73,8 +96,8 @@ timeout $(( DEADLINE - $(date +%s) ))s python3 client/run_cqs.py --url $OLLAMA_U
 ```
 If a package is truly needed: `python3 -m venv $ALLOWED_DIR/sdle-rq2/venv` and `pip install` inside it only.
 
-## 4. Model switch (E4B → 31B)
-`ollama stop gemma4:e4b-it-q4_K_M`, then pull and warm up 31B. `ollama ps` must show one model at 100% GPU. 20 GB on a 32 GB V100 leaves room for the 4096-ctx KV cache, so 1 GPU is enough. If it shows CPU offload, stop and report. Don't relaunch with 2 GPUs without OK.
+## 4. Model switch (only if one server hosts both; 2026-11-20 plan uses separate sessions)
+`ollama stop hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M`, then pull and warm up the 27B. `ollama ps` must show one model at 100% GPU. 20 GB on a 32 GB V100 leaves room for the 4096-ctx KV cache, so 1 GPU is enough. If it shows CPU offload, stop and report. Don't relaunch with 2 GPUs without OK.
 
 ## 5. Cleanup (always)
 1. `ollama stop <model>`; `ollama ps` is empty. For path B: `kill $(cat results/ollama_serve_$SLURM_JOB_ID.pid)`. That is the only process we may kill.

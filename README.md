@@ -1,5 +1,19 @@
 # SDLE RQ2: Progressive Ontology Loading
 
+> [!IMPORTANT]
+> ## ⚠️ MODEL STORAGE RULE — READ BEFORE ANY `ollama pull` (approved by Atharva, 2026-11-20)
+> - The shared rxf131 OnDemand **Ollama Server** app (Ollama 0.13.5) always stores models at `~/.ollama/models`.
+> - The rxf131 group `/home` is **~95% full (1.137T / 1.2T, shared by the whole lab)**. Models must **NEVER** live in `$HOME`.
+> - Therefore `~/.ollama/models` is a **symlink** to
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/ollama-models` (lab vstor storage, ~467 GB free).
+> - This symlink is the **ONE approved exception** to the "write only inside the project folder" rule.
+> - **Before every pull**, run `readlink -f ~/.ollama/models` and confirm it prints a path under
+>   `/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395/` (it may resolve to the `/mnt/vstor/CSE_MSE_RXF131/...` mount).
+> - **If the link is missing or points anywhere else: STOP and ask Atharva.** Do not recreate, repair, or `mkdir` anything yourself.
+> - **Never** delete, move, or replace the link. **Never** `ollama pull` into `$HOME`. Never `ollama rm` outside this store without approval.
+
+> New here (human or agent)? Read [`AGENTS.md`](AGENTS.md) and [`hpc/skills/`](hpc/skills/) before touching Pioneer.
+
 This repository holds the design, reference ontology, competency-question (CQ) ladder, and HPC safety material for **RQ2** in the SDLE (Case Western Reserve University) line of work: does **progressive loading of a reference ontology** change how well a small versus a large Gemma 3 model answers questions about X-ray diffraction and synchrotron beamlines?
 
 No model has been run against these questions yet. This repository documents the experiment; it does not report results.
