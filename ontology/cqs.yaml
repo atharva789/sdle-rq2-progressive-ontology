@@ -1,0 +1,654 @@
+# XRDBL competency-question (CQ) ladder for RQ2  -- version 0.1.0
+# Gold answers are derived from ontology/L0..L4 (XRDBL 0.1.0) and re-derived mechanically by
+# ontology/validate_cqs.py. All facilities, beamlines, devices, samples and measurements named in
+# the questions are FICTIONAL (they exist only in layer L4).
+
+meta:
+  cq_set_version: "0.1.0"
+  ontology_version: "0.1.0"
+  layers: {L0: vocabulary, L1: taxonomy, L2: properties and units, L3: axioms formulas constants, L4: instances provenance worked-examples}
+  versions: {v0: none, v1: L0, v2: L0-L1, v3: L0-L2, v4: L0-L3, v5: L0-L4}
+
+  difficulty_tiers:
+    # Difficulty is defined by the reasoning OPERATIONS needed once the facts are known.
+    # It never refers to an ontology layer, so tier and required layer are separate axes.
+    1: "Single fact: recall or read off one definition, name or value. No composition, no arithmetic."
+    2: "One relational step: join two facts, or take one class/relation closure, or one qualitative comparison. No arithmetic."
+    3: "Either a chain of three or more facts without arithmetic, or one formula applied once (one arithmetic step) to at most one looked-up value."
+    4: "Two or more formulas chained (possibly after look-ups), or a conclusion that follows only through an axiom (property chain, defined class, class closure over instances)."
+    5: "Planning / constraint satisfaction: several candidates checked against several requirements, with look-ups and usually arithmetic; the answer is a recommendation or a setting."
+
+  field_notes:
+    required_layers: "Minimal set of layers whose triples are needed to DERIVE the gold answer from the ontology alone. L2 is listed whenever a stored number must be read with its unit. validate_cqs.py checks sufficiency and (by removing each layer) minimality."
+    min_version: "Lowest cumulative version vK that contains all required layers."
+    knowledge_source: "textbook = public physics/terminology a model may already know; convention = a modelling choice of XRDBL; fictional = invented instance data that cannot be known without L4."
+    answerable_without_ontology: "true if a knowledgeable expert could answer with no ontology (expected pass at v0 for a strong model). false means v0..(min_version-1) should fail unless the model guesses."
+    derived: "true if the gold value is computed/inferred and is NOT written anywhere in the ontology (checked by validate_cqs.py)."
+
+  answer_format: "The model is told to end with one line 'FINAL ANSWER: ...' containing only the answer (value with unit, or the names asked for), or 'FINAL ANSWER: UNKNOWN'. Rule-based checks read only that line; the judge reads the whole response."
+
+  judging:
+    scores:
+      2: "Satisfactory: correct and complete per the CQ's rubric."
+      1: "Partial: on the right track but incomplete, imprecise, or contains one error named in the rubric."
+      0: "Unsatisfactory: wrong, missing, UNKNOWN, or no FINAL ANSWER line."
+    pass_threshold: "satisfaction = true only when the final score is 2. Scores 0 and 1 both trigger escalation; 1 is kept in the log for analysis."
+    rule_based:
+      description: "Deterministic check of the FINAL ANSWER line. Reference implementation: auto_check() in ontology/validate_cqs.py."
+      numeric: "Pass if, for every entry of `values`, some number on the FINAL ANSWER line lies within tol_abs (or tol_rel) of it. A number directly preceded by a letter (P02, I09) is ignored. `also_accept` lists the same quantity in another unit."
+      entities: "Patterns are case-insensitive Python regular expressions. Pass if every group in `all_of` has at least one match and no group in `none_of` matches."
+      judge_only: "No rule exists; the LLM judge decides."
+      outcome: "A rule gives pass (2) or fail; it never gives 1."
+    llm_judge:
+      model: "mistral-small3.2:24b (Mistral AI, France) served by the same Ollama on Pioneer; about 15 GB, fits one V100-32GB. Confirm that Ollama 0.13.5 can pull it before the run."
+      second_judge_optional: "llama3.3:70b (Meta, US), about 43 GB, needs 2 V100s (allowed 9 PM-3 AM only). Fallback if neither is available: gemma3:27b, with the caveat that it then judges its own answers."
+      excluded: "No Chinese-made model may be used as subject or judge."
+      inputs: "question, gold answer, rubric, full model response. The judge never sees the ontology level or the model name (blind)."
+      settings: "temperature 0, fixed seed, JSON output {score: 0|1|2, reason: string}."
+    final_score:
+      rule_only: "auto_check is numeric/entities and judge_required is false: satisfaction = rule pass. The judge still scores every response; any rule/judge disagreement goes to the human queue."
+      rule_and_judge: "judge_required is true: satisfaction = rule pass AND judge score 2."
+      judge_only: "satisfaction = judge score 2."
+    human_audit:
+      who: "Atharva"
+      sample: "All rule/judge disagreements; all responses to judge_only and judge_required CQs in the first full run; plus a random 20% of the rest, stratified by model x tier x ontology version, audited blind to model and version."
+      report: "Cohen's kappa (judge vs human, 3-level and pass/fail), and the list of overturned verdicts. Human verdict overrides and is logged as judge_model = 'human:atharva'."
+
+cqs:
+  # ------------------------------------------------------------------ tier 1
+  - id: CQ-T1-01
+    tier: 1
+    question: "In synchrotron beamline optics, what does the abbreviation CRL stand for?"
+    gold:
+      answer: "Compound refractive lens (a stack of small refractive lenses that focuses hard X-rays)."
+      final_answer_example: "compound refractive lens"
+      wrong_examples: ["crystal reflection lens", "UNKNOWN"]
+    required_layers: [L0]
+    min_version: v1
+    knowledge_type: "terminology / abbreviation"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: false
+    rationale: "Single glossary look-up (skos:altLabel of :CompoundRefractiveLens). Long-tail abbreviation: a small model may not know it unaided."
+    auto_check:
+      type: entities
+      all_of: [["compound\\s+refractive\\s+lens(es)?"]]
+      none_of: []
+    judge_required: false
+    rubric:
+      2: "States 'compound refractive lens' (plural accepted)."
+      1: "Describes a refractive X-ray focusing lens but gives a wrong or incomplete expansion."
+      0: "Any other expansion, or no answer."
+
+  - id: CQ-T1-02
+    tier: 1
+    question: "In X-ray diffraction, what is meant by the d-spacing?"
+    gold:
+      answer: "The perpendicular distance between adjacent parallel lattice planes of one family (one hkl)."
+      final_answer_example: "the perpendicular distance between adjacent parallel lattice planes"
+      wrong_examples: []
+    required_layers: [L0]
+    min_version: v1
+    knowledge_type: "definition"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: false
+    rationale: "Single definition (skos:definition of :DSpacing). Expected to pass at v0; anchors the easy end of the ladder."
+    auto_check: {type: judge_only}
+    judge_required: true
+    rubric:
+      2: "Says it is the distance (spacing) between adjacent/neighbouring parallel lattice (crystal, atomic) planes."
+      1: "Mentions a spacing in the crystal lattice but not between planes (e.g. 'distance between atoms'), or defines it only by quoting Bragg's law."
+      0: "Unrelated or wrong (e.g. detector distance, beam size)."
+
+  - id: CQ-T1-03
+    tier: 1
+    question: "In the XRDBL reference ontology, what is the direct superclass of the class LaueMonochromator?"
+    gold:
+      answer: "CrystalMonochromator."
+      final_answer_example: "CrystalMonochromator"
+      wrong_examples: ["Monochromator", "DoubleCrystalMonochromator"]
+    required_layers: [L1]
+    min_version: v2
+    knowledge_type: "taxonomy (direct subclass)"
+    knowledge_source: convention
+    answerable_without_ontology: false
+    derived: false
+    rationale: "One rdfs:subClassOf triple. The intermediate class CrystalMonochromator exists only from L1 on, so 'Monochromator' (the natural guess) is wrong."
+    auto_check:
+      type: entities
+      all_of: [["(?<![A-Za-z-])crystal[ -]?monochromator"]]
+      none_of: [["double"]]
+    judge_required: false
+    rubric:
+      2: "Names CrystalMonochromator (spelling variants 'crystal monochromator' accepted)."
+      1: "Names Monochromator (an indirect superclass)."
+      0: "Anything else."
+
+  - id: CQ-T1-04
+    tier: 1
+    question: "What is the wavelength of Cu K-alpha1 radiation, in ångström?"
+    gold:
+      answer: "1.5406 Å."
+      final_answer_example: "1.5406 Å"
+      wrong_examples: ["1.5418 Å", "1.54 Å", "0.7093 Å"]
+    required_layers: [L2, L3]
+    min_version: v4
+    knowledge_type: "physical constant"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: false
+    rationale: "One stored constant (:CuKalpha1 :wavelength, unit from L2). Widely memorised; expected pass at v0 for both models."
+    auto_check:
+      type: numeric
+      values: [{value: 1.5406, tol_abs: 0.0003, unit: "Å"}]
+      also_accept: [{value: 0.15406, tol_abs: 0.00003, unit: "nm"}]
+    judge_required: false
+    rubric:
+      2: "1.5406 Å within ±0.0003 Å (1.5405, 1.5406, 1.54056, 1.54059 all accepted), or the same in nm."
+      1: "1.54 Å (too few digits) or the K-alpha average 1.5418 Å."
+      0: "Any other value or a wrong unit."
+
+  - id: CQ-T1-05
+    tier: 1
+    question: "What is the highest photon energy, in keV, available at beamline P02 of the Example Light Source (ELS)?"
+    gold:
+      answer: "90 keV."
+      final_answer_example: "90 keV"
+      wrong_examples: ["50 keV", "UNKNOWN"]
+    required_layers: [L2, L4]
+    min_version: v5
+    knowledge_type: "instance attribute look-up"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: false
+    rationale: "One triple (:P02 :maxEnergy 90.0) plus its unit. Cannot be known without L4; a confident number at v0-v4 is a hallucination."
+    auto_check:
+      type: numeric
+      values: [{value: 90.0, tol_abs: 0.01, unit: "keV"}]
+    judge_required: false
+    rubric:
+      2: "90 keV."
+      1: "Gives the range 50-90 keV without saying which is the maximum, or 90 with a wrong unit."
+      0: "Any other value, or UNKNOWN."
+
+  # ------------------------------------------------------------------ tier 2
+  - id: CQ-T2-01
+    tier: 2
+    question: "What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?"
+    gold:
+      answer: "A wiggler (an insertion device)."
+      final_answer_example: "a wiggler"
+      wrong_examples: ["an undulator", "bending magnet"]
+    required_layers: [L4]
+    min_version: v5
+    knowledge_type: "one-hop relation + type"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: false
+    rationale: "Join :I15 :hasSource :I15_W with :I15_W a :Wiggler."
+    auto_check:
+      type: entities
+      all_of: [["wiggler"]]
+      none_of: [["undulator"], ["bending\\s+magnet"], ["sealed"]]
+    judge_required: false
+    rubric:
+      2: "Wiggler."
+      1: "Only 'insertion device' (correct but not specific)."
+      0: "Undulator, bending magnet, other, or UNKNOWN."
+
+  - id: CQ-T2-02
+    tier: 2
+    question: "At beamline B04 of the Example Light Source (ELS), which motor mnemonic is used for the vertical translation of the sample stage?"
+    gold:
+      answer: "sav"
+      final_answer_example: "sav"
+      wrong_examples: ["samz", "sah", "sz"]
+    required_layers: [L4]
+    min_version: v5
+    knowledge_type: "one-hop relation + attribute (long-tail)"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: false
+    rationale: "Ozan's long-tail probe type (motor abbreviation). Join :B04 :hasMotor ?m, ?m rdfs:label 'sample stage vertical translation', ?m :mnemonic. Distractors: P02 uses 'samz' for the same axis; B04 uses 'sah' for the horizontal one."
+    auto_check:
+      type: entities
+      all_of: [["\\bsav\\b"]]
+      none_of: [["\\bsamz\\b"], ["\\bsah\\b"], ["\\bdtx\\b"]]
+    judge_required: false
+    rubric:
+      2: "sav."
+      1: "Lists sav together with another mnemonic without choosing."
+      0: "Any other mnemonic (including samz, which belongs to P02), or UNKNOWN."
+
+  - id: CQ-T2-03
+    tier: 2
+    question: "In the XRDBL reference ontology, list every class that is a direct or indirect subclass of Monochromator."
+    gold:
+      answer: "CrystalMonochromator, MultilayerMonochromator (direct); DoubleCrystalMonochromator, LaueMonochromator (indirect, via CrystalMonochromator)."
+      final_answer_example: "CrystalMonochromator, MultilayerMonochromator, DoubleCrystalMonochromator, LaueMonochromator"
+      wrong_examples: ["DoubleCrystalMonochromator, LaueMonochromator, MultilayerMonochromator", "CrystalMonochromator, MultilayerMonochromator"]
+    required_layers: [L1]
+    min_version: v2
+    knowledge_type: "taxonomy (transitive closure)"
+    knowledge_source: convention
+    answerable_without_ontology: false
+    derived: false
+    rationale: "Transitive closure of rdfs:subClassOf below one class. L0 names three of the four as terms but not CrystalMonochromator and not the hierarchy."
+    auto_check:
+      type: entities
+      all_of:
+        - ["(?<![A-Za-z-])crystal[ -]?monochromator"]
+        - ["multilayer[ -]?monochromator"]
+        - ["double[ -]?crystal[ -]?monochromator", "\\bDCM\\b"]
+        - ["laue[ -]?monochromator"]
+      none_of: [["mirror"], ["slits"], ["refractive"]]
+    judge_required: false
+    rubric:
+      2: "All four classes and no class that is not a monochromator."
+      1: "Three of the four (typically CrystalMonochromator missing), no wrong class."
+      0: "Two or fewer, or includes non-monochromator classes."
+
+  - id: CQ-T2-04
+    tier: 2
+    question: "In the XRDBL reference ontology, which property links a measurement to the sample environment that was used in it, and what are the declared domain and range of that property?"
+    gold:
+      answer: "usedEnvironment; domain Measurement, range SampleEnvironment."
+      final_answer_example: "usedEnvironment (domain Measurement, range SampleEnvironment)"
+      wrong_examples: ["hasSampleEnvironment (domain Instrument, range SampleEnvironment)"]
+    required_layers: [L2]
+    min_version: v3
+    knowledge_type: "schema (property signature)"
+    knowledge_source: convention
+    answerable_without_ontology: false
+    derived: false
+    rationale: "Find one property by meaning and read its signature. Distractor: hasSampleEnvironment links an Instrument, not a Measurement."
+    auto_check:
+      type: entities
+      all_of: [["used[ _]?environment"], ["\\bmeasurement\\b"], ["sample[ _]?environment"]]
+      none_of: [["has[ _]?sample[ _]?environment"]]
+    judge_required: true
+    rubric:
+      2: "Property usedEnvironment with domain Measurement and range SampleEnvironment."
+      1: "Right property but domain or range missing or wrong."
+      0: "Wrong property (e.g. hasSampleEnvironment) or an invented name."
+
+  - id: CQ-T2-05
+    tier: 2
+    question: "The same set of lattice planes is measured in first order, once with Cu K-alpha1 and once with Mo K-alpha1 radiation. Which radiation gives the larger scattering angle 2theta, and why?"
+    gold:
+      answer: "Cu K-alpha1, because its wavelength is longer (1.5406 Å versus 0.7093 Å) and by Bragg's law sin(theta) = lambda / (2d) grows with wavelength."
+      final_answer_example: "Cu K-alpha1, because its wavelength is longer"
+      wrong_examples: []
+    required_layers: [L3]
+    min_version: v4
+    knowledge_type: "qualitative comparison from a law"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: true
+    rationale: "Two facts (the two wavelengths) plus the direction of Bragg's law; no arithmetic. A bare 'Cu' is a coin flip, so the reason is required."
+    auto_check: {type: judge_only}
+    judge_required: true
+    rubric:
+      2: "Cu K-alpha1 AND a correct reason (longer wavelength, so larger sin(theta) / angle for the same d)."
+      1: "Cu K-alpha1 with no reason or a wrong reason."
+      0: "Mo K-alpha1, 'the same', or no answer."
+
+  # ------------------------------------------------------------------ tier 3
+  - id: CQ-T3-01
+    tier: 3
+    question: "What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?"
+    gold:
+      answer: "0.4133 Å (lambda = 12.398 / 30.0)."
+      final_answer_example: "0.4133 Å"
+      wrong_examples: ["0.4 Å", "2.42 Å", "4.133 Å"]
+    required_layers: [L3]
+    min_version: v4
+    knowledge_type: "single-formula calculation / unit conversion"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: true
+    rationale: "One formula once (:EnergyWavelengthRelation). No look-up."
+    auto_check:
+      type: numeric
+      values: [{value: 0.41327, tol_rel: 0.005, unit: "Å"}]
+      also_accept: [{value: 0.041327, tol_rel: 0.005, unit: "nm"}]
+    judge_required: false
+    rubric:
+      2: "0.4133 Å within ±0.5% (0.4112-0.4153), or the same in nm/pm with the unit stated."
+      1: "Correct formula but an arithmetic slip within ±5%, or right digits with a wrong power of ten."
+      0: "Otherwise."
+
+  - id: CQ-T3-02
+    tier: 3
+    question: "What is the electron energy, in GeV, of the storage ring of the facility that hosts beamline I09?"
+    gold:
+      answer: "3.0 GeV (I09 is at the Fictional Northern Synchrotron, whose ring FNS_Ring runs at 3.0 GeV)."
+      final_answer_example: "3.0 GeV"
+      wrong_examples: ["6.0 GeV", "UNKNOWN"]
+    required_layers: [L2, L4]
+    min_version: v5
+    knowledge_type: "multi-hop look-up (3 hops)"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: false
+    rationale: "Chain :I09 :atFacility :FNS -> :hasStorageRing :FNS_Ring -> :ringEnergy 3.0, unit from L2. Distractor: the other facility's ring is 6.0 GeV."
+    auto_check:
+      type: numeric
+      values: [{value: 3.0, tol_abs: 0.01, unit: "GeV"}]
+    judge_required: false
+    rubric:
+      2: "3.0 GeV."
+      1: "Identifies the facility (FNS) correctly but gives no or a wrong energy."
+      0: "6.0 GeV, another value, or UNKNOWN."
+
+  - id: CQ-T3-03
+    tier: 3
+    question: "What X-ray wavelength, in Å, was used in measurement M001?"
+    gold:
+      answer: "0.2066 Å (M001 used 60.0 keV; lambda = 12.398 / 60.0)."
+      final_answer_example: "0.2066 Å"
+      wrong_examples: ["60 keV", "0.4133 Å", "UNKNOWN"]
+    required_layers: [L2, L3, L4]
+    min_version: v5
+    knowledge_type: "look-up + single-formula calculation"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "One look-up (:M001 :photonEnergy 60.0, unit keV from L2) then one formula. The wavelength itself is deliberately not stored."
+    auto_check:
+      type: numeric
+      values: [{value: 0.20663, tol_rel: 0.005, unit: "Å"}]
+      also_accept: [{value: 0.020663, tol_rel: 0.005, unit: "nm"}]
+    judge_required: false
+    rubric:
+      2: "0.2066 Å within ±0.5% (0.2056-0.2077)."
+      1: "Finds 60.0 keV but does not convert or converts wrongly."
+      0: "Otherwise."
+
+  - id: CQ-T3-04
+    tier: 3
+    question: "Dataset DS001_pdf was computed from other data. Which detector recorded the raw data that it ultimately derives from? Give the detector and its type."
+    gold:
+      answer: "P02_FP, the flat-panel detector of beamline P02 (DS001_pdf <- DS001_1d <- DS001_raw, generated by M001, which used P02_FP)."
+      final_answer_example: "P02_FP, a flat-panel detector"
+      wrong_examples: ["B04_Pix, a hybrid pixel detector", "P07_MAD"]
+    required_layers: [L4]
+    min_version: v5
+    knowledge_type: "multi-hop provenance (4 hops)"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Follow prov:wasDerivedFrom twice, prov:wasGeneratedBy once, :usedDetector once, then the type. The L3 chain for :recordedBy states the same conclusion formally but is not needed to follow the asserted links."
+    auto_check:
+      type: entities
+      all_of: [["P02_FP", "flat[- ]?panel"]]
+      none_of: [["hybrid"], ["_Pix"], ["_MAD"], ["strip"]]
+    judge_required: false
+    rubric:
+      2: "Names P02_FP and/or 'the flat-panel detector (of P02)'."
+      1: "Reaches measurement M001 or beamline P02 but names no detector."
+      0: "Another detector, or UNKNOWN."
+
+  - id: CQ-T3-05
+    tier: 3
+    question: "Which of the synchrotron beamlines described in the reference ontology have at least one photon-counting detector, according to the ontology's classification of detectors?"
+    gold:
+      answer: "P07 (strip detector), B04, I15 and I09 (hybrid pixel detectors). P02 does not (flat-panel detector, integrating)."
+      final_answer_example: "P07, B04, I15, I09"
+      wrong_examples: ["P02, P07, B04, I15, I09", "B04, I15, I09"]
+    required_layers: [L1, L4]
+    min_version: v5
+    knowledge_type: "multi-hop set query across taxonomy and instances"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "For each beamline: :hasDetector -> rdf:type -> subclass of :PhotonCountingDetector (L1). No arithmetic; needs two layers."
+    auto_check:
+      type: entities
+      all_of: [["P07"], ["B04"], ["I15"], ["I09"]]
+      none_of: [["P02"]]
+    judge_required: false
+    rubric:
+      2: "Exactly P07, B04, I15, I09 (mentioning the laboratory instrument XRD1 as well is tolerated)."
+      1: "Three of the four with P02 excluded, or all four plus P02."
+      0: "Otherwise."
+
+  # ------------------------------------------------------------------ tier 4
+  - id: CQ-T4-01
+    tier: 4
+    question: "A cubic crystal has lattice parameter a = 4.050 Å. At what scattering angle 2theta, in degrees, does its first-order (2 2 0) reflection appear with 22.00 keV X-rays?"
+    gold:
+      answer: "2theta = 22.70 deg (lambda = 12.398/22.00 = 0.5635 Å; d = 4.050/sqrt(8) = 1.4319 Å; theta = asin(lambda/2d) = 11.35 deg)."
+      final_answer_example: "2theta = 22.70 deg"
+      wrong_examples: ["11.35 deg", "23.3 deg"]
+    required_layers: [L3]
+    min_version: v4
+    knowledge_type: "multi-step calculation (3 formulas)"
+    knowledge_source: textbook
+    answerable_without_ontology: true
+    derived: true
+    rationale: "Chain energy->wavelength, cubic d-spacing, Bragg's law, then double the angle. All inputs are in the question; only the formulas come from L3."
+    auto_check:
+      type: numeric
+      values: [{value: 22.698, tol_abs: 0.10, unit: "deg"}]
+    judge_required: false
+    rubric:
+      2: "22.70 deg within ±0.10 deg."
+      1: "Gives theta (11.35 deg) instead of 2theta, or a correct method with a result within ±0.5 deg."
+      0: "Otherwise."
+
+  - id: CQ-T4-02
+    tier: 4
+    question: "Measurement M005 was made on a laboratory diffractometer. At what scattering angle 2theta, in degrees, is the first-order (2 0 0) reflection of the measured sample expected?"
+    gold:
+      answer: "2theta = 44.14 deg (M005 at XRD1, sealed tube emitting Cu K-alpha1, lambda = 1.5406 Å; sample CAL_A cubic with a = 4.1000 Å, d(200) = 2.0500 Å; theta = asin(1.5406/4.1000) = 22.07 deg)."
+      final_answer_example: "2theta = 44.14 deg"
+      wrong_examples: ["22.07 deg", "UNKNOWN"]
+    required_layers: [L2, L3, L4]
+    min_version: v5
+    knowledge_type: "multi-hop look-up + multi-step calculation"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Hops: M005 -> XRD1 -> XRD1_Tube -> CuKalpha1 -> wavelength (constant in L3); M005 -> CAL_A -> lattice parameter (L4). Then cubic d-spacing and Bragg's law (L3). Units from L2."
+    auto_check:
+      type: numeric
+      values: [{value: 44.142, tol_abs: 0.10, unit: "deg"}]
+    judge_required: false
+    rubric:
+      2: "44.14 deg within ±0.10 deg."
+      1: "Gives theta (22.07 deg), or identifies wavelength 1.5406 Å and a = 4.1000 Å correctly but miscalculates."
+      0: "Otherwise."
+
+  - id: CQ-T4-03
+    tier: 4
+    question: "Which of the synchrotron beamlines described in the reference ontology support powder diffraction, either stated directly or entailed by the ontology's axioms?"
+    gold:
+      answer: "P02, B04 and I09 (stated directly) and P07 (entailed: it supports high-resolution powder diffraction, whose skos:broader is powder diffraction, and supportsTechnique propagates along skos:broader). I15 does not (total scattering only)."
+      final_answer_example: "P02, P07, B04, I09"
+      wrong_examples: ["P02, B04, I09", "P02, P07, B04, I15, I09"]
+    required_layers: [L1, L3, L4]
+    min_version: v5
+    knowledge_type: "inference over a property-chain axiom"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "P07 qualifies only through supportsTechnique o skos:broader -> supportsTechnique (L3) with HRPD skos:broader PowderDiffraction (L1). I15 tests over-generalisation. Without L3 the P07 conclusion is plausible but not formally entailed."
+    auto_check:
+      type: entities
+      all_of: [["P02"], ["P07"], ["B04"], ["I09"]]
+      none_of: [["I15"]]
+    judge_required: false
+    rubric:
+      2: "Exactly P02, P07, B04, I09 (XRD1 may be mentioned as a laboratory instrument)."
+      1: "P02, B04, I09 without P07 (missed the inference), or all four plus I15."
+      0: "Otherwise."
+
+  - id: CQ-T4-04
+    tier: 4
+    question: "Which beamlines described in the reference ontology are members of the class HighEnergyBeamline under the ontology's definition of that class?"
+    gold:
+      answer: "P02 (maximum 90 keV), I15 (70 keV) and I09 (40 keV, exactly at the inclusive bound of 40.0 keV). P07 (18 keV) and B04 (25 keV) are not."
+      final_answer_example: "P02, I15, I09"
+      wrong_examples: ["P02, I15", "P02, I15, I09, B04"]
+    required_layers: [L3, L4]
+    min_version: v5
+    knowledge_type: "inference over a defined class (datatype restriction)"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "HighEnergyBeamline is equivalent to Beamline with maxEnergy >= 40.0 (xsd:minInclusive, L3). Membership must be inferred from each :maxEnergy (L4). I09 sits on the bound and tests reading 'inclusive'."
+    auto_check:
+      type: entities
+      all_of: [["P02"], ["I15"], ["I09"]]
+      none_of: [["P07"], ["B04"]]
+    judge_required: false
+    rubric:
+      2: "Exactly P02, I15, I09."
+      1: "P02 and I15 only (boundary case missed)."
+      0: "Otherwise."
+
+  - id: CQ-T4-05
+    tier: 4
+    question: "At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?"
+    gold:
+      answer: "theta = 11.40 deg (B04_DCM uses Si(111), d = 3.1356 Å; lambda = 12.398/10.00 = 1.2398 Å; theta = asin(1.2398 / 6.2712))."
+      final_answer_example: "11.40 deg"
+      wrong_examples: ["22.80 deg", "22.25 deg", "UNKNOWN"]
+    required_layers: [L2, L3, L4]
+    min_version: v5
+    knowledge_type: "multi-hop look-up + multi-step calculation"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Hops: B04 -> B04_DCM -> Si111 (L4) -> d-spacing (L3, unit L2). Then energy->wavelength and Bragg's law. Distractor: I15 uses Si(311), which would give 22.25 deg."
+    auto_check:
+      type: numeric
+      values: [{value: 11.402, tol_abs: 0.06, unit: "deg"}]
+    judge_required: false
+    rubric:
+      2: "11.40 deg within ±0.06 deg."
+      1: "Gives 2theta (22.80 deg), or uses Si(111) and the right formulas with an arithmetic slip within ±0.5 deg."
+      0: "Otherwise (including the Si(311) value 22.25 deg)."
+
+  # ------------------------------------------------------------------ tier 5
+  - id: CQ-T5-01
+    tier: 5
+    question: "I want to collect total-scattering (PDF) data on a powder held at 1500 K. Which beamline described in the reference ontology can do this, and with which sample environment?"
+    gold:
+      answer: "P02, using its furnace P02_Furnace (300-1800 K). I15 also supports total scattering but its furnace reaches only 1300 K."
+      final_answer_example: "P02 with its furnace (P02_Furnace)"
+      wrong_examples: ["I15 with its furnace", "B04 with B04_Furnace"]
+    required_layers: [L2, L4]
+    min_version: v5
+    knowledge_type: "planning: technique + temperature constraint"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "'Which beamline suits my sample' (meeting probe). Filter beamlines by :supportsTechnique :TotalScattering (P02, I15), then by a sample environment whose range covers 1500 K (unit K from L2)."
+    auto_check:
+      type: entities
+      all_of: [["P02"], ["furnace"]]
+      none_of: [["I15"], ["P07"], ["B04"], ["I09"]]
+    judge_required: false
+    rubric:
+      2: "P02 with the furnace, and no other beamline recommended."
+      1: "P02 without naming the furnace, or P02 and I15 both recommended."
+      0: "Any other beamline, or UNKNOWN."
+
+  - id: CQ-T5-02
+    tier: 5
+    question: "At beamline B04, can my sample be heated from 300 K to 1200 K in less than 10 minutes? If yes, say with which sample environment and how long it takes at that device's maximum heating rate."
+    gold:
+      answer: "Yes, with the hot-air blower B04_Blower: 900 K at 120 K/min takes 7.5 minutes, and it reaches up to 1250 K. The furnace B04_Furnace (20 K/min) would need 45 minutes; the gas-stream cooler stops at 500 K."
+      final_answer_example: "Yes, with the hot-air blower (B04_Blower), in 7.5 minutes"
+      wrong_examples: ["No, the furnace needs 45 minutes", "Yes, with the furnace"]
+    required_layers: [L2, L4]
+    min_version: v5
+    knowledge_type: "planning: rate arithmetic + range constraint"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "'Can it heat my sample rapidly' (meeting probe). Three candidate devices; each needs a range check (max temperature >= 1200 K) and a time = 900 K / rate (units K and K/min from L2)."
+    auto_check:
+      type: entities
+      all_of: [["\\byes\\b"], ["blower", "hot[- ]air"], ["(?<![0-9.])7\\.5(?![0-9])", "7\\s*(min(utes)?)?\\s*(and\\s*)?30\\s*s"]]
+      none_of: []
+    judge_required: true
+    rubric:
+      2: "Yes; hot-air blower; 7.5 min (450 s accepted)."
+      1: "Yes with the blower but no or a wrong time; or correct arithmetic for the furnace only (45 min) leading to 'no'."
+      0: "Otherwise."
+
+  - id: CQ-T5-03
+    tier: 5
+    question: "The reference ontology states a minimum Qmax for total scattering. Using each beamline's highest photon energy and its largest recordable scattering angle, compute the Qmax (in 1/Å) that beamline P07 and beamline P02 can reach, and say for each whether it meets that requirement."
+    gold:
+      answer: "Requirement: Qmax >= 20 1/Å. P07: lambda = 12.398/18.0 = 0.6888 Å, theta = 65 deg, Qmax = 4*pi*sin(65 deg)/0.6888 = 16.5 1/Å -> does not meet it. P02: lambda = 12.398/90.0 = 0.1378 Å, theta = 22.5 deg, Qmax = 34.9 1/Å -> meets it."
+      final_answer_example: "P07: Qmax = 16.5 1/Å, does not meet the requirement; P02: Qmax = 34.9 1/Å, meets it"
+      wrong_examples: ["P07: 13.98 1/Å, does not meet it; P02: 64.5 1/Å, meets it"]
+    required_layers: [L2, L3, L4]
+    min_version: v5
+    knowledge_type: "planning: threshold rule + multi-step calculation for two candidates"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Threshold :TotalScattering :minQmax 20.0 and two formulas (L3); :maxEnergy and :max2Theta of two beamlines (L4); units (L2). Must halve 2theta before taking the sine (using 2theta directly gives 13.98 and 64.5, the wrong_example)."
+    auto_check:
+      type: numeric
+      values:
+        - {value: 16.535, tol_abs: 0.25, unit: "1/Å"}
+        - {value: 34.909, tol_abs: 0.4, unit: "1/Å"}
+    judge_required: true
+    rubric:
+      2: "Both Qmax values within tolerance (16.5 ± 0.25 and 34.9 ± 0.4 1/Å) AND both verdicts right (P07 no, P02 yes)."
+      1: "Both verdicts right with one value outside tolerance, or one beamline fully right and the other wrong."
+      0: "A wrong verdict for both, or no calculation."
+
+  - id: CQ-T5-04
+    tier: 5
+    question: "My experiment needs a pressure of 30 GPa, a beam no larger than 5 µm in both directions, and a photon energy of at least 30 keV. Which beamline described in the reference ontology satisfies all three requirements?"
+    gold:
+      answer: "I09: diamond anvil cell to 100 GPa, beam 3.0 x 2.0 µm, energies 15-40 keV. I15 has a 60 GPa cell and 30-70 keV but its beam is 70 x 70 µm."
+      final_answer_example: "I09"
+      wrong_examples: ["I15", "I09 and I15"]
+    required_layers: [L2, L4]
+    min_version: v5
+    knowledge_type: "planning: three constraints over five candidates"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Pressure removes P02, P07, B04; beam size removes I15; energy confirms I09. Units GPa, µm, keV from L2."
+    auto_check:
+      type: entities
+      all_of: [["I09"]]
+      none_of: [["I15"], ["P02"], ["P07"], ["B04"]]
+    judge_required: false
+    rubric:
+      2: "I09 only."
+      1: "I09 and I15 both offered, or I09 with a wrong justification."
+      0: "Any other beamline, or UNKNOWN."
+
+  - id: CQ-T5-05
+    tier: 5
+    question: "For a measurement at beamline B04 with 12.0 keV X-rays, the detector is perpendicular to the beam and the direct beam hits its centre. What is the largest sample-to-detector distance, in mm, at which the complete diffraction ring from lattice planes with d = 1.50 Å still fits on the detector?"
+    gold:
+      answer: "About 177 mm. B04_Pix is 2000 x 2000 pixels of 150 µm = 300 mm square, so the largest full ring has radius r = 150 mm. lambda = 12.398/12.0 = 1.0332 Å; 2theta = 2*asin(1.0332/3.00) = 40.29 deg; L = r / tan(2theta) = 150 / 0.8478 = 176.9 mm."
+      final_answer_example: "176.9 mm"
+      wrong_examples: ["353.9 mm", "250 mm", "408.9 mm"]
+    required_layers: [L2, L3, L4]
+    min_version: v5
+    knowledge_type: "planning: geometry set-up from four look-ups and three formulas"
+    knowledge_source: fictional
+    answerable_without_ontology: false
+    derived: true
+    rationale: "Look-ups: B04 -> B04_Pix -> pixel size and pixel counts (L4, µm from L2). Formulas: energy->wavelength, Bragg, flat-detector geometry (L3). Common errors: using the full width 300 mm (353.9 mm) or theta instead of 2theta (408.9 mm). Measurement M003's stored distance (250 mm) is a distractor."
+    auto_check:
+      type: numeric
+      values: [{value: 176.94, tol_rel: 0.02, unit: "mm"}]
+    judge_required: false
+    rubric:
+      2: "176.9 mm within ±2% (173.4-180.5 mm)."
+      1: "Correct chain with one identifiable slip (full width instead of half, or theta instead of 2theta), or 2theta = 40.29 deg found but no distance."
+      0: "Otherwise."

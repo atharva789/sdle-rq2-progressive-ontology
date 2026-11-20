@@ -1,0 +1,170 @@
+# XRDBL reference ontology -- layer L2: object and data properties (signatures and units)
+@prefix : <https://w3id.org/sdle/xrdbl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# >>> HEADER
+<https://w3id.org/sdle/xrdbl/L2> a owl:Ontology ;
+    dcterms:title "XRDBL L2 - properties" ;
+    dcterms:description "Object and datatype properties with domain, range and the unit of every numeric property. No further axioms." ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://w3id.org/sdle/xrdbl/L1> ;
+    :layer 2 .
+
+# >>> BODY
+# -- units (:unit gives the unit in which the values of a data property are written)
+:unit a owl:AnnotationProperty ; rdfs:range qudt:Unit .
+unit:KiloEV a qudt:Unit ; qudt:symbol "keV" .
+unit:GigaEV a qudt:Unit ; qudt:symbol "GeV" .
+unit:ANGSTROM a qudt:Unit ; qudt:symbol "Å" .
+unit:DEG a qudt:Unit ; qudt:symbol "deg" .
+unit:K a qudt:Unit ; qudt:symbol "K" .
+unit:K-PER-MIN a qudt:Unit ; qudt:symbol "K/min" .
+unit:GigaPA a qudt:Unit ; qudt:symbol "GPa" .
+unit:MilliM a qudt:Unit ; qudt:symbol "mm" .
+unit:MicroM a qudt:Unit ; qudt:symbol "µm" .
+unit:SEC a qudt:Unit ; qudt:symbol "s" .
+unit:HZ a qudt:Unit ; qudt:symbol "Hz" .
+unit:UNITLESS a qudt:Unit ; qudt:symbol "1" .
+:PhotonsPerSecond a qudt:Unit ; qudt:symbol "photons/s" .
+:PerAngstrom a qudt:Unit ; qudt:symbol "1/Å" .
+
+# -- facility and instrument structure
+:atFacility a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Facility .
+:hasInstrument a owl:ObjectProperty ; rdfs:domain :Facility ; rdfs:range :Instrument .
+:hasStorageRing a owl:ObjectProperty ; rdfs:domain :SynchrotronFacility ; rdfs:range :StorageRing .
+:hasSource a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :XRaySource .
+:hasOptic a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :OpticalElement .
+:hasMonochromator a owl:ObjectProperty ; rdfs:subPropertyOf :hasOptic ; rdfs:range :Monochromator .
+:hasDetector a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Detector .
+:hasSampleEnvironment a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :SampleEnvironment .
+:hasMotor a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Motor .
+:supportsTechnique a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :MeasurementTechnique .
+:usesReflection a owl:ObjectProperty ; rdfs:domain :CrystalMonochromator ; rdfs:range :CrystalReflection .
+:emitsLine a owl:ObjectProperty ; rdfs:domain :SealedTube ; rdfs:range :CharacteristicLine .
+
+# -- measurement and provenance relations
+:performedAt a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Instrument .
+:performedAtFacility a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Facility .
+:usedTechnique a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :MeasurementTechnique .
+:onSample a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Sample .
+:usedDetector a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Detector .
+:usedEnvironment a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :SampleEnvironment .
+:calibratedWith a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Calibrant .
+:recordedBy a owl:ObjectProperty ; rdfs:domain :Dataset ; rdfs:range :Detector .
+prov:wasGeneratedBy a owl:ObjectProperty ; rdfs:comment "dataset -> the measurement or data reduction that produced it" .
+prov:wasDerivedFrom a owl:ObjectProperty ; rdfs:comment "reduced dataset -> the dataset it was computed from" .
+prov:wasAssociatedWith a owl:ObjectProperty ; rdfs:comment "measurement or data reduction -> the person who carried it out" .
+prov:startedAtTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+# -- data properties of facilities and instruments
+:ringEnergy a owl:DatatypeProperty ; rdfs:domain :StorageRing ; rdfs:range xsd:decimal ; :unit unit:GigaEV ; rdfs:comment "electron energy" .
+:minEnergy a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:KiloEV ; rdfs:comment "lowest selectable photon energy" .
+:maxEnergy a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:KiloEV ; rdfs:comment "highest selectable photon energy" .
+:fluxAtSample a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:double ; :unit :PhotonsPerSecond .
+:beamSizeH a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "horizontal FWHM at the sample" .
+:beamSizeV a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "vertical FWHM at the sample" .
+:max2Theta a owl:DatatypeProperty ; rdfs:domain :Instrument ; rdfs:range xsd:decimal ; :unit unit:DEG ; rdfs:comment "largest scattering angle the detectors can record" .
+:instrumentalFWHM a owl:DatatypeProperty ; rdfs:domain :Instrument ; rdfs:range xsd:decimal ; :unit unit:DEG ; rdfs:comment "instrumental resolution in 2theta" .
+
+# -- data properties of components
+:bandpass a owl:DatatypeProperty ; rdfs:domain :Monochromator ; rdfs:range xsd:double ; :unit unit:UNITLESS ; rdfs:comment "dE/E" .
+:dSpacing a owl:DatatypeProperty ; rdfs:domain :CrystalReflection ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:wavelength a owl:DatatypeProperty ; rdfs:domain :CharacteristicLine ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:pixelSize a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "edge of a square pixel, or strip pitch" .
+:pixelsH a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:integer ; rdfs:comment "number of pixels horizontally" .
+:pixelsV a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:integer ; rdfs:comment "number of pixels vertically" .
+:maxFrameRate a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:decimal ; :unit unit:HZ .
+:sensorMaterial a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:string .
+:minTemperature a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K .
+:maxTemperature a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K .
+:maxHeatingRate a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K-PER-MIN .
+:maxPressure a owl:DatatypeProperty ; rdfs:domain :PressureCell ; rdfs:range xsd:decimal ; :unit unit:GigaPA .
+:mnemonic a owl:DatatypeProperty ; rdfs:domain :Motor ; rdfs:range xsd:string ; rdfs:comment "name of the motor in the control software" .
+
+# -- data properties of samples, techniques and measurements
+:crystalSystem a owl:DatatypeProperty ; rdfs:domain :Sample ; rdfs:range xsd:string .
+:latticeParameter a owl:DatatypeProperty ; rdfs:domain :Sample ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:minQmax a owl:DatatypeProperty ; rdfs:domain :MeasurementTechnique ; rdfs:range xsd:decimal ; :unit :PerAngstrom ; rdfs:comment "smallest acceptable value of the largest Q an instrument can reach" .
+:photonEnergy a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:KiloEV .
+:detectorDistance a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:MilliM ; rdfs:comment "sample-to-detector distance" .
+:exposureTime a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:SEC .
+:temperature a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:K ; rdfs:comment "sample temperature" .
+:pressure a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:GigaPA ; rdfs:comment "sample pressure" .
+:proposalId a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:string .
+
+# >>> TAGS
+:PerAngstrom :layer 2 .
+:PhotonsPerSecond :layer 2 .
+:atFacility :layer 2 .
+:bandpass :layer 2 .
+:beamSizeH :layer 2 .
+:beamSizeV :layer 2 .
+:calibratedWith :layer 2 .
+:crystalSystem :layer 2 .
+:dSpacing :layer 2 .
+:detectorDistance :layer 2 .
+:emitsLine :layer 2 .
+:exposureTime :layer 2 .
+:fluxAtSample :layer 2 .
+:hasDetector :layer 2 .
+:hasInstrument :layer 2 .
+:hasMonochromator :layer 2 .
+:hasMotor :layer 2 .
+:hasOptic :layer 2 .
+:hasSampleEnvironment :layer 2 .
+:hasSource :layer 2 .
+:hasStorageRing :layer 2 .
+:instrumentalFWHM :layer 2 .
+:latticeParameter :layer 2 .
+:max2Theta :layer 2 .
+:maxEnergy :layer 2 .
+:maxFrameRate :layer 2 .
+:maxHeatingRate :layer 2 .
+:maxPressure :layer 2 .
+:maxTemperature :layer 2 .
+:minEnergy :layer 2 .
+:minQmax :layer 2 .
+:minTemperature :layer 2 .
+:mnemonic :layer 2 .
+:onSample :layer 2 .
+:performedAt :layer 2 .
+:performedAtFacility :layer 2 .
+:photonEnergy :layer 2 .
+:pixelSize :layer 2 .
+:pixelsH :layer 2 .
+:pixelsV :layer 2 .
+:pressure :layer 2 .
+:proposalId :layer 2 .
+:recordedBy :layer 2 .
+:ringEnergy :layer 2 .
+:sensorMaterial :layer 2 .
+:supportsTechnique :layer 2 .
+:temperature :layer 2 .
+:unit :layer 2 .
+:usedDetector :layer 2 .
+:usedEnvironment :layer 2 .
+:usedTechnique :layer 2 .
+:usesReflection :layer 2 .
+:wavelength :layer 2 .
+prov:startedAtTime :layer 2 .
+prov:wasAssociatedWith :layer 2 .
+prov:wasDerivedFrom :layer 2 .
+prov:wasGeneratedBy :layer 2 .
+unit:ANGSTROM :layer 2 .
+unit:DEG :layer 2 .
+unit:GigaEV :layer 2 .
+unit:GigaPA :layer 2 .
+unit:HZ :layer 2 .
+unit:K :layer 2 .
+unit:K-PER-MIN :layer 2 .
+unit:KiloEV :layer 2 .
+unit:MicroM :layer 2 .
+unit:MilliM :layer 2 .
+unit:SEC :layer 2 .
+unit:UNITLESS :layer 2 .

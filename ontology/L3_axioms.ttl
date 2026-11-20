@@ -1,0 +1,93 @@
+# XRDBL reference ontology -- layer L3: axioms, constraints, quantitative relations, universal constants
+@prefix : <https://w3id.org/sdle/xrdbl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# >>> HEADER
+<https://w3id.org/sdle/xrdbl/L3> a owl:Ontology ;
+    dcterms:title "XRDBL L3 - axioms and quantitative relations" ;
+    dcterms:description "Disjointness, property characteristics, class restrictions, property chains, one threshold-defined class, technique requirements, physical formulas with unit conventions, and universal constants (characteristic lines, silicon reflections). General domain knowledge only; nothing about a particular facility." ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://w3id.org/sdle/xrdbl/L2> ;
+    :layer 3 .
+
+# >>> BODY
+# -- disjointness
+[] a owl:AllDisjointClasses ; owl:members ( :Facility :StorageRing :Instrument :Component :Sample :CharacteristicLine :CrystalReflection :Measurement :DataReduction :Dataset ) .
+[] a owl:AllDisjointClasses ; owl:members ( :XRaySource :OpticalElement :Detector :SampleEnvironment :Motor ) .
+[] a owl:AllDisjointClasses ; owl:members ( :BendingMagnet :InsertionDevice :SealedTube ) .
+:Beamline owl:disjointWith :LabDiffractometer .
+:Undulator owl:disjointWith :Wiggler .
+:PhotonCountingDetector owl:disjointWith :IntegratingDetector .
+:PowderSample owl:disjointWith :SingleCrystalSample .
+:RawDataset owl:disjointWith :ReducedDataset .
+
+# -- property characteristics
+:hasInstrument owl:inverseOf :atFacility .
+:atFacility a owl:FunctionalProperty .
+:hasSource a owl:FunctionalProperty .
+:performedAt a owl:FunctionalProperty .
+:onSample a owl:FunctionalProperty .
+:photonEnergy a owl:FunctionalProperty .
+
+# -- class restrictions
+:SynchrotronFacility rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasStorageRing ; owl:someValuesFrom :StorageRing ] .
+:Beamline rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :atFacility ; owl:someValuesFrom :SynchrotronFacility ] ,
+    [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom [ a owl:Class ; owl:unionOf ( :BendingMagnet :InsertionDevice ) ] ] ,
+    [ a owl:Restriction ; owl:onProperty :hasMonochromator ; owl:someValuesFrom :Monochromator ] ,
+    [ a owl:Restriction ; owl:onProperty :hasDetector ; owl:someValuesFrom :Detector ] .
+:LabDiffractometer rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom :SealedTube ] .
+:SealedTube rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :emitsLine ; owl:someValuesFrom :CharacteristicLine ] .
+:CrystalMonochromator rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :usesReflection ; owl:someValuesFrom :CrystalReflection ] .
+:Measurement rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :performedAt ; owl:someValuesFrom :Instrument ] ,
+    [ a owl:Restriction ; owl:onProperty :onSample ; owl:someValuesFrom :Sample ] ,
+    [ a owl:Restriction ; owl:onProperty :usedDetector ; owl:someValuesFrom :Detector ] .
+:RawDataset rdfs:subClassOf [ a owl:Restriction ; owl:onProperty prov:wasGeneratedBy ; owl:someValuesFrom :Measurement ] .
+:ReducedDataset rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty prov:wasGeneratedBy ; owl:someValuesFrom :DataReduction ] ,
+    [ a owl:Restriction ; owl:onProperty prov:wasDerivedFrom ; owl:someValuesFrom :Dataset ] .
+
+# -- property chains
+:performedAtFacility owl:propertyChainAxiom ( :performedAt :atFacility ) .
+:recordedBy owl:propertyChainAxiom ( prov:wasGeneratedBy :usedDetector ) , ( prov:wasDerivedFrom :recordedBy ) .
+:supportsTechnique owl:propertyChainAxiom ( :supportsTechnique skos:broader ) .
+
+# -- threshold-defined class and technique requirement (conventions of this ontology)
+:HighEnergyBeamline a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Beamline
+    [ a owl:Restriction ; owl:onProperty :maxEnergy ; owl:someValuesFrom
+        [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive 40.0 ] ) ] ] ) ] .
+:TotalScattering :minQmax 20.0 .
+
+# -- quantitative relations (:formula holds the equation and its unit convention)
+:PhysicalRelation a owl:Class .
+:formula a owl:DatatypeProperty ; rdfs:domain :PhysicalRelation ; rdfs:range xsd:string .
+:EnergyWavelengthRelation a :PhysicalRelation ; :formula "lambda = 12.398 / E   (lambda in Å, E in keV)" .
+:BraggLaw a :PhysicalRelation ; :formula "n * lambda = 2 * d * sin(theta)   (n = order of reflection, normally 1; theta = Bragg angle = half of the scattering angle 2theta)" .
+:CubicDSpacingRelation a :PhysicalRelation ; :formula "d = a / sqrt(h^2 + k^2 + l^2)   (cubic crystal; a = lattice parameter; h k l = Miller indices)" .
+:ScatteringVectorRelation a :PhysicalRelation ; :formula "Q = 4 * pi * sin(theta) / lambda = 2 * pi / d   (Q in 1/Å)" .
+:FlatDetectorRelation a :PhysicalRelation ; :formula "tan(2theta) = r / L   (flat detector perpendicular to the beam; r = distance on the detector from the direct-beam position; L = sample-to-detector distance)" .
+
+# -- universal constants
+:CuKalpha1 a :CharacteristicLine ; rdfs:label "Cu K-alpha1" ; :wavelength 1.5406 .
+:MoKalpha1 a :CharacteristicLine ; rdfs:label "Mo K-alpha1" ; :wavelength 0.7093 .
+:Si111 a :CrystalReflection ; rdfs:label "Si(111)" ; :dSpacing 3.1356 .
+:Si311 a :CrystalReflection ; rdfs:label "Si(311)" ; :dSpacing 1.6375 .
+
+# >>> TAGS
+:CuKalpha1 :layer 3 .
+:CubicDSpacingRelation :layer 3 .
+:EnergyWavelengthRelation :layer 3 .
+:FlatDetectorRelation :layer 3 .
+:HighEnergyBeamline :layer 3 .
+:MoKalpha1 :layer 3 .
+:PhysicalRelation :layer 3 .
+:ScatteringVectorRelation :layer 3 .
+:Si111 :layer 3 .
+:Si311 :layer 3 .
+:formula :layer 3 .

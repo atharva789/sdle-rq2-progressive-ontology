@@ -1,0 +1,235 @@
+# XRDBL reference ontology -- layer L4: instances, provenance records, worked examples
+# EVERY facility, beamline, device, sample, person, proposal and dataset in this file is FICTIONAL.
+@prefix : <https://w3id.org/sdle/xrdbl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# >>> HEADER
+<https://w3id.org/sdle/xrdbl/L4> a owl:Ontology ;
+    dcterms:title "XRDBL L4 - instances and worked examples" ;
+    dcterms:description "Two fictional synchrotron facilities with five beamlines, one fictional laboratory diffractometer, their devices, five measurements with PROV-O provenance, and three worked calculation examples. All individuals are invented; none describes a real facility." ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://w3id.org/sdle/xrdbl/L3> ;
+    :layer 4 .
+
+# >>> BODY
+# -- facilities
+:ELS a :SynchrotronFacility ; rdfs:label "Example Light Source (ELS)" ; :hasStorageRing :ELS_Ring .
+:ELS_Ring a :StorageRing ; :ringEnergy 6.0 .
+:FNS a :SynchrotronFacility ; rdfs:label "Fictional Northern Synchrotron (FNS)" ; :hasStorageRing :FNS_Ring .
+:FNS_Ring a :StorageRing ; :ringEnergy 3.0 .
+:EUL a :Facility ; rdfs:label "Example University X-ray Laboratory (EUL)" .
+
+# -- beamline P02 (ELS)
+:P02 a :Beamline ; rdfs:label "P02" ; :atFacility :ELS ;
+    :hasSource :P02_U ; :hasMonochromator :P02_Mono ; :hasOptic :P02_CRL ; :hasDetector :P02_FP ;
+    :hasSampleEnvironment :P02_Furnace , :P02_Cooler ; :hasMotor :P02_M1 ;
+    :supportsTechnique :TotalScattering , :PowderDiffraction ;
+    :minEnergy 50.0 ; :maxEnergy 90.0 ; :fluxAtSample 2.0e12 ; :beamSizeH 500.0 ; :beamSizeV 500.0 ;
+    :max2Theta 45.0 ; :instrumentalFWHM 0.05 .
+:P02_U a :Undulator .
+:P02_Mono a :LaueMonochromator ; :usesReflection :Si111 ; :bandpass 1.0e-3 .
+:P02_CRL a :CompoundRefractiveLens .
+:P02_FP a :FlatPanelDetector ; :pixelSize 200.0 ; :pixelsH 2048 ; :pixelsV 2048 ; :maxFrameRate 15.0 ; :sensorMaterial "CsI" .
+:P02_Furnace a :Furnace ; :minTemperature 300.0 ; :maxTemperature 1800.0 ; :maxHeatingRate 50.0 .
+:P02_Cooler a :GasStreamCooler ; :minTemperature 90.0 ; :maxTemperature 500.0 ; :maxHeatingRate 6.0 .
+:P02_M1 a :Motor ; rdfs:label "sample stage vertical translation" ; :mnemonic "samz" .
+
+# -- beamline P07 (ELS)
+:P07 a :Beamline ; rdfs:label "P07" ; :atFacility :ELS ;
+    :hasSource :P07_U ; :hasMonochromator :P07_DCM ; :hasOptic :P07_Mirror ; :hasDetector :P07_MAD , :P07_Strip ;
+    :hasSampleEnvironment :P07_Cooler ;
+    :supportsTechnique :HighResolutionPowderDiffraction ;
+    :minEnergy 6.0 ; :maxEnergy 18.0 ; :fluxAtSample 5.0e12 ; :beamSizeH 1000.0 ; :beamSizeV 500.0 ;
+    :max2Theta 130.0 ; :instrumentalFWHM 0.004 .
+:P07_U a :Undulator .
+:P07_DCM a :DoubleCrystalMonochromator ; :usesReflection :Si111 ; :bandpass 1.4e-4 .
+:P07_Mirror a :Mirror .
+:P07_MAD a :MultiAnalyserDetector .
+:P07_Strip a :StripDetector ; :pixelSize 50.0 ; :maxFrameRate 100.0 ; :sensorMaterial "Si" .
+:P07_Cooler a :GasStreamCooler ; :minTemperature 80.0 ; :maxTemperature 500.0 ; :maxHeatingRate 6.0 .
+
+# -- beamline B04 (ELS)
+:B04 a :Beamline ; rdfs:label "B04" ; :atFacility :ELS ;
+    :hasSource :B04_BM ; :hasMonochromator :B04_DCM ; :hasOptic :B04_Mirror ; :hasDetector :B04_Pix ;
+    :hasSampleEnvironment :B04_Furnace , :B04_Blower , :B04_Cooler ; :hasMotor :B04_M1 , :B04_M2 , :B04_M3 ;
+    :supportsTechnique :PowderDiffraction , :GrazingIncidenceDiffraction ;
+    :minEnergy 5.0 ; :maxEnergy 25.0 ; :fluxAtSample 5.0e10 ; :beamSizeH 300.0 ; :beamSizeV 100.0 ;
+    :max2Theta 60.0 ; :instrumentalFWHM 0.03 .
+:B04_BM a :BendingMagnet .
+:B04_DCM a :DoubleCrystalMonochromator ; :usesReflection :Si111 ; :bandpass 2.0e-4 .
+:B04_Mirror a :Mirror .
+:B04_Pix a :HybridPixelDetector ; :pixelSize 150.0 ; :pixelsH 2000 ; :pixelsV 2000 ; :maxFrameRate 250.0 ; :sensorMaterial "Si" .
+:B04_Furnace a :Furnace ; :minTemperature 300.0 ; :maxTemperature 1273.0 ; :maxHeatingRate 20.0 .
+:B04_Blower a :HotAirBlower ; :minTemperature 300.0 ; :maxTemperature 1250.0 ; :maxHeatingRate 120.0 .
+:B04_Cooler a :GasStreamCooler ; :minTemperature 80.0 ; :maxTemperature 500.0 ; :maxHeatingRate 6.0 .
+:B04_M1 a :Motor ; rdfs:label "sample stage vertical translation" ; :mnemonic "sav" .
+:B04_M2 a :Motor ; rdfs:label "sample stage horizontal translation" ; :mnemonic "sah" .
+:B04_M3 a :Motor ; rdfs:label "detector translation along the beam" ; :mnemonic "dtx" .
+
+# -- beamline I15 (FNS)
+:I15 a :Beamline ; rdfs:label "I15" ; :atFacility :FNS ;
+    :hasSource :I15_W ; :hasMonochromator :I15_DCM ; :hasOptic :I15_Mirror ; :hasDetector :I15_Pix ;
+    :hasSampleEnvironment :I15_DAC , :I15_Furnace ;
+    :supportsTechnique :TotalScattering ;
+    :minEnergy 30.0 ; :maxEnergy 70.0 ; :fluxAtSample 8.0e11 ; :beamSizeH 70.0 ; :beamSizeV 70.0 ;
+    :max2Theta 50.0 ; :instrumentalFWHM 0.04 .
+:I15_W a :Wiggler .
+:I15_DCM a :DoubleCrystalMonochromator ; :usesReflection :Si311 ; :bandpass 3.0e-5 .
+:I15_Mirror a :Mirror .
+:I15_Pix a :HybridPixelDetector ; :pixelSize 172.0 ; :pixelsH 1500 ; :pixelsV 1700 ; :maxFrameRate 500.0 ; :sensorMaterial "CdTe" .
+:I15_DAC a :DiamondAnvilCell ; :maxPressure 60.0 .
+:I15_Furnace a :Furnace ; :minTemperature 300.0 ; :maxTemperature 1300.0 ; :maxHeatingRate 30.0 .
+
+# -- beamline I09 (FNS)
+:I09 a :Beamline ; rdfs:label "I09" ; :atFacility :FNS ;
+    :hasSource :I09_U ; :hasMonochromator :I09_DCM ; :hasOptic :I09_KB ; :hasDetector :I09_Pix ;
+    :hasSampleEnvironment :I09_DAC , :I09_Cooler ;
+    :supportsTechnique :SingleCrystalDiffraction , :PowderDiffraction ;
+    :minEnergy 15.0 ; :maxEnergy 40.0 ; :fluxAtSample 1.0e12 ; :beamSizeH 3.0 ; :beamSizeV 2.0 ;
+    :max2Theta 40.0 ; :instrumentalFWHM 0.02 .
+:I09_U a :Undulator .
+:I09_DCM a :DoubleCrystalMonochromator ; :usesReflection :Si111 ; :bandpass 1.4e-4 .
+:I09_KB a :KBMirror .
+:I09_Pix a :HybridPixelDetector ; :pixelSize 75.0 ; :pixelsH 2000 ; :pixelsV 2200 ; :maxFrameRate 1000.0 ; :sensorMaterial "CdTe" .
+:I09_DAC a :DiamondAnvilCell ; :maxPressure 100.0 .
+:I09_Cooler a :GasStreamCooler ; :minTemperature 80.0 ; :maxTemperature 400.0 ; :maxHeatingRate 6.0 .
+
+# -- laboratory diffractometer XRD1 (EUL)
+:XRD1 a :LabDiffractometer ; rdfs:label "XRD1" ; :atFacility :EUL ;
+    :hasSource :XRD1_Tube ; :hasDetector :XRD1_Strip ;
+    :supportsTechnique :PowderDiffraction ; :max2Theta 140.0 ; :instrumentalFWHM 0.06 .
+:XRD1_Tube a :SealedTube ; :emitsLine :CuKalpha1 .
+:XRD1_Strip a :StripDetector ; :pixelSize 75.0 ; :sensorMaterial "Si" .
+
+# -- samples and people
+:CAL_A a :Calibrant ; rdfs:label "CAL-A reference powder" ; :crystalSystem "cubic" ; :latticeParameter 4.1000 .
+:S001 a :PowderSample ; rdfs:label "S-001 oxide powder" ; :crystalSystem "cubic" ; :latticeParameter 3.9200 .
+:S002 a :PowderSample ; rdfs:label "S-002 alloy powder" ; :crystalSystem "cubic" ; :latticeParameter 3.6000 .
+:S003 a :ThinFilmSample ; rdfs:label "S-003 thin film" .
+:S004 a :SingleCrystalSample ; rdfs:label "S-004 crystal" .
+:Rivera a prov:Person ; rdfs:label "A. Rivera" .
+:Okafor a prov:Person ; rdfs:label "L. Okafor" .
+:Lindqvist a prov:Person ; rdfs:label "M. Lindqvist" .
+
+# -- measurements
+:M001 a :Measurement ; :performedAt :P02 ; :usedTechnique :TotalScattering ; :onSample :S001 ;
+    :usedDetector :P02_FP ; :usedEnvironment :P02_Furnace ; :calibratedWith :CAL_A ;
+    :photonEnergy 60.0 ; :detectorDistance 300.0 ; :temperature 1100.0 ; :exposureTime 10.0 ;
+    :proposalId "ELS-2025-0142" ; prov:wasAssociatedWith :Rivera ; prov:startedAtTime "2025-03-14T22:10:00Z"^^xsd:dateTime .
+:M002 a :Measurement ; :performedAt :P07 ; :usedTechnique :HighResolutionPowderDiffraction ; :onSample :S002 ;
+    :usedDetector :P07_MAD ; :usedEnvironment :P07_Cooler ; :calibratedWith :CAL_A ;
+    :photonEnergy 15.0 ; :temperature 100.0 ; :exposureTime 1800.0 ;
+    :proposalId "ELS-2025-0207" ; prov:wasAssociatedWith :Okafor ; prov:startedAtTime "2025-05-02T09:30:00Z"^^xsd:dateTime .
+:M003 a :Measurement ; :performedAt :B04 ; :usedTechnique :GrazingIncidenceDiffraction ; :onSample :S003 ;
+    :usedDetector :B04_Pix ; :photonEnergy 12.0 ; :detectorDistance 250.0 ; :exposureTime 5.0 ;
+    :proposalId "ELS-2025-0207" ; prov:wasAssociatedWith :Okafor ; prov:startedAtTime "2025-05-03T14:05:00Z"^^xsd:dateTime .
+:M004 a :Measurement ; :performedAt :I09 ; :usedTechnique :SingleCrystalDiffraction ; :onSample :S004 ;
+    :usedDetector :I09_Pix ; :usedEnvironment :I09_DAC ;
+    :photonEnergy 32.0 ; :detectorDistance 220.0 ; :pressure 38.0 ; :exposureTime 0.5 ;
+    :proposalId "FNS-2025-0031" ; prov:wasAssociatedWith :Lindqvist ; prov:startedAtTime "2025-06-21T03:45:00Z"^^xsd:dateTime .
+:M005 a :Measurement ; :performedAt :XRD1 ; :usedTechnique :PowderDiffraction ; :onSample :CAL_A ;
+    :usedDetector :XRD1_Strip ; :exposureTime 600.0 ;
+    prov:wasAssociatedWith :Rivera ; prov:startedAtTime "2025-02-27T16:00:00Z"^^xsd:dateTime .
+
+# -- datasets and data reductions
+:DS001_raw a :RawDataset ; prov:wasGeneratedBy :M001 .
+:DS001_1d a :ReducedDataset ; prov:wasDerivedFrom :DS001_raw ; prov:wasGeneratedBy :R001 .
+:DS001_pdf a :ReducedDataset ; prov:wasDerivedFrom :DS001_1d ; prov:wasGeneratedBy :R002 .
+:DS002_raw a :RawDataset ; prov:wasGeneratedBy :M002 .
+:DS003_raw a :RawDataset ; prov:wasGeneratedBy :M003 .
+:DS003_1d a :ReducedDataset ; prov:wasDerivedFrom :DS003_raw ; prov:wasGeneratedBy :R003 .
+:DS004_raw a :RawDataset ; prov:wasGeneratedBy :M004 .
+:DS005_raw a :RawDataset ; prov:wasGeneratedBy :M005 .
+:R001 a :DataReduction ; rdfs:label "azimuthal integration" ; prov:wasAssociatedWith :Okafor .
+:R002 a :DataReduction ; rdfs:label "Fourier transform to PDF" ; prov:wasAssociatedWith :Rivera .
+:R003 a :DataReduction ; rdfs:label "azimuthal integration" ; prov:wasAssociatedWith :Okafor .
+
+# -- worked examples (:steps shows a solved calculation)
+:WorkedExample a owl:Class .
+:steps a owl:DatatypeProperty ; rdfs:domain :WorkedExample ; rdfs:range xsd:string .
+:WE1 a :WorkedExample ; rdfs:label "photon energy to wavelength" ; :steps "E = 20.0 keV. lambda = 12.398 / 20.0 = 0.6199 Å." .
+:WE2 a :WorkedExample ; rdfs:label "scattering angle from Bragg's law" ; :steps "lambda = 1.0000 Å, d = 2.5000 Å, n = 1. sin(theta) = lambda / (2 * d) = 0.2000. theta = asin(0.2000) = 11.54 deg. 2theta = 2 * theta = 23.07 deg." .
+:WE3 a :WorkedExample ; rdfs:label "d-spacing of a cubic crystal" ; :steps "a = 5.000 Å, (h k l) = (2 1 1). d = 5.000 / sqrt(4 + 1 + 1) = 5.000 / 2.4495 = 2.041 Å." .
+
+# >>> TAGS
+:B04 :layer 4 .
+:B04_BM :layer 4 .
+:B04_Blower :layer 4 .
+:B04_Cooler :layer 4 .
+:B04_DCM :layer 4 .
+:B04_Furnace :layer 4 .
+:B04_M1 :layer 4 .
+:B04_M2 :layer 4 .
+:B04_M3 :layer 4 .
+:B04_Mirror :layer 4 .
+:B04_Pix :layer 4 .
+:CAL_A :layer 4 .
+:DS001_1d :layer 4 .
+:DS001_pdf :layer 4 .
+:DS001_raw :layer 4 .
+:DS002_raw :layer 4 .
+:DS003_1d :layer 4 .
+:DS003_raw :layer 4 .
+:DS004_raw :layer 4 .
+:DS005_raw :layer 4 .
+:ELS :layer 4 .
+:ELS_Ring :layer 4 .
+:EUL :layer 4 .
+:FNS :layer 4 .
+:FNS_Ring :layer 4 .
+:I09 :layer 4 .
+:I09_Cooler :layer 4 .
+:I09_DAC :layer 4 .
+:I09_DCM :layer 4 .
+:I09_KB :layer 4 .
+:I09_Pix :layer 4 .
+:I09_U :layer 4 .
+:I15 :layer 4 .
+:I15_DAC :layer 4 .
+:I15_DCM :layer 4 .
+:I15_Furnace :layer 4 .
+:I15_Mirror :layer 4 .
+:I15_Pix :layer 4 .
+:I15_W :layer 4 .
+:Lindqvist :layer 4 .
+:M001 :layer 4 .
+:M002 :layer 4 .
+:M003 :layer 4 .
+:M004 :layer 4 .
+:M005 :layer 4 .
+:Okafor :layer 4 .
+:P02 :layer 4 .
+:P02_CRL :layer 4 .
+:P02_Cooler :layer 4 .
+:P02_FP :layer 4 .
+:P02_Furnace :layer 4 .
+:P02_M1 :layer 4 .
+:P02_Mono :layer 4 .
+:P02_U :layer 4 .
+:P07 :layer 4 .
+:P07_Cooler :layer 4 .
+:P07_DCM :layer 4 .
+:P07_MAD :layer 4 .
+:P07_Mirror :layer 4 .
+:P07_Strip :layer 4 .
+:P07_U :layer 4 .
+:R001 :layer 4 .
+:R002 :layer 4 .
+:R003 :layer 4 .
+:Rivera :layer 4 .
+:S001 :layer 4 .
+:S002 :layer 4 .
+:S003 :layer 4 .
+:S004 :layer 4 .
+:WE1 :layer 4 .
+:WE2 :layer 4 .
+:WE3 :layer 4 .
+:WorkedExample :layer 4 .
+:XRD1 :layer 4 .
+:XRD1_Strip :layer 4 .
+:XRD1_Tube :layer 4 .
+:steps :layer 4 .

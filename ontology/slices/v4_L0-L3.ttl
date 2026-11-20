@@ -1,0 +1,311 @@
+@prefix : <https://w3id.org/sdle/xrdbl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# ==== XRDBL layer L0: vocabulary (terms and definitions) ====
+# -- facilities and instruments
+:Facility a skos:Concept ; skos:prefLabel "facility" ; skos:definition "Site that operates X-ray instruments for users." .
+:SynchrotronFacility a skos:Concept ; skos:prefLabel "synchrotron light source" ; skos:altLabel "synchrotron" ; skos:definition "Facility where electrons circulating in a storage ring emit intense X-rays that feed many beamlines." .
+:StorageRing a skos:Concept ; skos:prefLabel "storage ring" ; skos:definition "Ring of magnets that keeps an electron beam circulating at a fixed energy." .
+:Instrument a skos:Concept ; skos:prefLabel "X-ray instrument" ; skos:definition "Complete apparatus that delivers X-rays to a sample and records the scattered signal." .
+:Beamline a skos:Concept ; skos:prefLabel "beamline" ; skos:definition "Instrument at a synchrotron that transports X-rays from a source through optics to the sample and detector." .
+:LabDiffractometer a skos:Concept ; skos:prefLabel "laboratory diffractometer" ; skos:definition "Stand-alone diffraction instrument fed by a sealed X-ray tube." .
+:Motor a skos:Concept ; skos:prefLabel "motor" ; skos:altLabel "positioner" ; skos:definition "Motorised axis that moves the sample or a device; addressed in the control software by a short mnemonic." .
+
+# -- X-ray sources
+:XRaySource a skos:Concept ; skos:prefLabel "X-ray source" ; skos:definition "Device that emits the X-ray beam." .
+:BendingMagnet a skos:Concept ; skos:prefLabel "bending magnet" ; skos:altLabel "BM" ; skos:definition "Dipole magnet of the storage ring; emits a broad continuous spectrum." .
+:InsertionDevice a skos:Concept ; skos:prefLabel "insertion device" ; skos:altLabel "ID" ; skos:definition "Periodic magnet array placed in a straight section of the storage ring to generate intense X-rays." .
+:Undulator a skos:Concept ; skos:prefLabel "undulator" ; skos:definition "Source in which many weak magnet periods make the electrons emit very bright, narrow harmonic peaks." .
+:Wiggler a skos:Concept ; skos:prefLabel "wiggler" ; skos:definition "Source in which a few strong magnet periods make the electrons emit a broad, intense spectrum reaching high energies." .
+:SealedTube a skos:Concept ; skos:prefLabel "sealed X-ray tube" ; skos:definition "Laboratory source in which electrons hit a metal anode (e.g. Cu, Mo) that emits its characteristic lines." .
+:CharacteristicLine a skos:Concept ; skos:prefLabel "characteristic emission line" ; skos:definition "Sharp X-ray line at a wavelength specific to the emitting element, e.g. K-alpha1." .
+
+# -- optics
+:OpticalElement a skos:Concept ; skos:prefLabel "optical element" ; skos:altLabel "optic" ; skos:definition "Device that filters, shapes or focuses the beam between source and sample." .
+:Monochromator a skos:Concept ; skos:prefLabel "monochromator" ; skos:definition "Optic that selects a narrow band of photon energies from the source spectrum." .
+:DoubleCrystalMonochromator a skos:Concept ; skos:prefLabel "double-crystal monochromator" ; skos:altLabel "DCM" ; skos:definition "Two parallel perfect crystals diffracting in succession, so the exit beam stays parallel to the incident beam." .
+:LaueMonochromator a skos:Concept ; skos:prefLabel "Laue monochromator" ; skos:definition "Bent crystal diffracting in transmission; common at high photon energies." .
+:MultilayerMonochromator a skos:Concept ; skos:prefLabel "multilayer monochromator" ; skos:altLabel "DMM" ; skos:definition "Pair of synthetic multilayer reflectors; wider energy band and higher flux than crystals." .
+:CrystalReflection a skos:Concept ; skos:prefLabel "crystal reflection" ; skos:definition "Family of lattice planes of a crystal, named by material and Miller indices, e.g. Si(111)." .
+:Mirror a skos:Concept ; skos:prefLabel "X-ray mirror" ; skos:definition "Grazing-incidence reflecting surface that focuses or collimates the beam and rejects higher harmonics." .
+:KBMirror a skos:Concept ; skos:prefLabel "Kirkpatrick-Baez mirror pair" ; skos:altLabel "KB mirrors" ; skos:definition "Two crossed curved reflecting surfaces, one focusing horizontally and one vertically, giving a micrometre-sized beam." .
+:CompoundRefractiveLens a skos:Concept ; skos:prefLabel "compound refractive lens" ; skos:altLabel "CRL" ; skos:definition "Stack of many small refractive lenses that focuses hard X-rays." .
+:Slits a skos:Concept ; skos:prefLabel "slits" ; skos:definition "Adjustable blades that define the beam size." .
+
+# -- detectors
+:Detector a skos:Concept ; skos:prefLabel "X-ray detector" ; skos:definition "Device that records the scattered X-ray intensity." .
+:AreaDetector a skos:Concept ; skos:prefLabel "area detector" ; skos:altLabel "2D detector" ; skos:definition "Detector that records a two-dimensional image of the scattering." .
+:HybridPixelDetector a skos:Concept ; skos:prefLabel "hybrid pixel detector" ; skos:altLabel "pixel-array detector" ; skos:definition "Semiconductor sensor (Si or CdTe) bonded pixel by pixel to readout chips." .
+:FlatPanelDetector a skos:Concept ; skos:prefLabel "flat-panel detector" ; skos:definition "Large scintillator-coated amorphous-silicon panel; efficient at high photon energies." .
+:CCDDetector a skos:Concept ; skos:prefLabel "CCD detector" ; skos:definition "Phosphor screen coupled to a charge-coupled device." .
+:StripDetector a skos:Concept ; skos:prefLabel "strip detector" ; skos:altLabel "microstrip detector" ; skos:definition "Silicon sensor divided into parallel strips that records a one-dimensional pattern quickly." .
+:MultiAnalyserDetector a skos:Concept ; skos:prefLabel "multi-analyser detector" ; skos:altLabel "MAC" ; skos:definition "Several analyser crystals, each followed by a point counter, scanned in 2theta; gives the narrowest powder peaks." .
+
+# -- samples and sample environments
+:Sample a skos:Concept ; skos:prefLabel "sample" ; skos:definition "Material specimen placed in the beam." .
+:PowderSample a skos:Concept ; skos:prefLabel "powder sample" ; skos:definition "Sample made of many small, randomly oriented crystallites." .
+:SingleCrystalSample a skos:Concept ; skos:prefLabel "single-crystal sample" ; skos:definition "Sample consisting of one crystal." .
+:ThinFilmSample a skos:Concept ; skos:prefLabel "thin-film sample" ; skos:definition "Thin layer of material on a substrate." .
+:Calibrant a skos:Concept ; skos:prefLabel "calibrant" ; skos:altLabel "calibration standard" ; skos:definition "Reference powder of accurately known lattice parameter, measured to calibrate the wavelength and the detector geometry." .
+:SampleEnvironment a skos:Concept ; skos:prefLabel "sample environment" ; skos:definition "Device that sets the conditions of the sample (temperature, pressure) during a measurement." .
+:Furnace a skos:Concept ; skos:prefLabel "furnace" ; skos:definition "Enclosure that heats the sample by resistive or radiative heating." .
+:HotAirBlower a skos:Concept ; skos:prefLabel "hot-air blower" ; skos:altLabel "gas blower" ; skos:definition "Nozzle that heats the sample with a stream of hot gas; allows fast temperature changes." .
+:GasStreamCooler a skos:Concept ; skos:prefLabel "gas-stream cooler" ; skos:altLabel "cryostream" ; skos:definition "Nozzle that cools the sample with a stream of cold nitrogen gas." .
+:DiamondAnvilCell a skos:Concept ; skos:prefLabel "diamond anvil cell" ; skos:altLabel "DAC" ; skos:definition "Cell that squeezes a tiny sample between two diamonds to very high pressure." .
+
+# -- measurement techniques
+:MeasurementTechnique a skos:Concept ; skos:prefLabel "measurement technique" ; skos:definition "Method of X-ray data collection and analysis." .
+:XRayDiffraction a skos:Concept ; skos:prefLabel "X-ray diffraction" ; skos:altLabel "XRD" ; skos:definition "Technique that measures X-rays scattered elastically by lattice planes to determine crystal structure." .
+:PowderDiffraction a skos:Concept ; skos:prefLabel "powder diffraction" ; skos:altLabel "PXRD", "XRPD" ; skos:definition "Diffraction from a powder sample, recorded as intensity versus scattering angle." .
+:HighResolutionPowderDiffraction a skos:Concept ; skos:prefLabel "high-resolution powder diffraction" ; skos:altLabel "HRPD" ; skos:definition "Diffraction from a powder with very narrow instrumental peak width, to separate overlapping reflections." .
+:SingleCrystalDiffraction a skos:Concept ; skos:prefLabel "single-crystal diffraction" ; skos:altLabel "SCXRD" ; skos:definition "Diffraction from one crystal rotated in the beam, recording individual reflections." .
+:GrazingIncidenceDiffraction a skos:Concept ; skos:prefLabel "grazing-incidence diffraction" ; skos:altLabel "GIXRD" ; skos:definition "Diffraction with the beam at a very small angle to a surface, to probe thin films." .
+:TotalScattering a skos:Concept ; skos:prefLabel "total scattering" ; skos:altLabel "PDF analysis" ; skos:definition "Technique that uses Bragg and diffuse scattering out to high Q to obtain the pair distribution function (PDF) of the local structure." .
+:SmallAngleScattering a skos:Concept ; skos:prefLabel "small-angle X-ray scattering" ; skos:altLabel "SAXS" ; skos:definition "Technique that measures scattering at very small angles to probe nanometre-scale structure." .
+
+# -- physical quantities and relations
+:PhotonEnergy a skos:Concept ; skos:prefLabel "photon energy" ; skos:altLabel "E" ; skos:definition "Energy of one X-ray photon; inversely proportional to the wavelength." .
+:Wavelength a skos:Concept ; skos:prefLabel "wavelength" ; skos:altLabel "lambda" ; skos:definition "Wavelength of the X-rays." .
+:DSpacing a skos:Concept ; skos:prefLabel "d-spacing" ; skos:altLabel "interplanar spacing" ; skos:definition "Perpendicular distance between adjacent parallel lattice planes of one family." .
+:MillerIndices a skos:Concept ; skos:prefLabel "Miller indices" ; skos:altLabel "hkl" ; skos:definition "Three integers (h k l) that name a family of lattice planes." .
+:LatticeParameter a skos:Concept ; skos:prefLabel "lattice parameter" ; skos:definition "Edge length of the crystal unit cell." .
+:BraggAngle a skos:Concept ; skos:prefLabel "Bragg angle" ; skos:altLabel "theta" ; skos:definition "Angle between the incident beam and the diffracting lattice planes." .
+:ScatteringAngle a skos:Concept ; skos:prefLabel "scattering angle" ; skos:altLabel "2theta", "two-theta" ; skos:definition "Angle between the incident beam and the diffracted beam; twice the Bragg angle." .
+:BraggLaw a skos:Concept ; skos:prefLabel "Bragg's law" ; skos:definition "Condition for diffraction from lattice planes; relates wavelength, d-spacing and Bragg angle." .
+:ScatteringVector a skos:Concept ; skos:prefLabel "scattering vector magnitude" ; skos:altLabel "Q", "momentum transfer" ; skos:definition "Size of the change in X-ray wavevector on scattering; the reciprocal-space coordinate of a diffraction pattern." .
+:Flux a skos:Concept ; skos:prefLabel "photon flux" ; skos:definition "Number of photons per second delivered to the sample." .
+:Bandpass a skos:Concept ; skos:prefLabel "energy bandpass" ; skos:altLabel "energy resolution" ; skos:definition "Relative width dE/E of the energy band passed by a monochromator." .
+:FWHM a skos:Concept ; skos:prefLabel "full width at half maximum" ; skos:altLabel "FWHM" ; skos:definition "Width of a peak measured at half its maximum height." .
+:InstrumentalResolution a skos:Concept ; skos:prefLabel "instrumental resolution" ; skos:definition "Peak width (FWHM in 2theta) contributed by the instrument alone." .
+:BeamSize a skos:Concept ; skos:prefLabel "beam size" ; skos:definition "Width (FWHM) of the X-ray beam at the sample, horizontal and vertical." .
+
+# -- measurements, data and provenance
+:Measurement a skos:Concept ; skos:prefLabel "measurement" ; skos:altLabel "scan" ; skos:definition "One data collection on one sample at one instrument with fixed settings." .
+:Dataset a skos:Concept ; skos:prefLabel "dataset" ; skos:definition "Stored data produced by a measurement or by processing." .
+:RawDataset a skos:Concept ; skos:prefLabel "raw dataset" ; skos:definition "Detector output exactly as recorded." .
+:ReducedDataset a skos:Concept ; skos:prefLabel "reduced dataset" ; skos:definition "Data obtained by processing another dataset, e.g. a 1D pattern or a PDF." .
+:DataReduction a skos:Concept ; skos:prefLabel "data reduction" ; skos:definition "Processing step that turns one dataset into another, e.g. azimuthal integration of detector images into a 1D pattern." .
+
+# ==== XRDBL layer L1: class taxonomy ====
+# -- facilities and instruments
+:Facility a owl:Class .
+:SynchrotronFacility a owl:Class ; rdfs:subClassOf :Facility .
+:StorageRing a owl:Class .
+:Instrument a owl:Class .
+:Beamline a owl:Class ; rdfs:subClassOf :Instrument .
+:LabDiffractometer a owl:Class ; rdfs:subClassOf :Instrument .
+
+# -- components of an instrument
+:Component a owl:Class .
+:Motor a owl:Class ; rdfs:subClassOf :Component .
+:XRaySource a owl:Class ; rdfs:subClassOf :Component .
+:BendingMagnet a owl:Class ; rdfs:subClassOf :XRaySource .
+:InsertionDevice a owl:Class ; rdfs:subClassOf :XRaySource .
+:Undulator a owl:Class ; rdfs:subClassOf :InsertionDevice .
+:Wiggler a owl:Class ; rdfs:subClassOf :InsertionDevice .
+:SealedTube a owl:Class ; rdfs:subClassOf :XRaySource .
+:OpticalElement a owl:Class ; rdfs:subClassOf :Component .
+:Monochromator a owl:Class ; rdfs:subClassOf :OpticalElement .
+:CrystalMonochromator a owl:Class ; rdfs:subClassOf :Monochromator .
+:DoubleCrystalMonochromator a owl:Class ; rdfs:subClassOf :CrystalMonochromator .
+:LaueMonochromator a owl:Class ; rdfs:subClassOf :CrystalMonochromator .
+:MultilayerMonochromator a owl:Class ; rdfs:subClassOf :Monochromator .
+:Mirror a owl:Class ; rdfs:subClassOf :OpticalElement .
+:KBMirror a owl:Class ; rdfs:subClassOf :Mirror .
+:CompoundRefractiveLens a owl:Class ; rdfs:subClassOf :OpticalElement .
+:Slits a owl:Class ; rdfs:subClassOf :OpticalElement .
+:Detector a owl:Class ; rdfs:subClassOf :Component .
+:AreaDetector a owl:Class ; rdfs:subClassOf :Detector .
+:PhotonCountingDetector a owl:Class ; rdfs:subClassOf :Detector .
+:IntegratingDetector a owl:Class ; rdfs:subClassOf :Detector .
+:HybridPixelDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :PhotonCountingDetector .
+:FlatPanelDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :IntegratingDetector .
+:CCDDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :IntegratingDetector .
+:StripDetector a owl:Class ; rdfs:subClassOf :PhotonCountingDetector .
+:MultiAnalyserDetector a owl:Class ; rdfs:subClassOf :Detector .
+:SampleEnvironment a owl:Class ; rdfs:subClassOf :Component .
+:HeatingDevice a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:CoolingDevice a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:PressureCell a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:Furnace a owl:Class ; rdfs:subClassOf :HeatingDevice .
+:HotAirBlower a owl:Class ; rdfs:subClassOf :HeatingDevice .
+:GasStreamCooler a owl:Class ; rdfs:subClassOf :CoolingDevice .
+:DiamondAnvilCell a owl:Class ; rdfs:subClassOf :PressureCell .
+
+# -- samples and reference objects
+:Sample a owl:Class .
+:PowderSample a owl:Class ; rdfs:subClassOf :Sample .
+:SingleCrystalSample a owl:Class ; rdfs:subClassOf :Sample .
+:ThinFilmSample a owl:Class ; rdfs:subClassOf :Sample .
+:Calibrant a owl:Class ; rdfs:subClassOf :PowderSample .
+:CharacteristicLine a owl:Class .
+:CrystalReflection a owl:Class .
+
+# -- measurement techniques (individuals ordered by skos:broader)
+:MeasurementTechnique a owl:Class ; rdfs:subClassOf skos:Concept .
+:XRayDiffraction a :MeasurementTechnique .
+:PowderDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:HighResolutionPowderDiffraction a :MeasurementTechnique ; skos:broader :PowderDiffraction .
+:SingleCrystalDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:GrazingIncidenceDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:TotalScattering a :MeasurementTechnique .
+:SmallAngleScattering a :MeasurementTechnique .
+
+# -- measurements, data and provenance (aligned to PROV-O)
+:Measurement a owl:Class ; rdfs:subClassOf prov:Activity .
+:DataReduction a owl:Class ; rdfs:subClassOf prov:Activity .
+:Dataset a owl:Class ; rdfs:subClassOf prov:Entity .
+:RawDataset a owl:Class ; rdfs:subClassOf :Dataset .
+:ReducedDataset a owl:Class ; rdfs:subClassOf :Dataset .
+
+# ==== XRDBL layer L2: properties and units ====
+# -- units (:unit gives the unit in which the values of a data property are written)
+:unit a owl:AnnotationProperty ; rdfs:range qudt:Unit .
+unit:KiloEV a qudt:Unit ; qudt:symbol "keV" .
+unit:GigaEV a qudt:Unit ; qudt:symbol "GeV" .
+unit:ANGSTROM a qudt:Unit ; qudt:symbol "Å" .
+unit:DEG a qudt:Unit ; qudt:symbol "deg" .
+unit:K a qudt:Unit ; qudt:symbol "K" .
+unit:K-PER-MIN a qudt:Unit ; qudt:symbol "K/min" .
+unit:GigaPA a qudt:Unit ; qudt:symbol "GPa" .
+unit:MilliM a qudt:Unit ; qudt:symbol "mm" .
+unit:MicroM a qudt:Unit ; qudt:symbol "µm" .
+unit:SEC a qudt:Unit ; qudt:symbol "s" .
+unit:HZ a qudt:Unit ; qudt:symbol "Hz" .
+unit:UNITLESS a qudt:Unit ; qudt:symbol "1" .
+:PhotonsPerSecond a qudt:Unit ; qudt:symbol "photons/s" .
+:PerAngstrom a qudt:Unit ; qudt:symbol "1/Å" .
+
+# -- facility and instrument structure
+:atFacility a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Facility .
+:hasInstrument a owl:ObjectProperty ; rdfs:domain :Facility ; rdfs:range :Instrument .
+:hasStorageRing a owl:ObjectProperty ; rdfs:domain :SynchrotronFacility ; rdfs:range :StorageRing .
+:hasSource a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :XRaySource .
+:hasOptic a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :OpticalElement .
+:hasMonochromator a owl:ObjectProperty ; rdfs:subPropertyOf :hasOptic ; rdfs:range :Monochromator .
+:hasDetector a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Detector .
+:hasSampleEnvironment a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :SampleEnvironment .
+:hasMotor a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :Motor .
+:supportsTechnique a owl:ObjectProperty ; rdfs:domain :Instrument ; rdfs:range :MeasurementTechnique .
+:usesReflection a owl:ObjectProperty ; rdfs:domain :CrystalMonochromator ; rdfs:range :CrystalReflection .
+:emitsLine a owl:ObjectProperty ; rdfs:domain :SealedTube ; rdfs:range :CharacteristicLine .
+
+# -- measurement and provenance relations
+:performedAt a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Instrument .
+:performedAtFacility a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Facility .
+:usedTechnique a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :MeasurementTechnique .
+:onSample a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Sample .
+:usedDetector a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Detector .
+:usedEnvironment a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :SampleEnvironment .
+:calibratedWith a owl:ObjectProperty ; rdfs:domain :Measurement ; rdfs:range :Calibrant .
+:recordedBy a owl:ObjectProperty ; rdfs:domain :Dataset ; rdfs:range :Detector .
+prov:wasGeneratedBy a owl:ObjectProperty ; rdfs:comment "dataset -> the measurement or data reduction that produced it" .
+prov:wasDerivedFrom a owl:ObjectProperty ; rdfs:comment "reduced dataset -> the dataset it was computed from" .
+prov:wasAssociatedWith a owl:ObjectProperty ; rdfs:comment "measurement or data reduction -> the person who carried it out" .
+prov:startedAtTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+# -- data properties of facilities and instruments
+:ringEnergy a owl:DatatypeProperty ; rdfs:domain :StorageRing ; rdfs:range xsd:decimal ; :unit unit:GigaEV ; rdfs:comment "electron energy" .
+:minEnergy a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:KiloEV ; rdfs:comment "lowest selectable photon energy" .
+:maxEnergy a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:KiloEV ; rdfs:comment "highest selectable photon energy" .
+:fluxAtSample a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:double ; :unit :PhotonsPerSecond .
+:beamSizeH a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "horizontal FWHM at the sample" .
+:beamSizeV a owl:DatatypeProperty ; rdfs:domain :Beamline ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "vertical FWHM at the sample" .
+:max2Theta a owl:DatatypeProperty ; rdfs:domain :Instrument ; rdfs:range xsd:decimal ; :unit unit:DEG ; rdfs:comment "largest scattering angle the detectors can record" .
+:instrumentalFWHM a owl:DatatypeProperty ; rdfs:domain :Instrument ; rdfs:range xsd:decimal ; :unit unit:DEG ; rdfs:comment "instrumental resolution in 2theta" .
+
+# -- data properties of components
+:bandpass a owl:DatatypeProperty ; rdfs:domain :Monochromator ; rdfs:range xsd:double ; :unit unit:UNITLESS ; rdfs:comment "dE/E" .
+:dSpacing a owl:DatatypeProperty ; rdfs:domain :CrystalReflection ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:wavelength a owl:DatatypeProperty ; rdfs:domain :CharacteristicLine ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:pixelSize a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:decimal ; :unit unit:MicroM ; rdfs:comment "edge of a square pixel, or strip pitch" .
+:pixelsH a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:integer ; rdfs:comment "number of pixels horizontally" .
+:pixelsV a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:integer ; rdfs:comment "number of pixels vertically" .
+:maxFrameRate a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:decimal ; :unit unit:HZ .
+:sensorMaterial a owl:DatatypeProperty ; rdfs:domain :Detector ; rdfs:range xsd:string .
+:minTemperature a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K .
+:maxTemperature a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K .
+:maxHeatingRate a owl:DatatypeProperty ; rdfs:domain :SampleEnvironment ; rdfs:range xsd:decimal ; :unit unit:K-PER-MIN .
+:maxPressure a owl:DatatypeProperty ; rdfs:domain :PressureCell ; rdfs:range xsd:decimal ; :unit unit:GigaPA .
+:mnemonic a owl:DatatypeProperty ; rdfs:domain :Motor ; rdfs:range xsd:string ; rdfs:comment "name of the motor in the control software" .
+
+# -- data properties of samples, techniques and measurements
+:crystalSystem a owl:DatatypeProperty ; rdfs:domain :Sample ; rdfs:range xsd:string .
+:latticeParameter a owl:DatatypeProperty ; rdfs:domain :Sample ; rdfs:range xsd:decimal ; :unit unit:ANGSTROM .
+:minQmax a owl:DatatypeProperty ; rdfs:domain :MeasurementTechnique ; rdfs:range xsd:decimal ; :unit :PerAngstrom ; rdfs:comment "smallest acceptable value of the largest Q an instrument can reach" .
+:photonEnergy a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:KiloEV .
+:detectorDistance a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:MilliM ; rdfs:comment "sample-to-detector distance" .
+:exposureTime a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:SEC .
+:temperature a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:K ; rdfs:comment "sample temperature" .
+:pressure a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:decimal ; :unit unit:GigaPA ; rdfs:comment "sample pressure" .
+:proposalId a owl:DatatypeProperty ; rdfs:domain :Measurement ; rdfs:range xsd:string .
+
+# ==== XRDBL layer L3: axioms, formulas and constants ====
+# -- disjointness
+[] a owl:AllDisjointClasses ; owl:members ( :Facility :StorageRing :Instrument :Component :Sample :CharacteristicLine :CrystalReflection :Measurement :DataReduction :Dataset ) .
+[] a owl:AllDisjointClasses ; owl:members ( :XRaySource :OpticalElement :Detector :SampleEnvironment :Motor ) .
+[] a owl:AllDisjointClasses ; owl:members ( :BendingMagnet :InsertionDevice :SealedTube ) .
+:Beamline owl:disjointWith :LabDiffractometer .
+:Undulator owl:disjointWith :Wiggler .
+:PhotonCountingDetector owl:disjointWith :IntegratingDetector .
+:PowderSample owl:disjointWith :SingleCrystalSample .
+:RawDataset owl:disjointWith :ReducedDataset .
+
+# -- property characteristics
+:hasInstrument owl:inverseOf :atFacility .
+:atFacility a owl:FunctionalProperty .
+:hasSource a owl:FunctionalProperty .
+:performedAt a owl:FunctionalProperty .
+:onSample a owl:FunctionalProperty .
+:photonEnergy a owl:FunctionalProperty .
+
+# -- class restrictions
+:SynchrotronFacility rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasStorageRing ; owl:someValuesFrom :StorageRing ] .
+:Beamline rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :atFacility ; owl:someValuesFrom :SynchrotronFacility ] ,
+    [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom [ a owl:Class ; owl:unionOf ( :BendingMagnet :InsertionDevice ) ] ] ,
+    [ a owl:Restriction ; owl:onProperty :hasMonochromator ; owl:someValuesFrom :Monochromator ] ,
+    [ a owl:Restriction ; owl:onProperty :hasDetector ; owl:someValuesFrom :Detector ] .
+:LabDiffractometer rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasSource ; owl:someValuesFrom :SealedTube ] .
+:SealedTube rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :emitsLine ; owl:someValuesFrom :CharacteristicLine ] .
+:CrystalMonochromator rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :usesReflection ; owl:someValuesFrom :CrystalReflection ] .
+:Measurement rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty :performedAt ; owl:someValuesFrom :Instrument ] ,
+    [ a owl:Restriction ; owl:onProperty :onSample ; owl:someValuesFrom :Sample ] ,
+    [ a owl:Restriction ; owl:onProperty :usedDetector ; owl:someValuesFrom :Detector ] .
+:RawDataset rdfs:subClassOf [ a owl:Restriction ; owl:onProperty prov:wasGeneratedBy ; owl:someValuesFrom :Measurement ] .
+:ReducedDataset rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty prov:wasGeneratedBy ; owl:someValuesFrom :DataReduction ] ,
+    [ a owl:Restriction ; owl:onProperty prov:wasDerivedFrom ; owl:someValuesFrom :Dataset ] .
+
+# -- property chains
+:performedAtFacility owl:propertyChainAxiom ( :performedAt :atFacility ) .
+:recordedBy owl:propertyChainAxiom ( prov:wasGeneratedBy :usedDetector ) , ( prov:wasDerivedFrom :recordedBy ) .
+:supportsTechnique owl:propertyChainAxiom ( :supportsTechnique skos:broader ) .
+
+# -- threshold-defined class and technique requirement (conventions of this ontology)
+:HighEnergyBeamline a owl:Class ; owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Beamline
+    [ a owl:Restriction ; owl:onProperty :maxEnergy ; owl:someValuesFrom
+        [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive 40.0 ] ) ] ] ) ] .
+:TotalScattering :minQmax 20.0 .
+
+# -- quantitative relations (:formula holds the equation and its unit convention)
+:PhysicalRelation a owl:Class .
+:formula a owl:DatatypeProperty ; rdfs:domain :PhysicalRelation ; rdfs:range xsd:string .
+:EnergyWavelengthRelation a :PhysicalRelation ; :formula "lambda = 12.398 / E   (lambda in Å, E in keV)" .
+:BraggLaw a :PhysicalRelation ; :formula "n * lambda = 2 * d * sin(theta)   (n = order of reflection, normally 1; theta = Bragg angle = half of the scattering angle 2theta)" .
+:CubicDSpacingRelation a :PhysicalRelation ; :formula "d = a / sqrt(h^2 + k^2 + l^2)   (cubic crystal; a = lattice parameter; h k l = Miller indices)" .
+:ScatteringVectorRelation a :PhysicalRelation ; :formula "Q = 4 * pi * sin(theta) / lambda = 2 * pi / d   (Q in 1/Å)" .
+:FlatDetectorRelation a :PhysicalRelation ; :formula "tan(2theta) = r / L   (flat detector perpendicular to the beam; r = distance on the detector from the direct-beam position; L = sample-to-detector distance)" .
+
+# -- universal constants
+:CuKalpha1 a :CharacteristicLine ; rdfs:label "Cu K-alpha1" ; :wavelength 1.5406 .
+:MoKalpha1 a :CharacteristicLine ; rdfs:label "Mo K-alpha1" ; :wavelength 0.7093 .
+:Si111 a :CrystalReflection ; rdfs:label "Si(111)" ; :dSpacing 3.1356 .
+:Si311 a :CrystalReflection ; rdfs:label "Si(311)" ; :dSpacing 1.6375 .

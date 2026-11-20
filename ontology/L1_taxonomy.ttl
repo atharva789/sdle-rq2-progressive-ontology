@@ -1,0 +1,96 @@
+# XRDBL reference ontology -- layer L1: class taxonomy
+@prefix : <https://w3id.org/sdle/xrdbl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# >>> HEADER
+<https://w3id.org/sdle/xrdbl/L1> a owl:Ontology ;
+    dcterms:title "XRDBL L1 - taxonomy" ;
+    dcterms:description "OWL classes with rdfs:subClassOf, plus the skos:broader hierarchy of measurement techniques. The L0 concept IRIs are reused as class IRIs (OWL 2 punning)." ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <https://w3id.org/sdle/xrdbl/L0> ;
+    :layer 1 .
+
+# >>> BODY
+# -- facilities and instruments
+:Facility a owl:Class .
+:SynchrotronFacility a owl:Class ; rdfs:subClassOf :Facility .
+:StorageRing a owl:Class .
+:Instrument a owl:Class .
+:Beamline a owl:Class ; rdfs:subClassOf :Instrument .
+:LabDiffractometer a owl:Class ; rdfs:subClassOf :Instrument .
+
+# -- components of an instrument
+:Component a owl:Class .
+:Motor a owl:Class ; rdfs:subClassOf :Component .
+:XRaySource a owl:Class ; rdfs:subClassOf :Component .
+:BendingMagnet a owl:Class ; rdfs:subClassOf :XRaySource .
+:InsertionDevice a owl:Class ; rdfs:subClassOf :XRaySource .
+:Undulator a owl:Class ; rdfs:subClassOf :InsertionDevice .
+:Wiggler a owl:Class ; rdfs:subClassOf :InsertionDevice .
+:SealedTube a owl:Class ; rdfs:subClassOf :XRaySource .
+:OpticalElement a owl:Class ; rdfs:subClassOf :Component .
+:Monochromator a owl:Class ; rdfs:subClassOf :OpticalElement .
+:CrystalMonochromator a owl:Class ; rdfs:subClassOf :Monochromator .
+:DoubleCrystalMonochromator a owl:Class ; rdfs:subClassOf :CrystalMonochromator .
+:LaueMonochromator a owl:Class ; rdfs:subClassOf :CrystalMonochromator .
+:MultilayerMonochromator a owl:Class ; rdfs:subClassOf :Monochromator .
+:Mirror a owl:Class ; rdfs:subClassOf :OpticalElement .
+:KBMirror a owl:Class ; rdfs:subClassOf :Mirror .
+:CompoundRefractiveLens a owl:Class ; rdfs:subClassOf :OpticalElement .
+:Slits a owl:Class ; rdfs:subClassOf :OpticalElement .
+:Detector a owl:Class ; rdfs:subClassOf :Component .
+:AreaDetector a owl:Class ; rdfs:subClassOf :Detector .
+:PhotonCountingDetector a owl:Class ; rdfs:subClassOf :Detector .
+:IntegratingDetector a owl:Class ; rdfs:subClassOf :Detector .
+:HybridPixelDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :PhotonCountingDetector .
+:FlatPanelDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :IntegratingDetector .
+:CCDDetector a owl:Class ; rdfs:subClassOf :AreaDetector , :IntegratingDetector .
+:StripDetector a owl:Class ; rdfs:subClassOf :PhotonCountingDetector .
+:MultiAnalyserDetector a owl:Class ; rdfs:subClassOf :Detector .
+:SampleEnvironment a owl:Class ; rdfs:subClassOf :Component .
+:HeatingDevice a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:CoolingDevice a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:PressureCell a owl:Class ; rdfs:subClassOf :SampleEnvironment .
+:Furnace a owl:Class ; rdfs:subClassOf :HeatingDevice .
+:HotAirBlower a owl:Class ; rdfs:subClassOf :HeatingDevice .
+:GasStreamCooler a owl:Class ; rdfs:subClassOf :CoolingDevice .
+:DiamondAnvilCell a owl:Class ; rdfs:subClassOf :PressureCell .
+
+# -- samples and reference objects
+:Sample a owl:Class .
+:PowderSample a owl:Class ; rdfs:subClassOf :Sample .
+:SingleCrystalSample a owl:Class ; rdfs:subClassOf :Sample .
+:ThinFilmSample a owl:Class ; rdfs:subClassOf :Sample .
+:Calibrant a owl:Class ; rdfs:subClassOf :PowderSample .
+:CharacteristicLine a owl:Class .
+:CrystalReflection a owl:Class .
+
+# -- measurement techniques (individuals ordered by skos:broader)
+:MeasurementTechnique a owl:Class ; rdfs:subClassOf skos:Concept .
+:XRayDiffraction a :MeasurementTechnique .
+:PowderDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:HighResolutionPowderDiffraction a :MeasurementTechnique ; skos:broader :PowderDiffraction .
+:SingleCrystalDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:GrazingIncidenceDiffraction a :MeasurementTechnique ; skos:broader :XRayDiffraction .
+:TotalScattering a :MeasurementTechnique .
+:SmallAngleScattering a :MeasurementTechnique .
+
+# -- measurements, data and provenance (aligned to PROV-O)
+:Measurement a owl:Class ; rdfs:subClassOf prov:Activity .
+:DataReduction a owl:Class ; rdfs:subClassOf prov:Activity .
+:Dataset a owl:Class ; rdfs:subClassOf prov:Entity .
+:RawDataset a owl:Class ; rdfs:subClassOf :Dataset .
+:ReducedDataset a owl:Class ; rdfs:subClassOf :Dataset .
+
+# >>> TAGS
+:Component :layer 1 .
+:CoolingDevice :layer 1 .
+:CrystalMonochromator :layer 1 .
+:HeatingDevice :layer 1 .
+:IntegratingDetector :layer 1 .
+:PhotonCountingDetector :layer 1 .
+:PressureCell :layer 1 .

@@ -1,0 +1,205 @@
+{
+  "ontology": "XRDBL",
+  "ontology_version": "0.1.0",
+  "namespace": "https://w3id.org/sdle/xrdbl#",
+  "namespace_note": "placeholder IRI, not registered",
+  "serialization": "turtle (hand-authored layer BODY text, concatenated; one prefix block)",
+  "hash": "SHA-256 over the UTF-8 bytes of the slice file = the exact text inserted into the prompt",
+  "layers": [
+    {
+      "triples": 241,
+      "skos_concepts": 68,
+      "classes": 0,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "annotation_properties": 0,
+      "named_individuals": 0,
+      "axiom_counts": {},
+      "layer": 0,
+      "file": "L0_vocabulary.ttl",
+      "title": "vocabulary (terms and definitions)",
+      "body_chars": 12473,
+      "body_tokens_est": 3321,
+      "tagged_resources": 68,
+      "file_sha256": "0bfd4a67127fe232041237f7a2f8a9c4138f2b339f326ab711efdf2a86640bc3"
+    },
+    {
+      "triples": 115,
+      "skos_concepts": 0,
+      "classes": 54,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "annotation_properties": 0,
+      "named_individuals": 7,
+      "axiom_counts": {
+        "rdfs:subClassOf": 50,
+        "skos:broader": 4
+      },
+      "layer": 1,
+      "file": "L1_taxonomy.ttl",
+      "title": "class taxonomy",
+      "body_chars": 3844,
+      "body_tokens_est": 1155,
+      "tagged_resources": 7,
+      "file_sha256": "57d588762900bae54a12a31df542b6e452a11107bd5dacaa0c8610d5fa255d04"
+    },
+    {
+      "triples": 228,
+      "skos_concepts": 0,
+      "classes": 0,
+      "object_properties": 23,
+      "datatype_properties": 31,
+      "annotation_properties": 1,
+      "named_individuals": 14,
+      "axiom_counts": {
+        "rdfs:subPropertyOf": 1,
+        "rdfs:domain": 49,
+        "rdfs:range": 52
+      },
+      "layer": 2,
+      "file": "L2_properties.ttl",
+      "title": "properties and units",
+      "body_chars": 7200,
+      "body_tokens_est": 2112,
+      "tagged_resources": 69,
+      "file_sha256": "ce984b00992a6e41d0ef92161e5968dd1b0d7507a40777d07239b6adcb15de8a"
+    },
+    {
+      "triples": 179,
+      "skos_concepts": 0,
+      "classes": 2,
+      "object_properties": 0,
+      "datatype_properties": 1,
+      "annotation_properties": 0,
+      "named_individuals": 9,
+      "axiom_counts": {
+        "rdfs:subClassOf": 14,
+        "rdfs:domain": 1,
+        "rdfs:range": 1,
+        "owl:disjointWith": 5,
+        "owl:AllDisjointClasses": 3,
+        "owl:inverseOf": 1,
+        "owl:FunctionalProperty": 5,
+        "owl:Restriction": 15,
+        "owl:propertyChainAxiom": 4,
+        "owl:equivalentClass": 1
+      },
+      "layer": 3,
+      "file": "L3_axioms.ttl",
+      "title": "axioms, formulas and constants",
+      "body_chars": 4564,
+      "body_tokens_est": 1312,
+      "tagged_resources": 11,
+      "file_sha256": "ffbaf97dd163165175c8f515e36f3b3cbef881c81925cdbe66e5d139f7b9b23a"
+    },
+    {
+      "triples": 342,
+      "skos_concepts": 0,
+      "classes": 1,
+      "object_properties": 0,
+      "datatype_properties": 1,
+      "annotation_properties": 0,
+      "named_individuals": 75,
+      "axiom_counts": {
+        "rdfs:domain": 1,
+        "rdfs:range": 1
+      },
+      "layer": 4,
+      "file": "L4_instances.ttl",
+      "title": "instances, provenance and worked examples",
+      "body_chars": 9586,
+      "body_tokens_est": 3509,
+      "tagged_resources": 77,
+      "file_sha256": "c5195744e650b0d7ae16a2eb71ea04c46878433cc6893f26f043fbf0e27abb29"
+    }
+  ],
+  "versions": [
+    {
+      "ontology_version": "v0",
+      "ontology_version_id": "xrdbl-0.1.0/v0/ttl/e3b0c44298fc",
+      "layers": [],
+      "file": "slices/v0_none.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chars": 0,
+      "utf8_bytes": 0,
+      "tokens_est": 0,
+      "triples": 0
+    },
+    {
+      "ontology_version": "v1",
+      "ontology_version_id": "xrdbl-0.1.0/v1/ttl/df32670b27f9",
+      "layers": [
+        "L0"
+      ],
+      "file": "slices/v1_L0.ttl",
+      "sha256": "df32670b27f92c702de1dcbb9cffa4deb313043266849bd4b82b7cd01ac137d1",
+      "chars": 12635,
+      "utf8_bytes": 12635,
+      "tokens_est": 3379,
+      "triples": 241
+    },
+    {
+      "ontology_version": "v2",
+      "ontology_version_id": "xrdbl-0.1.0/v2/ttl/f6d0bda41e0b",
+      "layers": [
+        "L0",
+        "L1"
+      ],
+      "file": "slices/v2_L0-L1.ttl",
+      "sha256": "f6d0bda41e0b1443b1736f699541e504b616b77f4183df7373e10d124e698c0c",
+      "chars": 16672,
+      "utf8_bytes": 16672,
+      "tokens_est": 4607,
+      "triples": 356
+    },
+    {
+      "ontology_version": "v3",
+      "ontology_version_id": "xrdbl-0.1.0/v3/ttl/1dad7993fd49",
+      "layers": [
+        "L0",
+        "L1",
+        "L2"
+      ],
+      "file": "slices/v3_L0-L2.ttl",
+      "sha256": "1dad7993fd4940349b35bc8010e612d9f554eed88d4e49f4fb8ff5b6224d62ef",
+      "chars": 24066,
+      "utf8_bytes": 24069,
+      "tokens_est": 6783,
+      "triples": 584
+    },
+    {
+      "ontology_version": "v4",
+      "ontology_version_id": "xrdbl-0.1.0/v4/ttl/5cae885d90dd",
+      "layers": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "file": "slices/v4_L0-L3.ttl",
+      "sha256": "5cae885d90ddbcd2f1500d5b3eb23cd1768add05248848a7c18a7939d26b6226",
+      "chars": 28690,
+      "utf8_bytes": 28695,
+      "tokens_est": 8112,
+      "triples": 763
+    },
+    {
+      "ontology_version": "v5",
+      "ontology_version_id": "xrdbl-0.1.0/v5/ttl/c06478ff8108",
+      "layers": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "file": "slices/v5_L0-L4.ttl",
+      "sha256": "c06478ff8108a620bd3bb4068151faa9ba6297ce3bec58b9754c26e29d9182a9",
+      "chars": 38347,
+      "utf8_bytes": 38357,
+      "tokens_est": 11639,
+      "triples": 1105
+    }
+  ],
+  "token_method": "tiktoken cl100k_base (proxy; NOT Gemma's tokenizer)"
+}
