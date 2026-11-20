@@ -66,7 +66,7 @@ These are the texts actually placed in the prompt:
 
 The full id of a version is `xrdbl-<semver>/v<K>/<format>/<first 12 hex of SHA-256>`, for example `xrdbl-0.1.0/v4/ttl/5cae885d90dd`. The SHA-256 is over the UTF-8 bytes of the exact slice text. Full hashes are in `ontology/slices/manifest.json`.
 
-v5 is about 11.6k proxy tokens. The default Ollama 0.13.5 context length is 4096, so every request must set `num_ctx` high enough (the loader spec uses 32768).
+v5 is about 11.6k proxy tokens. The default Ollama 0.13.5 context length is 4096, so every request must set `num_ctx` high enough. The loader spec proposed 32768 until calibrated; the 2026-11-20 run uses **16384** (`client/run_rq2.py` flags rows whose prompt looks truncated with `TRUNCATION_SUSPECT` in `notes`).
 
 ### Design principles
 
@@ -88,6 +88,24 @@ Specified in `ontology/LOADER_SPEC.md`. In short:
 - **Fresh chat every attempt.** Each attempt is one stateless `/api/chat` call with a system message and a user message. A retry at v*K* does not see the failed answer at v(*K*−1). The question text is identical at every version. For v1–v5 the slice is inserted in the user message before the question and is treated as authoritative.
 - **Escalation.** For one model and one CQ: start at **v0**; if the score is **2**, stop and record the minimum sufficient version; otherwise step up one level. At most six attempts (v0…v5). If v5 fails, the outcome is `exhausted`. The next CQ starts again at v0.
 - **Preferred execution.** Because attempts are stateless, the adaptive path is a subset of a full grid (every CQ × every version). The loader spec recommends running the grid first, judging offline, and reading the adaptive result off it.
+
+## How to run (Pioneer, 2026-11-20 plan)
+
+Prerequisites: read [`AGENTS.md`](AGENTS.md) and [`hpc/skills/`](hpc/skills/); Atharva has approved the night's plan; two **Ollama Server** sessions are Running (4B on `gpup100`, 27B + judge on `gpul40s`) with the models already pulled into the symlinked store (`readlink -f ~/.ollama/models` checked first); one **Code Server** CPU session is the client.
+
+```bash
+ALLOWED_DIR=/home/axg1395/CSE_MSE_RXF131/cradle-members/mds3/axg1395
+cd "$ALLOWED_DIR" && git clone https://github.com/atharva789/sdle-rq2-progressive-ontology.git sdle-rq2   # first time only
+cd sdle-rq2 && git pull --ff-only
+export OLLAMA_URL_4B=http://<4B-host>:<port>  OLLAMA_URL_27B=http://<27B-host>:<port>   # from each session's connection.yml
+./client/run_rq2.sh            # both models concurrently; judge = mistral-small3.2:24b on the 27B endpoint
+```
+
+- Output: `results/<RUN_ID>/results.csv` (primary; the 22 run-log columns, one row per attempt, header once, every field quoted so multi-line answers are safe), plus `results.jsonl`, `run.log`, `runner_<model>.log`, `meta_<model>.json`.
+- **Resume:** re-run with the same `RUN_ID=<id> ./client/run_rq2.sh`; finished attempts and already-satisfied CQs are skipped.
+- Stops cleanly at `DEADLINE` (default 05:45 ET), on SIGTERM/Ctrl-C, and always unloads models (`keep_alive: 0`). It never pulls models and writes only under `$ALLOWED_DIR/sdle-rq2/results/`.
+- Options (env): `MODELS="4b"` or `"27b"`, `CQS=CQ-T1-01,CQ-T1-02`, `MAX_VERSION=v5`, `NUM_CTX=16384`, `JUDGE_URL`, `HPC_JOB_ID_4B` / `HPC_JOB_ID_27B` (fills `hpc_job_id`).
+- Pure stdlib Python 3; `inputs/run_inputs.json` is precompiled from `ontology/cqs.yaml` + `ontology/slices/` by `client/build_inputs.py` (box side, needs pyyaml). Re-run it whenever the CQs or slices change.
 
 ## Competency-question ladder
 
@@ -136,6 +154,9 @@ Raw recon transcripts and OnDemand observation dumps are **not** in this reposit
 ├── RUN_NOTES.md               # design-run notes and token-count cross-check
 ├── FABLE_PROMPT.md            # prompt used to design the ontology
 ├── fable_run.json / .err      # metadata from that design run
+├── AGENTS.md / CLAUDE.md      # agent + contributor instructions (read first)
+├── client/                    # run_rq2.py (runner), run_rq2.sh (launcher), build_inputs.py
+├── inputs/run_inputs.json     # precompiled CQs + slices for the stdlib runner
 ├── ontology/
 │   ├── DESIGN.md              # full design (layers, protocol, threats, open decisions)
 │   ├── LOADER_SPEC.md         # experiment loop, Ollama calls, log schema

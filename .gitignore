@@ -35,3 +35,6 @@ tokenizer*/
 Thumbs.db
 *.swp
 *~
+
+# Run outputs (copied back to the box separately)
+results/
