@@ -40,3 +40,6 @@ Thumbs.db
 results/*
 !results/rq2-20261120/
 !results/pilot1/
+
+# interp notebook local caches/outputs
+.cache-interp/
