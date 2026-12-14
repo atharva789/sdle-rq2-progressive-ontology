@@ -16,7 +16,9 @@
 
 This repository holds the design, reference ontology, competency-question (CQ) ladder, and HPC safety material for **RQ2** in the SDLE (Case Western Reserve University) line of work: does **progressive loading of a reference ontology** change how well a small versus a large Gemma 3 model answers questions about X-ray diffraction and synchrotron beamlines?
 
-No model has been run against these questions yet. This repository documents the experiment; it does not report results.
+The first full run (`rq2-20261120`, Nov 20, 2026) is in `results/` and summarized in [`analysis/BRIEF.md`](analysis/BRIEF.md): Gemma 3 27B satisfied 19/25 CQs, the 4B 12/25, and L3 unlocked nothing.
+
+**New (Dec 14, 2026): web-search condition and formal verification.** A model-gated web-search rung now sits between the bare model (v0) and the ontology layers. Five parallel search backends are implemented and tested, and every answer is also checked mechanically against the ontology and physics. The HPC run is pending Atharva's approval. Jump to [Web search as an intermediate rung](#web-search-as-an-intermediate-rung-dec-2026).
 
 The research question name **RQ2** is Atharva Gupta's current label for this progressive-loading study. It is not the “form of the ontology versus its content” row from the October artifact table. That naming difference is recorded in `ontology/DESIGN.md`.
 
@@ -134,6 +136,41 @@ Of the 25 CQs, 20 can be scored by a rule (`ontology/validate_cqs.py`); 5 also n
 
 **Model policy:** only American or Mistral models. Chinese models (Qwen, DeepSeek, and similar) are not used.
 
+## Web search as an intermediate rung (Dec 2026)
+
+```
+v0 (no tools) -> v0+web (model MAY search, only when uncertain) -> v1 L0 -> v2 +L1 -> v3 +L2 -> v4 +L3 -> v5 +L4
+```
+
+- **Loop** ([`client/agent_loop.py`](client/agent_loop.py)). Ollama 0.13.5 rejects native tools for these Gemma 3 GGUFs (verified), so the loop uses a strict prompt protocol.
+  - Every reply starts with `CONFIDENCE: <0-100>` (a logged self-report).
+  - The model then writes either one `SEARCH: <query>` line, after which the harness cuts any trailing text, runs the search and returns the results as a user turn, or an answer ending in `FINAL ANSWER:`.
+  - Limits: at most 3 searches, 3 results and 6,000 characters per search. Temperature is 0 with the baseline's seed. The model never sees which backend answered.
+- **Arms.**
+  - `v0+web:<backend>`: the model decides whether to search. This is the primary arm.
+  - `v0+webforced:<backend>`: the model must search once. This ablation separates a gate that never asks from retrieval that does not help.
+  - Optional `v5+web`: the L4 contamination probe.
+- **Backends** ([`search/`](search/)):
+  - `firecrawl`: hosted search and scrape.
+  - `ddg`: DuckDuckGo Lite results page (snippets).
+  - `wikipedia`: MediaWiki API.
+  - `sdle`: our own pipeline (DDG and Wikipedia candidates, page fetch, HTML-to-text, BM25 passages).
+  - `offline`: a frozen local Wikipedia corpus. This is a no-internet control, not web search.
+- **HPC network barrier.** A read-only preflight (`python3 -m search.preflight`) runs before anything else. If outbound HTTP is blocked, a store-and-forward relay (`SEARCH_MODE=relay`) answers searches on the box and ships them back as a cache file. No tunnels or proxies are used.
+- **Contamination.** L4 is invented, but I09, I15, P02 and P07 are also real beamline names. Every web row carries a `contamination_flag`, and flagged passes are not evidence that search "knows" XRDBL.
+- **Formal verification** ([`verify/`](verify/), [docs](docs/FORMAL_VERIFICATION.md)).
+  - Reference answers are re-derived from the ontology graph with SPARQL and exact arithmetic (25/25 agree with `cqs.yaml`).
+  - Z3 proves that the planning answers are unique.
+  - A stdlib verifier checks values with units and dimensions, exact entity sets, and the stated derivation (λ·E = 12.398, 2d sin θ = λ, 2θ = 2θ) on 24 of 25 CQs.
+  - On the Nov 20 run it agrees with the rule/judge verdict on 99.1% of rows (κ = 0.96). It also flags 2 "passes" as right answers reached through wrong steps and 1 as partial.
+
+| Doc | Contents |
+|---|---|
+| [`docs/WEB_SEARCH.md`](docs/WEB_SEARCH.md) | Exact loop and prompts, backends, budgets, contamination, network fallback, secrets |
+| [`docs/FORMAL_VERIFICATION.md`](docs/FORMAL_VERIFICATION.md) | What is and is not verifiable; verdicts; retro-check on rq2-20261120 |
+| [`docs/HPC_WEB_RUN.md`](docs/HPC_WEB_RUN.md) | Step-by-step Pioneer run, resources, time estimate |
+| [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Experiment log: every run, design decision and new idea |
+
 ## HPC safety skills
 
 Work on CWRU Pioneer is constrained by the skills and notes in [`hpc/`](hpc/):
@@ -155,7 +192,14 @@ Raw recon transcripts and OnDemand observation dumps are **not** in this reposit
 ├── FABLE_PROMPT.md            # prompt used to design the ontology
 ├── fable_run.json / .err      # metadata from that design run
 ├── AGENTS.md / CLAUDE.md      # agent + contributor instructions (read first)
-├── client/                    # run_rq2.py (runner), run_rq2.sh (launcher), build_inputs.py
+├── client/                    # run_rq2.py (runner), run_rq2.sh (launcher), build_inputs.py,
+│                              # agent_loop.py + run_rq2_web.py/.sh (web condition), sheets_export.py
+├── search/                    # backends.py (firecrawl, ddg, wikipedia, sdle, offline), cache.py (relay),
+│                              # preflight.py, fulfil_pending.py, offline_corpus.py(+.jsonl), textproc.py
+├── verify/                    # build_facts.py (SPARQL certification), certify_smt.py (Z3), formal.py, run_verify.py
+├── tests/                     # unit tests, mock Ollama, end-to-end runner test
+├── docs/                      # WEB_SEARCH.md, FORMAL_VERIFICATION.md, HPC_WEB_RUN.md, EXPERIMENTS.md
+├── inputs/formal_facts.json   # certified answers for the stdlib verifier
 ├── inputs/run_inputs.json     # precompiled CQs + slices for the stdlib runner
 ├── ontology/
 │   ├── DESIGN.md              # full design (layers, protocol, threats, open decisions)

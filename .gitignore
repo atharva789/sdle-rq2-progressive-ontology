@@ -43,3 +43,8 @@ results/*
 
 # interp notebook local caches/outputs
 .cache-interp/
+
+# web-search condition (Dec 2026)
+secrets/
+*firecrawl*key*
+!results/smoke-box-20261214/

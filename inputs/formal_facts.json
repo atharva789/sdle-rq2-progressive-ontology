@@ -1,0 +1,550 @@
+{
+ "generated_by": "verify/build_facts.py",
+ "ontology_sha256": "733e4d8c6bf76e51e91facb373ea0fe6c56c0ae872f67bb9bd5499d474610210",
+ "hc_keV_A": 12.398,
+ "universes": {
+  "classes": [
+   "AreaDetector",
+   "Beamline",
+   "BendingMagnet",
+   "CCDDetector",
+   "Calibrant",
+   "CharacteristicLine",
+   "Component",
+   "CompoundRefractiveLens",
+   "CoolingDevice",
+   "CrystalMonochromator",
+   "CrystalReflection",
+   "DataReduction",
+   "Dataset",
+   "Detector",
+   "DiamondAnvilCell",
+   "DoubleCrystalMonochromator",
+   "Facility",
+   "FlatPanelDetector",
+   "Furnace",
+   "GasStreamCooler",
+   "HeatingDevice",
+   "HighEnergyBeamline",
+   "HotAirBlower",
+   "HybridPixelDetector",
+   "InsertionDevice",
+   "Instrument",
+   "IntegratingDetector",
+   "KBMirror",
+   "LabDiffractometer",
+   "LaueMonochromator",
+   "Measurement",
+   "MeasurementTechnique",
+   "Mirror",
+   "Monochromator",
+   "Motor",
+   "MultiAnalyserDetector",
+   "MultilayerMonochromator",
+   "OpticalElement",
+   "PhotonCountingDetector",
+   "PhysicalRelation",
+   "PowderSample",
+   "PressureCell",
+   "RawDataset",
+   "ReducedDataset",
+   "Sample",
+   "SampleEnvironment",
+   "SealedTube",
+   "SingleCrystalSample",
+   "Slits",
+   "StorageRing",
+   "StripDetector",
+   "SynchrotronFacility",
+   "ThinFilmSample",
+   "Undulator",
+   "Wiggler",
+   "WorkedExample",
+   "XRaySource"
+  ],
+  "beamlines": [
+   "B04",
+   "I09",
+   "I15",
+   "P02",
+   "P07"
+  ],
+  "devices": [
+   "B04_BM",
+   "B04_Blower",
+   "B04_Cooler",
+   "B04_DCM",
+   "B04_Furnace",
+   "B04_M1",
+   "B04_M2",
+   "B04_M3",
+   "B04_Mirror",
+   "B04_Pix",
+   "I09_Cooler",
+   "I09_DAC",
+   "I09_DCM",
+   "I09_KB",
+   "I09_Pix",
+   "I09_U",
+   "I15_DAC",
+   "I15_DCM",
+   "I15_Furnace",
+   "I15_Mirror",
+   "I15_Pix",
+   "I15_W",
+   "P02_CRL",
+   "P02_Cooler",
+   "P02_FP",
+   "P02_Furnace",
+   "P02_M1",
+   "P02_Mono",
+   "P02_U",
+   "P07_Cooler",
+   "P07_DCM",
+   "P07_MAD",
+   "P07_Mirror",
+   "P07_Strip",
+   "P07_U",
+   "XRD1_Strip",
+   "XRD1_Tube"
+  ],
+  "mnemonics": [
+   "dtx",
+   "sah",
+   "samz",
+   "sav"
+  ],
+  "props+classes": [
+   "atFacility",
+   "bandpass",
+   "beamSizeH",
+   "beamSizeV",
+   "calibratedWith",
+   "crystalSystem",
+   "dSpacing",
+   "detectorDistance",
+   "emitsLine",
+   "exposureTime",
+   "fluxAtSample",
+   "formula",
+   "hasDetector",
+   "hasInstrument",
+   "hasMonochromator",
+   "hasMotor",
+   "hasOptic",
+   "hasSampleEnvironment",
+   "hasSource",
+   "hasStorageRing",
+   "instrumentalFWHM",
+   "latticeParameter",
+   "max2Theta",
+   "maxEnergy",
+   "maxFrameRate",
+   "maxHeatingRate",
+   "maxPressure",
+   "maxTemperature",
+   "minEnergy",
+   "minQmax",
+   "minTemperature",
+   "mnemonic",
+   "onSample",
+   "performedAt",
+   "performedAtFacility",
+   "photonEnergy",
+   "pixelSize",
+   "pixelsH",
+   "pixelsV",
+   "pressure",
+   "proposalId",
+   "recordedBy",
+   "ringEnergy",
+   "sensorMaterial",
+   "startedAtTime",
+   "steps",
+   "supportsTechnique",
+   "temperature",
+   "usedDetector",
+   "usedEnvironment",
+   "usedTechnique",
+   "usesReflection",
+   "wasAssociatedWith",
+   "wasDerivedFrom",
+   "wasGeneratedBy",
+   "wavelength",
+   "AreaDetector",
+   "Beamline",
+   "BendingMagnet",
+   "CCDDetector",
+   "Calibrant",
+   "CharacteristicLine",
+   "Component",
+   "CompoundRefractiveLens",
+   "CoolingDevice",
+   "CrystalMonochromator",
+   "CrystalReflection",
+   "DataReduction",
+   "Dataset",
+   "Detector",
+   "DiamondAnvilCell",
+   "DoubleCrystalMonochromator",
+   "Facility",
+   "FlatPanelDetector",
+   "Furnace",
+   "GasStreamCooler",
+   "HeatingDevice",
+   "HighEnergyBeamline",
+   "HotAirBlower",
+   "HybridPixelDetector",
+   "InsertionDevice",
+   "Instrument",
+   "IntegratingDetector",
+   "KBMirror",
+   "LabDiffractometer",
+   "LaueMonochromator",
+   "Measurement",
+   "MeasurementTechnique",
+   "Mirror",
+   "Monochromator",
+   "Motor",
+   "MultiAnalyserDetector",
+   "MultilayerMonochromator",
+   "OpticalElement",
+   "PhotonCountingDetector",
+   "PhysicalRelation",
+   "PowderSample",
+   "PressureCell",
+   "RawDataset",
+   "ReducedDataset",
+   "Sample",
+   "SampleEnvironment",
+   "SealedTube",
+   "SingleCrystalSample",
+   "Slits",
+   "StorageRing",
+   "StripDetector",
+   "SynchrotronFacility",
+   "ThinFilmSample",
+   "Undulator",
+   "Wiggler",
+   "WorkedExample",
+   "XRaySource"
+  ]
+ },
+ "cqs": {
+  "CQ-T1-01": {
+   "kind": "lexical",
+   "expect": "compound refractive lens",
+   "derivation": "SKOS: ?c skos:altLabel 'CRL' ; skos:prefLabel ?l"
+  },
+  "CQ-T1-02": {
+   "kind": "not_verifiable",
+   "why": "free-text definition; meaning equivalence is not mechanically decidable (judge only)"
+  },
+  "CQ-T1-03": {
+   "kind": "set",
+   "expect": [
+    "CrystalMonochromator"
+   ],
+   "universe": "classes",
+   "derivation": "SPARQL :LaueMonochromator rdfs:subClassOf ?s (asserted, direct)"
+  },
+  "CQ-T1-04": {
+   "kind": "numeric",
+   "values": [
+    1.5406
+   ],
+   "dim": "length_A",
+   "tol_rel": 0.0002,
+   "derivation": "L3 :CuKalpha1 :wavelength (\u00c5)"
+  },
+  "CQ-T1-05": {
+   "kind": "numeric",
+   "values": [
+    90.0
+   ],
+   "dim": "energy_keV",
+   "tol_abs": 0.01,
+   "derivation": "L4 :P02 :maxEnergy (keV)"
+  },
+  "CQ-T2-01": {
+   "kind": "set",
+   "expect": [
+    "Wiggler"
+   ],
+   "universe": [
+    "Wiggler",
+    "Undulator",
+    "BendingMagnet",
+    "SealedTube",
+    "InsertionDevice"
+   ],
+   "ignore": [
+    "InsertionDevice"
+   ],
+   "derivation": "SPARQL :I15 :hasSource/rdf:type"
+  },
+  "CQ-T2-02": {
+   "kind": "set",
+   "expect": [
+    "sav"
+   ],
+   "universe": "mnemonics",
+   "derivation": "SPARQL :B04 :hasMotor ?x (label vertical translation) :mnemonic"
+  },
+  "CQ-T2-03": {
+   "kind": "set",
+   "expect": [
+    "CrystalMonochromator",
+    "DoubleCrystalMonochromator",
+    "LaueMonochromator",
+    "MultilayerMonochromator"
+   ],
+   "universe": "classes",
+   "ignore": [
+    "Monochromator"
+   ],
+   "derivation": "SPARQL property path ?c rdfs:subClassOf+ :Monochromator (transitive closure)"
+  },
+  "CQ-T2-04": {
+   "kind": "set",
+   "expect": [
+    "usedEnvironment",
+    "Measurement",
+    "SampleEnvironment"
+   ],
+   "universe": "props+classes",
+   "derivation": "SPARQL ?p rdfs:domain :Measurement ; rdfs:range :SampleEnvironment"
+  },
+  "CQ-T2-05": {
+   "kind": "choice",
+   "expect": "Cu",
+   "options": {
+    "Cu": [
+     "\\bCu\\b",
+     "copper"
+    ],
+    "Mo": [
+     "\\bMo\\b",
+     "molybdenum"
+    ]
+   },
+   "derivation": "Bragg: sin(theta)=lambda/(2d) is increasing in lambda for fixed d>0; lambda(Cu)=1.5406 > lambda(Mo)=0.7093 (Z3-certified in verify/certify_smt.py)"
+  },
+  "CQ-T3-01": {
+   "kind": "numeric",
+   "values": [
+    0.41326666666666667
+   ],
+   "dim": "length_A",
+   "tol_rel": 0.005,
+   "chain": {
+    "lambda_A": 0.41326666666666667,
+    "E_keV": 30.0
+   },
+   "derivation": "lambda = 12.398/E"
+  },
+  "CQ-T3-02": {
+   "kind": "numeric",
+   "values": [
+    3.0
+   ],
+   "dim": "energy_GeV",
+   "tol_abs": 0.01,
+   "derivation": "SPARQL path :I09 :atFacility/:hasStorageRing/:ringEnergy"
+  },
+  "CQ-T3-03": {
+   "kind": "numeric",
+   "values": [
+    0.20663333333333334
+   ],
+   "dim": "length_A",
+   "tol_rel": 0.005,
+   "chain": {
+    "E_keV": 60.0,
+    "lambda_A": 0.20663333333333334
+   },
+   "derivation": "M001 photonEnergy -> lambda = 12.398/E"
+  },
+  "CQ-T3-04": {
+   "kind": "set",
+   "expect": [
+    "P02_FP"
+   ],
+   "universe": "devices",
+   "type_expect": [
+    "FlatPanelDetector"
+   ],
+   "type_patterns": {
+    "FlatPanelDetector": [
+     "flat[- ]?panel"
+    ]
+   },
+   "derivation": "property chain recordedBy = wasGeneratedBy o usedDetector, closed over wasDerivedFrom*"
+  },
+  "CQ-T3-05": {
+   "kind": "set",
+   "expect": [
+    "B04",
+    "I09",
+    "I15",
+    "P07"
+   ],
+   "universe": "beamlines",
+   "derivation": "?b :hasDetector ?d . ?d a/rdfs:subClassOf* :PhotonCountingDetector"
+  },
+  "CQ-T4-01": {
+   "kind": "numeric",
+   "values": [
+    22.697872115164174
+   ],
+   "dim": "angle_deg",
+   "tol_abs": 0.1,
+   "chain": {
+    "lambda_A": 0.5635454545454546,
+    "d_A": 1.4318912319027586,
+    "theta_deg": 11.348936057582087,
+    "two_theta_deg": 22.697872115164174,
+    "E_keV": 22.0
+   },
+   "derivation": "lambda=12.398/E; d=a/sqrt(h2+k2+l2); 2theta=2 asin(lambda/2d)"
+  },
+  "CQ-T4-02": {
+   "kind": "numeric",
+   "values": [
+    44.14210397662326
+   ],
+   "dim": "angle_deg",
+   "tol_abs": 0.1,
+   "chain": {
+    "lambda_A": 1.5406,
+    "d_A": 2.05,
+    "theta_deg": 22.07105198831163,
+    "two_theta_deg": 44.14210397662326
+   },
+   "derivation": "SPARQL :M005 :performedAt/:hasSource/:emitsLine/:wavelength ; :onSample/:latticeParameter; Bragg"
+  },
+  "CQ-T4-03": {
+   "kind": "set",
+   "expect": [
+    "B04",
+    "I09",
+    "P02",
+    "P07"
+   ],
+   "universe": "beamlines",
+   "derivation": "property chain supportsTechnique o skos:broader => ?b :supportsTechnique/skos:broader* :PowderDiffraction"
+  },
+  "CQ-T4-04": {
+   "kind": "set",
+   "expect": [
+    "I09",
+    "I15",
+    "P02"
+   ],
+   "universe": "beamlines",
+   "derivation": "defined class: Beamline and maxEnergy some decimal[>= 40.0]"
+  },
+  "CQ-T4-05": {
+   "kind": "numeric",
+   "values": [
+    11.40234205767193
+   ],
+   "dim": "angle_deg",
+   "tol_abs": 0.06,
+   "chain": {
+    "lambda_A": 1.2398,
+    "d_A": 3.1356,
+    "theta_deg": 11.40234205767193,
+    "E_keV": 10.0
+   },
+   "derivation": "SPARQL :B04 :hasMonochromator/:usesReflection/:dSpacing; theta=asin(lambda/2d)"
+  },
+  "CQ-T5-01": {
+   "kind": "set",
+   "expect": [
+    "P02"
+   ],
+   "universe": "beamlines",
+   "also_require": [
+    [
+     "furnace",
+     "P02_Furnace"
+    ]
+   ],
+   "envs": [
+    "P02_Furnace"
+   ],
+   "derivation": "planning: supports TotalScattering AND env range contains 1500 K (Z3-certified unique)"
+  },
+  "CQ-T5-02": {
+   "kind": "composite",
+   "parts": [
+    {
+     "kind": "regex",
+     "patterns": [
+      "\\byes\\b"
+     ],
+     "what": "feasibility yes"
+    },
+    {
+     "kind": "regex",
+     "patterns": [
+      "blower",
+      "hot[- ]air"
+     ],
+     "what": "device B04_Blower"
+    },
+    {
+     "kind": "numeric",
+     "values": [
+      7.5
+     ],
+     "dim": "time_min",
+     "tol_abs": 0.05,
+     "what": "duration"
+    }
+   ],
+   "derivation": "planning over B04 environments: maxT>=1200, minT<=300, 900 K / maxHeatingRate < 10 min -> B04_Blower 7.50 min"
+  },
+  "CQ-T5-03": {
+   "kind": "numeric",
+   "values": [
+    16.535085640142,
+    34.90924064500156
+   ],
+   "dim": "invlength_A",
+   "tol_rel": 0.012,
+   "meets": {
+    "P07": false,
+    "P02": true
+   },
+   "qmin": 20.0,
+   "derivation": "Qmax = 4 pi sin(max2Theta/2) / (12.398/maxEnergy); requirement minQmax=20.0"
+  },
+  "CQ-T5-04": {
+   "kind": "set",
+   "expect": [
+    "I09"
+   ],
+   "universe": "beamlines",
+   "derivation": "planning: pressure>=30 GPa, beam<=5x5 um, maxEnergy>=30 keV (Z3-certified unique)"
+  },
+  "CQ-T5-05": {
+   "kind": "numeric",
+   "values": [
+    176.94283681805882
+   ],
+   "dim": "length_mm",
+   "tol_rel": 0.02,
+   "chain": {
+    "lambda_A": 1.0331666666666666,
+    "two_theta_deg": 40.288991488887056,
+    "theta_deg": 20.144495744443528,
+    "d_A": 1.5,
+    "E_keV": 12.0
+   },
+   "derivation": "r = min(pixels)*pixelSize/2; 2theta = 2 asin(lambda/2d); L = r/tan(2theta)"
+  }
+ },
+ "crosscheck_problems": []
+}

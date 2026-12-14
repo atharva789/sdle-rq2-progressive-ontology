@@ -1,0 +1,95 @@
+{
+ "run_id": "smoke-box-20261214",
+ "started_et": "2026-12-14T04:39:20-05:00",
+ "argv": [
+  "client/run_rq2_web.py",
+  "--url",
+  "http://127.0.0.1:11535",
+  "--model-tag",
+  "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "--model-name",
+  "gemma3-4b-SMOKE-cpu",
+  "--judge-url",
+  "http://127.0.0.1:11535",
+  "--judge-model",
+  "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "--out-dir",
+  "results/smoke-box-20261214",
+  "--run-id",
+  "smoke-box-20261214",
+  "--cqs",
+  "CQ-T1-04,CQ-T2-01,CQ-T3-01,CQ-T4-05",
+  "--backends",
+  "firecrawl,ddg,wikipedia,sdle,offline",
+  "--policies",
+  "forced",
+  "--skip-ontology",
+  "--no-judge-all",
+  "--num-ctx",
+  "16384",
+  "--hpc-job-id",
+  "none-box-cpu"
+ ],
+ "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+ "cqs_sha256": "25e98910f2fa20c2271554c184adc6819eac267db08c990546c9158d9a5c6d99",
+ "hpc_job_id": "none-box-cpu",
+ "host": "grok-bot-vm-170634728",
+ "protocol": "web-v1 (client/agent_loop.py)",
+ "system_web": "You answer questions about X-ray diffraction and synchrotron beamlines.\nYou can use a web search tool, but only when you need it. Search only if you are not confident that you can answer correctly from what you already know; if you are confident, answer directly without searching.\nBegin every reply with one line:\nCONFIDENCE: <a whole number from 0 to 100: the probability that you can answer correctly without (further) searching>\nThen do exactly one of the following.\n(a) To search, write one line\nSEARCH: <a short web search query>\nand stop. Write nothing after the SEARCH line; the results will be sent to you.\n(b) To answer, be concise. For calculations, show the steps briefly.\nEnd your reply with exactly one line of the form\nFINAL ANSWER: <the answer only: a value with its unit, or the names asked for>\nIf you cannot determine the answer, end with\nFINAL ANSWER: UNKNOWN\nYou can search at most 3 times for this question. Web results may be incomplete or wrong.",
+ "system_web_forced": "You answer questions about X-ray diffraction and synchrotron beamlines.\nYou can use a web search tool. You must search at least once before you answer: your first reply must contain a SEARCH line. After that, search again only if you still need to.\nBegin every reply with one line:\nCONFIDENCE: <a whole number from 0 to 100: the probability that you can answer correctly without (further) searching>\nThen do exactly one of the following.\n(a) To search, write one line\nSEARCH: <a short web search query>\nand stop. Write nothing after the SEARCH line; the results will be sent to you.\n(b) To answer, be concise. For calculations, show the steps briefly.\nEnd your reply with exactly one line of the form\nFINAL ANSWER: <the answer only: a value with its unit, or the names asked for>\nIf you cannot determine the answer, end with\nFINAL ANSWER: UNKNOWN\nYou can search at most 3 times for this question. Web results may be incomplete or wrong.",
+ "policies": "forced",
+ "max_calls": 3,
+ "budget_chars": 6000,
+ "gate": "none",
+ "search_mode": "live",
+ "formal_facts_sha256": "733e4d8c6bf76e51e91facb373ea0fe6c56c0ae872f67bb9bd5499d474610210",
+ "preflight": {
+  "firecrawl": "3 results in 0.5s",
+  "ddg": "3 results in 12.7s",
+  "wikipedia": "3 results in 0.5s",
+  "sdle": "3 results in 14.6s",
+  "offline": "3 results in 0.0s"
+ },
+ "backends": {
+  "firecrawl": "hosted search+scrape service (API key)",
+  "ddg": "standard SERP scrape (DuckDuckGo Lite), snippets only, no key",
+  "wikipedia": "standard API (MediaWiki search + extracts), no key",
+  "sdle": "own pipeline: DDG Lite + Wikipedia candidates, fetch, HTML-to-text, BM25 passages, no key",
+  "offline": "LOCAL frozen Wikipedia corpus + BM25 (fallback, not live web)"
+ },
+ "ollama_version": "0.13.5",
+ "model": {
+  "name": "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "model": "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "modified_at": "2026-12-12T07:19:47.010912867-05:00",
+  "size": 3341146650,
+  "digest": "5a9eb1202a29a2aa5c414ff2953f66b628d6287f856e4b9dc9dd1402c1b2d736",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "gemma3",
+   "families": [
+    "gemma3"
+   ],
+   "parameter_size": "3.88B",
+   "quantization_level": "unknown"
+  }
+ },
+ "judge": {
+  "name": "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "model": "hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M",
+  "modified_at": "2026-12-12T07:19:47.010912867-05:00",
+  "size": 3341146650,
+  "digest": "5a9eb1202a29a2aa5c414ff2953f66b628d6287f856e4b9dc9dd1402c1b2d736",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "gemma3",
+   "families": [
+    "gemma3"
+   ],
+   "parameter_size": "3.88B",
+   "quantization_level": "unknown"
+  }
+ }
+}

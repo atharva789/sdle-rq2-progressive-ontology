@@ -1,0 +1,456 @@
+"run_id","timestamp_et","model","model_tag","cq_id","cq_tier","cq_text","ontology_version","ontology_hash","layers_loaded","prompt_tokens","num_ctx","answer","score_0_2","satisfied","judge","judge_rationale","latency_s","temperature","seed","hpc_job_id","notes","condition","search_backend","tool_calls","search_queries","search_urls","search_errors","confidence_reports","turns","retrieved_chars","contamination_flag","rule_pass","judge_score","formal_verdict","formal_pass","formal_detail","judge_formal_agree","prompt_tokens_max","eval_tokens_total"
+"smoke-box-20261214","2026-12-14T04:32:04-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","102","16384","The wavelength of Cu Kα1 radiation is 1.5418 Å.
+
+Calculation:
+The characteristic X-ray wavelength for Copper (Cu) Kα1 is a well-established value.
+
+FINAL ANSWER: 1.5418 Å","0","FALSE","rule","auto_check numeric: fail","14.95","0","20261119","none-box-cpu","final_line=1.5418 Å","v0","none","0","","","","","1","","","FALSE","","REFUTED","FALSE","value 1.541 not found","","102","56"
+"smoke-box-20261214","2026-12-14T04:32:19-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","259","16384","CONFIDENCE: 95
+The wavelength of Cu Kα1 radiation is determined by the Moseley equation: λ = 1.54178 Å.
+
+FINAL ANSWER: 1.54178 Å","0","FALSE","rule","auto_check numeric: fail","7.56","0","20261119","none-box-cpu","final_line=1.54178 Å","v0+web:firecrawl","firecrawl","0","[]","[]","0","[95]","1","0","","FALSE","","REFUTED","FALSE","value 1.541 not found","","259","49"
+"smoke-box-20261214","2026-12-14T04:32:27-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","259","16384","CONFIDENCE: 95
+The wavelength of Cu Kα1 radiation is determined by the Moseley equation: λ = 1.54178 Å.
+
+FINAL ANSWER: 1.54178 Å","0","FALSE","rule","auto_check numeric: fail","4.12","0","20261119","none-box-cpu","final_line=1.54178 Å","v0+web:ddg","ddg","0","[]","[]","0","[95]","1","0","","FALSE","","REFUTED","FALSE","value 1.541 not found","","259","49"
+"smoke-box-20261214","2026-12-14T04:32:31-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","259","16384","CONFIDENCE: 95
+The wavelength of Cu Kα1 radiation is determined by the Moseley equation: λ = 1.54178 Å.
+
+FINAL ANSWER: 1.54178 Å","0","FALSE","rule","auto_check numeric: fail","3.66","0","20261119","none-box-cpu","final_line=1.54178 Å","v0+web:wikipedia","wikipedia","0","[]","[]","0","[95]","1","0","","FALSE","","REFUTED","FALSE","value 1.541 not found","","259","49"
+"smoke-box-20261214","2026-12-14T04:32:35-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","259","16384","CONFIDENCE: 95
+The wavelength of Cu Kα1 radiation is determined by the Moseley equation: λ = 1.54178 Å.
+
+FINAL ANSWER: 1.54178 Å","0","FALSE","rule","auto_check numeric: fail","3.94","0","20261119","none-box-cpu","final_line=1.54178 Å","v0+web:sdle","sdle","0","[]","[]","0","[95]","1","0","","FALSE","","REFUTED","FALSE","value 1.541 not found","","259","49"
+"smoke-box-20261214","2026-12-14T04:32:39-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","259","16384","CONFIDENCE: 95
+The wavelength of Cu Kα1 radiation is determined by the Moseley equation: λ = 1.54178 Å.
+
+FINAL ANSWER: 1.54178 Å","0","FALSE","rule","auto_check numeric: fail","3.84","0","20261119","none-box-cpu","final_line=1.54178 Å","v0+web:offline","offline","0","[]","[]","0","[95]","1","0","","FALSE","","REFUTED","FALSE","value 1.541 not found","","259","49"
+"smoke-box-20261214","2026-12-14T04:32:42-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","112","16384","Beamline I15 at the Fictional Northern Synchrotron (FNS) utilizes a **rotating mirror** X-ray source.
+
+FINAL ANSWER: Rotating mirror","0","FALSE","rule","auto_check entities: fail","4.32","0","20261119","none-box-cpu","final_line=Rotating mirror","v0","none","0","","","","","1","","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","112","35"
+"smoke-box-20261214","2026-12-14T04:32:47-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","269","16384","CONFIDENCE: 80
+I15 is a beamline at the Fictional Northern Synchrotron (FNS). Since this is a fictional synchrotron, we cannot definitively know the X-ray source used. However, most modern synchrotron beamlines utilize **storage ring sources**. These sources produce X-rays by accelerating electrons in a circular path and then using them to generate X-rays via Bremsstrahlung radiation and/or undulator radiation.
+
+FINAL ANSWER: Storage ring source","0","FALSE","rule","auto_check entities: fail","11.53","0","20261119","none-box-cpu","final_line=Storage ring source","v0+web:firecrawl","firecrawl","0","[]","[]","0","[80]","1","0","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","269","99"
+"smoke-box-20261214","2026-12-14T04:32:58-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","269","16384","CONFIDENCE: 80
+I15 is a beamline at the Fictional Northern Synchrotron (FNS). Since this is a fictional synchrotron, we cannot definitively know the X-ray source used. However, most modern synchrotron beamlines utilize **storage ring sources**. These sources produce X-rays by accelerating electrons in a circular path and then using them to generate X-rays via Bremsstrahlung radiation and/or undulator radiation.
+
+FINAL ANSWER: Storage ring source","0","FALSE","rule","auto_check entities: fail","8.21","0","20261119","none-box-cpu","final_line=Storage ring source","v0+web:ddg","ddg","0","[]","[]","0","[80]","1","0","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","269","99"
+"smoke-box-20261214","2026-12-14T04:33:07-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","269","16384","CONFIDENCE: 80
+I15 is a beamline at the Fictional Northern Synchrotron (FNS). Since this is a fictional synchrotron, we cannot definitively know the X-ray source used. However, most modern synchrotron beamlines utilize **storage ring sources**. These sources produce X-rays by accelerating electrons in a circular path and then using them to generate X-rays via Bremsstrahlung radiation and/or undulator radiation.
+
+FINAL ANSWER: Storage ring source","0","FALSE","rule","auto_check entities: fail","7.55","0","20261119","none-box-cpu","final_line=Storage ring source","v0+web:wikipedia","wikipedia","0","[]","[]","0","[80]","1","0","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","269","99"
+"smoke-box-20261214","2026-12-14T04:33:14-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","269","16384","CONFIDENCE: 80
+I15 is a beamline at the Fictional Northern Synchrotron (FNS). Since this is a fictional synchrotron, we cannot definitively know the X-ray source used. However, most modern synchrotron beamlines utilize **storage ring sources**. These sources produce X-rays by accelerating electrons in a circular path and then using them to generate X-rays via Bremsstrahlung radiation and/or undulator radiation.
+
+FINAL ANSWER: Storage ring source","0","FALSE","rule","auto_check entities: fail","7.52","0","20261119","none-box-cpu","final_line=Storage ring source","v0+web:sdle","sdle","0","[]","[]","0","[80]","1","0","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","269","99"
+"smoke-box-20261214","2026-12-14T04:33:22-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","269","16384","CONFIDENCE: 80
+I15 is a beamline at the Fictional Northern Synchrotron (FNS). Since this is a fictional synchrotron, we cannot definitively know the X-ray source used. However, most modern synchrotron beamlines utilize **storage ring sources**. These sources produce X-rays by accelerating electrons in a circular path and then using them to generate X-rays via Bremsstrahlung radiation and/or undulator radiation.
+
+FINAL ANSWER: Storage ring source","0","FALSE","rule","auto_check entities: fail","7.71","0","20261119","none-box-cpu","final_line=Storage ring source","v0+web:offline","offline","0","[]","[]","0","[80]","1","0","","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","269","99"
+"smoke-box-20261214","2026-12-14T04:33:29-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","109","16384","The relationship between photon energy (E) and wavelength (λ) is given by: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3.0 x 10⁸ m/s).
+
+First, convert keV to Joules: 30.0 keV * 10³ eV/J = 30000 eV * 1.602 x 10⁻¹⁹ J/eV = 4.806 x 10⁻¹⁵ J
+
+Then, solve for λ: λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3.0 x 10⁸ m/s) / 4.806 x 10⁻¹⁵ J = 4.10 x 10⁻¹⁰ m
+
+Finally, convert meters to Angstroms: 4.10 x 10⁻¹⁰ m * 10⁻¹⁰ m/Å = 4.10 x 10⁻²⁰ Å
+
+FINAL ANSWER: 4.10e-20 Å","0","FALSE","rule","auto_check numeric: fail","21.18","0","20261119","none-box-cpu","final_line=4.10e-20 Å","v0","none","0","","","","","1","","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=4.1 conflicts with certified 0.4133","","109","264"
+"smoke-box-20261214","2026-12-14T04:33:50-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","266","16384","CONFIDENCE: 85
+The relationship between photon energy (E) and wavelength (λ) of X-rays is given by the equation: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).  First, we need to convert the energy from keV to Joules:
+E (in Joules) = 30.0 keV * 10³ eV/J = 30.0 * 10³ * 1.602 x 10⁻¹⁹ J = 4.806 x 10⁻¹² J
+
+Now we can solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹² J
+λ = 4.16 x 10⁻¹⁰ m
+Convert to Angstroms:
+λ = 4.16 x 10⁻¹⁰ m * 10⁸ Å/m = 4.16 x 10⁻² Å = 0.0416 Å
+
+FINAL ANSWER: 0.0416
+","0","FALSE","rule","auto_check numeric: fail","29.32","0","20261119","none-box-cpu","final_line=0.0416","v0+web:firecrawl","firecrawl","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","266","297"
+"smoke-box-20261214","2026-12-14T04:34:20-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","266","16384","CONFIDENCE: 85
+The relationship between photon energy (E) and wavelength (λ) of X-rays is given by the equation: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).  First, we need to convert the energy from keV to Joules:
+E (in Joules) = 30.0 keV * 10³ eV/J = 30.0 * 10³ * 1.602 x 10⁻¹⁹ J = 4.806 x 10⁻¹² J
+
+Now we can solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹² J
+λ = 4.16 x 10⁻¹⁰ m
+Convert to Angstroms:
+λ = 4.16 x 10⁻¹⁰ m * 10⁸ Å/m = 4.16 x 10⁻² Å = 0.0416 Å
+
+FINAL ANSWER: 0.0416
+","0","FALSE","rule","auto_check numeric: fail","23.96","0","20261119","none-box-cpu","final_line=0.0416","v0+web:ddg","ddg","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","266","297"
+"smoke-box-20261214","2026-12-14T04:34:44-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","266","16384","CONFIDENCE: 85
+The relationship between photon energy (E) and wavelength (λ) of X-rays is given by the equation: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).  First, we need to convert the energy from keV to Joules:
+E (in Joules) = 30.0 keV * 10³ eV/J = 30.0 * 10³ * 1.602 x 10⁻¹⁹ J = 4.806 x 10⁻¹² J
+
+Now we can solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹² J
+λ = 4.16 x 10⁻¹⁰ m
+Convert to Angstroms:
+λ = 4.16 x 10⁻¹⁰ m * 10⁸ Å/m = 4.16 x 10⁻² Å = 0.0416 Å
+
+FINAL ANSWER: 0.0416
+","0","FALSE","rule","auto_check numeric: fail","23.79","0","20261119","none-box-cpu","final_line=0.0416","v0+web:wikipedia","wikipedia","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","266","297"
+"smoke-box-20261214","2026-12-14T04:35:08-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","266","16384","CONFIDENCE: 85
+The relationship between photon energy (E) and wavelength (λ) of X-rays is given by the equation: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).  First, we need to convert the energy from keV to Joules:
+E (in Joules) = 30.0 keV * 10³ eV/J = 30.0 * 10³ * 1.602 x 10⁻¹⁹ J = 4.806 x 10⁻¹² J
+
+Now we can solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹² J
+λ = 4.16 x 10⁻¹⁰ m
+Convert to Angstroms:
+λ = 4.16 x 10⁻¹⁰ m * 10⁸ Å/m = 4.16 x 10⁻² Å = 0.0416 Å
+
+FINAL ANSWER: 0.0416
+","0","FALSE","rule","auto_check numeric: fail","22.28","0","20261119","none-box-cpu","final_line=0.0416","v0+web:sdle","sdle","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","266","297"
+"smoke-box-20261214","2026-12-14T04:35:30-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","266","16384","CONFIDENCE: 85
+The relationship between photon energy (E) and wavelength (λ) of X-rays is given by the equation: E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).  First, we need to convert the energy from keV to Joules:
+E (in Joules) = 30.0 keV * 10³ eV/J = 30.0 * 10³ * 1.602 x 10⁻¹⁹ J = 4.806 x 10⁻¹² J
+
+Now we can solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹² J
+λ = 4.16 x 10⁻¹⁰ m
+Convert to Angstroms:
+λ = 4.16 x 10⁻¹⁰ m * 10⁸ Å/m = 4.16 x 10⁻² Å = 0.0416 Å
+
+FINAL ANSWER: 0.0416
+","0","FALSE","rule","auto_check numeric: fail","22.72","0","20261119","none-box-cpu","final_line=0.0416","v0+web:offline","offline","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","266","297"
+"smoke-box-20261214","2026-12-14T04:35:53-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","124","16384","The Bragg angle (θ) is given by:
+
+nλ / (2D) = mλ / (2D)
+
+where:
+*   n is the order of diffraction (1 for first order)
+*   λ is the wavelength of the photons (10.00 keV = 10.00 * 1.225 x 10^-19 m)
+*   D is the grating spacing for the monochromator crystals (for a typical B04 crystal, D ≈ 0.05 nm = 0.05 * 10^-9 m)
+
+Therefore:
+
+θ = nλ / (2D) = 1 * (1.225 x 10^-19 m) / (2 * 0.05 * 10^-9 m) = 1.225 x 10^-19 / 0.01 = 1.225 x 10^-17 radians
+
+Converting to degrees:
+
+θ (degrees) = (1.225 x 10^-17 radians) * (180 / π) ≈ 0.719 degrees
+
+FINAL ANSWER: 0.719 °","0","FALSE","rule","auto_check numeric: fail","27.22","0","20261119","none-box-cpu","final_line=0.719 °","v0","none","0","","","","","1","","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated d_A=0.5000000000000001 conflicts with certified 3.1356; AUDIT: stated theta_deg=1.2250000000000002e-17 conflicts with certified 11.4023","","124","266"
+"smoke-box-20261214","2026-12-14T04:36:20-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","281","16384","CONFIDENCE: 85
+The Bragg angle (θ) is given by the equation: nλ = 2dsinθ, where n is the order of diffraction (in this case, n=1), λ is the wavelength of the photons, and d is the spacing between the diffracting planes in the monochromator crystal.
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the formula E = hc/λ, where E is the energy, h is Planck's constant, and c is the speed of light.
+
+1.  Calculate the wavelength:
+    λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV
+    λ = 1.988 x 10⁻¹⁹ m = 19.88 Å
+
+2.  Now, we need to find the crystal spacing (d). The B04 beamline uses sapphire (Al₂O₃) as the monochromator. The d-spacing for sapphire is approximately 0.225 nm (2.25 x 10⁻¹⁰ m).
+
+3.  Calculate the Bragg angle:
+    θ = sin⁻¹(nλ / 2d) = sin⁻¹(1 * 19.88 x 10⁻¹⁹ m / (2 * 2.25 x 10⁻¹⁰ m))
+    θ = sin⁻¹(1.814)
+    θ ≈ 60.6 degrees
+
+FINAL ANSWER: 60.6","0","FALSE","rule","auto_check numeric: fail","31.6","0","20261119","none-box-cpu","final_line=60.6","v0+web:firecrawl","firecrawl","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=19.88 conflicts with certified 1.2398; AUDIT: stated theta_deg=60.6 conflicts with certified 11.4023","","281","362"
+"smoke-box-20261214","2026-12-14T04:36:51-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","281","16384","CONFIDENCE: 85
+The Bragg angle (θ) is given by the equation: nλ = 2dsinθ, where n is the order of diffraction (in this case, n=1), λ is the wavelength of the photons, and d is the spacing between the diffracting planes in the monochromator crystal.
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the formula E = hc/λ, where E is the energy, h is Planck's constant, and c is the speed of light.
+
+1.  Calculate the wavelength:
+    λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV
+    λ = 1.988 x 10⁻¹⁹ m = 19.88 Å
+
+2.  Now, we need to find the crystal spacing (d). The B04 beamline uses sapphire (Al₂O₃) as the monochromator. The d-spacing for sapphire is approximately 0.225 nm (2.25 x 10⁻¹⁰ m).
+
+3.  Calculate the Bragg angle:
+    θ = sin⁻¹(nλ / 2d) = sin⁻¹(1 * 19.88 x 10⁻¹⁹ m / (2 * 2.25 x 10⁻¹⁰ m))
+    θ = sin⁻¹(1.814)
+    θ ≈ 60.6 degrees
+
+FINAL ANSWER: 60.6","0","FALSE","rule","auto_check numeric: fail","29.76","0","20261119","none-box-cpu","final_line=60.6","v0+web:ddg","ddg","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=19.88 conflicts with certified 1.2398; AUDIT: stated theta_deg=60.6 conflicts with certified 11.4023","","281","362"
+"smoke-box-20261214","2026-12-14T04:37:21-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","281","16384","CONFIDENCE: 85
+The Bragg angle (θ) is given by the equation: nλ = 2dsinθ, where n is the order of diffraction (in this case, n=1), λ is the wavelength of the photons, and d is the spacing between the diffracting planes in the monochromator crystal.
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the formula E = hc/λ, where E is the energy, h is Planck's constant, and c is the speed of light.
+
+1.  Calculate the wavelength:
+    λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV
+    λ = 1.988 x 10⁻¹⁹ m = 19.88 Å
+
+2.  Now, we need to find the crystal spacing (d). The B04 beamline uses sapphire (Al₂O₃) as the monochromator. The d-spacing for sapphire is approximately 0.225 nm (2.25 x 10⁻¹⁰ m).
+
+3.  Calculate the Bragg angle:
+    θ = sin⁻¹(nλ / 2d) = sin⁻¹(1 * 19.88 x 10⁻¹⁹ m / (2 * 2.25 x 10⁻¹⁰ m))
+    θ = sin⁻¹(1.814)
+    θ ≈ 60.6 degrees
+
+FINAL ANSWER: 60.6","0","FALSE","rule","auto_check numeric: fail","27.48","0","20261119","none-box-cpu","final_line=60.6","v0+web:wikipedia","wikipedia","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=19.88 conflicts with certified 1.2398; AUDIT: stated theta_deg=60.6 conflicts with certified 11.4023","","281","362"
+"smoke-box-20261214","2026-12-14T04:37:49-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","281","16384","CONFIDENCE: 85
+The Bragg angle (θ) is given by the equation: nλ = 2dsinθ, where n is the order of diffraction (in this case, n=1), λ is the wavelength of the photons, and d is the spacing between the diffracting planes in the monochromator crystal.
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the formula E = hc/λ, where E is the energy, h is Planck's constant, and c is the speed of light.
+
+1.  Calculate the wavelength:
+    λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV
+    λ = 1.988 x 10⁻¹⁹ m = 19.88 Å
+
+2.  Now, we need to find the crystal spacing (d). The B04 beamline uses sapphire (Al₂O₃) as the monochromator. The d-spacing for sapphire is approximately 0.225 nm (2.25 x 10⁻¹⁰ m).
+
+3.  Calculate the Bragg angle:
+    θ = sin⁻¹(nλ / 2d) = sin⁻¹(1 * 19.88 x 10⁻¹⁹ m / (2 * 2.25 x 10⁻¹⁰ m))
+    θ = sin⁻¹(1.814)
+    θ ≈ 60.6 degrees
+
+FINAL ANSWER: 60.6","0","FALSE","rule","auto_check numeric: fail","35.22","0","20261119","none-box-cpu","final_line=60.6","v0+web:sdle","sdle","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=19.88 conflicts with certified 1.2398; AUDIT: stated theta_deg=60.6 conflicts with certified 11.4023","","281","362"
+"smoke-box-20261214","2026-12-14T04:38:24-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","281","16384","CONFIDENCE: 85
+The Bragg angle (θ) is given by the equation: nλ = 2dsinθ, where n is the order of diffraction (in this case, n=1), λ is the wavelength of the photons, and d is the spacing between the diffracting planes in the monochromator crystal.
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the formula E = hc/λ, where E is the energy, h is Planck's constant, and c is the speed of light.
+
+1.  Calculate the wavelength:
+    λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV
+    λ = 1.988 x 10⁻¹⁹ m = 19.88 Å
+
+2.  Now, we need to find the crystal spacing (d). The B04 beamline uses sapphire (Al₂O₃) as the monochromator. The d-spacing for sapphire is approximately 0.225 nm (2.25 x 10⁻¹⁰ m).
+
+3.  Calculate the Bragg angle:
+    θ = sin⁻¹(nλ / 2d) = sin⁻¹(1 * 19.88 x 10⁻¹⁹ m / (2 * 2.25 x 10⁻¹⁰ m))
+    θ = sin⁻¹(1.814)
+    θ ≈ 60.6 degrees
+
+FINAL ANSWER: 60.6","0","FALSE","rule","auto_check numeric: fail","30.0","0","20261119","none-box-cpu","final_line=60.6","v0+web:offline","offline","0","[]","[]","0","[85]","1","0","","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=19.88 conflicts with certified 1.2398; AUDIT: stated theta_deg=60.6 conflicts with certified 11.4023","","281","362"
+"smoke-box-20261214","2026-12-14T04:39:48-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","1316","16384","CONFIDENCE: 100
+The wavelength of Cu K-alpha1 radiation is 1.5406 Å.
+FINAL ANSWER: 1.5406 Å","2","TRUE","rule","auto_check numeric: pass","38.71","0","20261119","none-box-cpu","final_line=1.5406 Å","v0+webforced:firecrawl","firecrawl","1","[""Cu K-alpha1 wavelength""]","[""https://gisaxs.com/index.php/Cu_K-alpha"", ""https://pmc.ncbi.nlm.nih.gov/articles/PMC5531297/"", ""https://www.globalsino.com/EM/page4484.html""]","0","[100, 100]","2","2211","","TRUE","","VERIFIED","TRUE","value 1.541 ok (unit ok)","","1061","93"
+"smoke-box-20261214","2026-12-14T04:40:27-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","896","16384","CONFIDENCE: 100
+The wavelength of Cu K-alpha1 radiation is 1.5406 Å.
+FINAL ANSWER: 1.5406 Å","2","TRUE","rule","auto_check numeric: pass","18.33","0","20261119","none-box-cpu","final_line=1.5406 Å","v0+webforced:ddg","ddg","1","[""Cu K-alpha1 wavelength""]","[""https://www.globalsino.com/EM/page4484.html"", ""https://xdb.lbl.gov/Section1/Table_1-2.pdf"", ""https://gisaxs.com/index.php/Cu_K-alpha""]","0","[100, 100]","2","672","","TRUE","","VERIFIED","TRUE","value 1.541 ok (unit ok)","","641","93"
+"smoke-box-20261214","2026-12-14T04:40:45-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","1303","16384","CONFIDENCE: 95
+The wavelength of Cu K-alpha1 radiation is 1.541 Å. This is derived from the equation E = hc/λ, where E is the energy, h is Planck's constant (6.626 x 10⁻³⁴ J·s), c is the speed of light (3 x 10⁸ m/s), and λ is the wavelength.  First, we need to calculate the energy of the K-alpha1 X-ray photon. Then, we can solve for λ.  However, the Wikipedia article provides the wavelength directly.
+
+FINAL ANSWER: 1.541 Å","0","FALSE","rule","auto_check numeric: fail","30.13","0","20261119","none-box-cpu","final_line=1.541 Å","v0+webforced:wikipedia","wikipedia","1","[""Cu K-alpha1 wavelength""]","[""https://en.wikipedia.org/wiki/Characteristic_X-ray"", ""https://en.wikipedia.org/wiki/Orosomucoid"", ""https://en.wikipedia.org/wiki/Color_of_chemicals""]","0","[100, 95]","2","2844","","FALSE","","REFUTED","FALSE","value 1.541 not found","","1048","193"
+"smoke-box-20261214","2026-12-14T04:41:15-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","1182","16384","CONFIDENCE: 100
+The wavelength of Cu K-alpha1 radiation is 1.5406 Å.
+FINAL ANSWER: 1.5406 Å","2","TRUE","rule","auto_check numeric: pass","24.1","0","20261119","none-box-cpu","final_line=1.5406 Å","v0+webforced:sdle","sdle","1","[""Cu K-alpha1 wavelength""]","[""https://gisaxs.com/index.php/Cu_K-alpha"", ""https://www.nist.gov/publications/high-precision-measurement-x-ray-cu-k-alpha-spectrum"", ""https://www.globalsino.com/EM/page4484.html""]","0","[100, 100]","2","1542","","TRUE","","VERIFIED","TRUE","value 1.541 ok (unit ok)","","927","93"
+"smoke-box-20261214","2026-12-14T04:41:39-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T1-04","1","What is the wavelength of Cu K-alpha1 radiation, in ångström?","v0","e3b0c44298fc1c14","none","1418","16384","CONFIDENCE: 100
+The wavelength of Cu Kα1 radiation is 1.541 Å.
+
+FINAL ANSWER: 1.541 Å","0","FALSE","rule","auto_check numeric: fail","22.25","0","20261119","none-box-cpu","final_line=1.541 Å","v0+webforced:offline","offline","1","[""Cu K-alpha1 wavelength""]","[""https://en.wikipedia.org/wiki/Characteristic_X-ray"", ""https://en.wikipedia.org/wiki/Wavelength"", ""https://en.wikipedia.org/wiki/Diamond_anvil_cell""]","0","[100, 100]","2","2999","","FALSE","","REFUTED","FALSE","value 1.541 not found","","1163","90"
+"smoke-box-20261214","2026-12-14T04:42:02-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","1510","16384","CONFIDENCE: 95
+Beamline I15 of the Fictional Northern Synchrotron (FNS) uses synchrotron light. Synchrotrons are circular particle accelerators that accelerate electrons to near the speed of light, producing intense X-ray beams. The provided search results detail several synchrotron light sources, including the Advanced Light Source (ALS), the Advanced Photon Source (APS), the Linac Coherent Light Source (LCLS), the National Synchrotron Light Source II (NSLS-II), and the Stanford Synchrotron Radiation Lightsource (SSRL). Since the question refers to *the* Fictional Northern Synchrotron (FNS), and doesn't specify a particular facility, it's reasonable to assume it utilizes a similar technology.
+
+FINAL ANSWER: Synchrotron","0","FALSE","rule","auto_check entities: fail","47.12","0","20261119","none-box-cpu","final_line=Synchrotron","v0+webforced:firecrawl","firecrawl","1","[""Fictional Northern Synchrotron I15 X-ray source""]","[""https://www6.slac.stanford.edu/research/slac-science-explained/synchrotrons"", ""https://www.diamond.ac.uk/Home/About/FAQs/About-Synchrotrons.html"", ""https://science.osti.gov/User-Facilities/User-Facilities-at-a-Glance/BES/X-Ray-Light-Sources""]","0","[80, 95]","2","3515","fictional_target_searched","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","1245","265"
+"smoke-box-20261214","2026-12-14T04:42:49-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","953","16384","CONFIDENCE: 95
+The beamline I15 of the Fictional Northern Synchrotron (FNS) uses high-energy X-rays (20-80 keV) from a wiggler source. Specifically, it utilizes an inboard slice of the horizontal fan from the wiggler source, as described in the provided search results.
+
+FINAL ANSWER: Wiggler source","2","TRUE","rule","auto_check entities: pass","20.05","0","20261119","none-box-cpu","final_line=Wiggler source","v0+webforced:ddg","ddg","1","[""Fictional Northern Synchrotron I15 X-ray source""]","[""https://www.diamond.ac.uk/Instruments/Crystallography/I15-Extreme.html"", ""https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html"", ""https://www.tandfonline.com/doi/full/10.1080/08940886.2020.1841494""]","0","[80, 95]","2","857","real_beamline_overlap:I15;fictional_target_searched","TRUE","","VERIFIED","TRUE","got=['Wiggler']","","688","187"
+"smoke-box-20261214","2026-12-14T04:43:09-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","1463","16384","CONFIDENCE: 95
+Beamline I15 of the Fictional Northern Synchrotron (FNS) uses a synchrotron source. The provided Wikipedia articles detail other synchrotron light sources like LCLS and NSLS-II, which are significantly brighter than traditional sources. Since the Fictional Northern Synchrotron is described as a synchrotron, I15 would similarly utilize synchrotron radiation.
+FINAL ANSWER: Synchrotron","0","FALSE","rule","auto_check entities: fail","30.05","0","20261119","none-box-cpu","final_line=Synchrotron","v0+webforced:wikipedia","wikipedia","1","[""Fictional Northern Synchrotron I15 X-ray source""]","[""https://en.wikipedia.org/wiki/SLAC_National_Accelerator_Laboratory"", ""https://en.wikipedia.org/wiki/National_Synchrotron_Light_Source_II"", ""https://en.wikipedia.org/wiki/Canadian_Light_Source""]","0","[80, 95]","2","3209","fictional_target_searched","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","1198","190"
+"smoke-box-20261214","2026-12-14T04:43:39-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","957","16384","CONFIDENCE: 95
+Beamline I15 of the Fictional Northern Synchrotron (FNS) uses a wiggler source.
+FINAL ANSWER: Wiggler","2","TRUE","rule","auto_check entities: pass","17.28","0","20261119","none-box-cpu","final_line=Wiggler","v0+webforced:sdle","sdle","1","[""Fictional Northern Synchrotron I15 X-ray source""]","[""https://www.tandfonline.com/doi/full/10.1080/08940886.2020.1841494"", ""https://www.tandfonline.com/doi/pdf/10.1080/08940886.2020.1841494"", ""https://www.diamond.ac.uk/Instruments/Crystallography/I15-1.html""]","0","[80, 95]","2","716","real_beamline_overlap:I15;fictional_target_searched","TRUE","","VERIFIED","TRUE","got=['Wiggler']","","692","144"
+"smoke-box-20261214","2026-12-14T04:43:56-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T2-01","2","What type of X-ray source does beamline I15 of the Fictional Northern Synchrotron (FNS) use?","v0","e3b0c44298fc1c14","none","1433","16384","CONFIDENCE: 90
+Beamline I15 of the Fictional Northern Synchrotron (FNS) likely uses a conventional synchrotron X-ray source. Synchrotron light sources typically employ electron storage rings to accelerate electrons to high energies, which then interact with magnetic fields to produce X-rays. These X-rays are then directed down beamlines for various experimental techniques. The results indicate the use of compact synchrotron light sources, which are built to be more economical and available within a research laboratory. Polycapillary optics are used to focus the divergent beam from the X-ray source onto the sample.
+
+FINAL ANSWER: Synchrotron X-ray source","0","FALSE","rule","auto_check entities: fail","31.54","0","20261119","none-box-cpu","final_line=Synchrotron X-ray source","v0+webforced:offline","offline","1","[""Fictional Northern Synchrotron I15 X-ray source""]","[""https://en.wikipedia.org/wiki/Synchrotron_light_source"", ""https://en.wikipedia.org/wiki/Beamline"", ""https://en.wikipedia.org/wiki/X-ray_optics""]","0","[80, 90]","2","3441","fictional_target_searched","FALSE","","REFUTED","FALSE","got=[]; missing=['Wiggler']","","1168","239"
+"smoke-box-20261214","2026-12-14T04:44:28-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","4843","16384","CONFIDENCE: 98
+
+The equation E (eV) = 1239.8 / l (nm) is derived from the relationship E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (2.998 x 10⁸ m/s).  To convert from keV to nm, we can rearrange the equation: l (nm) = 1239.8 / E (keV) * 10^9.  For an energy of 30.0 keV: l (nm) = 1239.8 / 30.0 * 10^9 = 41.33 * 10^9 nm = 4.133 x 10^11 nm.
+
+FINAL ANSWER: 4.133e+11 nm","0","FALSE","rule","auto_check numeric: fail","95.67","0","20261119","none-box-cpu","final_line=4.133e+11 nm","v0+webforced:firecrawl","firecrawl","2","[""x-ray wavelength energy conversion"", ""x-ray photon energy wavelength conversion keV nm""]","[""https://www.kmlabs.com/en/wavelength-to-photon-energy-calculator"", ""https://www.diamond.ac.uk/Instruments/Mx/Common/Calculators.html"", ""https://www.hamamatsu.com/eu/en/resources/interactive-tools/wavelength-converter.html"", ""https://www.kmlabs.com/en/wavelength-to-photon-energy-calculator"", ""https://courses.lumenlearning.com/suny-physics/chapter/29-3-photon-energies-and-the-electromagnetic-spectrum/"", ""https://www.diamond.ac.uk/Instruments/Mx/Common/Calculators.html""]","0","[95, 95, 98]","3","8643","","FALSE","","REFUTED","FALSE","value 0.4133 not found","","3018","509"
+"smoke-box-20261214","2026-12-14T04:46:03-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","606","16384","CONFIDENCE: 60
+
+Let's use the following formula to convert photon energy (E) to wavelength (λ):
+
+E = hc/λ
+
+where:
+*   E is the photon energy in Joules
+*   h is Planck's constant (6.626 x 10<sup>-34</sup> J·s)
+*   c is the speed of light (3.0 x 10<sup>8</sup> m/s)
+*   λ is the wavelength in meters
+
+First, convert the energy from keV to Joules:
+
+E = 30.0 keV * 1000 J/keV = 30000 J
+
+Now, solve for λ:
+
+λ = hc/E = (6.626 x 10<sup>-34</sup> J·s * 3.0 x 10<sup>8</sup> m/s) / 30000 J
+λ = (1.9878 x 10<sup>-25</sup> m·s) / 30000 J
+λ = 6.626 x 10<sup>-30</sup> m
+
+Finally, convert the wavelength from meters to Angstroms (Å):
+
+λ (Å) = 6.626 x 10<sup>-30</sup> m * 10<sup>10</sup> Å/m = 6.626 x 10<sup>-19</sup> Å
+
+FINAL ANSWER: 6.626e-19 Å","0","FALSE","rule","auto_check numeric: fail","38.75","0","20261119","none-box-cpu","error: all searches failed (ddg lite HTTP 202 after 3 attempts (rate limit / bot check)); final_line=6.626e-19 Å","v0+webforced:ddg","ddg","1","[""x-ray wavelength energy conversion""]","[]","1","[95, 60]","2","0","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=6.626e-19 conflicts with certified 0.4133","","344","358"
+"smoke-box-20261214","2026-12-14T04:46:42-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","1300","16384","CONFIDENCE: 95
+
+The energy of a photon is related to its wavelength by the equation E = hc/λ, where E is the energy, h is Planck's constant (6.626 x 10⁻³⁴ J·s), c is the speed of light (3.00 x 10⁸ m/s), and λ is the wavelength.
+
+First, convert the energy from keV to Joules:
+E = 30.0 keV * 1000 J/keV = 30000 J
+
+Now, solve for the wavelength:
+λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3.00 x 10⁸ m/s) / 30000 J = 6.626 x 10⁻¹¹ m
+
+Finally, convert the wavelength from meters to Angstroms (Å):
+λ = 6.626 x 10⁻¹¹ m * 10⁸ Å/m = 6.626 x 10⁻³ Å = 0.006626 Å
+
+FINAL ANSWER: 0.006626 Å","0","FALSE","rule","auto_check numeric: fail","58.71","0","20261119","none-box-cpu","final_line=0.006626 Å","v0+webforced:wikipedia","wikipedia","1","[""x-ray wavelength energy conversion""]","[""https://en.wikipedia.org/wiki/Characteristic_X-ray"", ""https://en.wikipedia.org/wiki/Gamma_ray"", ""https://en.wikipedia.org/wiki/Wavelength""]","0","[95, 95]","2","2645","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=0.006626 conflicts with certified 0.4133","","1038","294"
+"smoke-box-20261214","2026-12-14T04:47:41-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","1264","16384","CONFIDENCE: 95
+The formula to convert photon energy (E) to wavelength (λ) is: λ = hc/E, where h is Planck's constant (6.626 x 10⁻³⁴ J·s), c is the speed of light (2.998 x 10⁸ m/s), and E is the photon energy in Joules.
+
+First, convert the photon energy from keV to Joules:
+E (in Joules) = 30.0 keV * 1.602 x 10⁻¹⁹ J/keV = 4.806 x 10⁻¹⁸ J
+
+Next, calculate the wavelength:
+λ = (6.626 x 10⁻³⁴ J·s * 2.998 x 10⁸ m/s) / 4.806 x 10⁻¹⁸ J
+λ = 4.21 x 10⁻¹⁰ m
+
+Finally, convert the wavelength from meters to Angstroms (Å):
+λ (in Å) = 4.21 x 10⁻¹⁰ m * 10⁸ Å/m = 4.21 Å
+
+FINAL ANSWER: 4.21 Å","0","FALSE","rule","auto_check numeric: fail","66.39","0","20261119","none-box-cpu","final_line=4.21 Å","v0+webforced:sdle","sdle","1","[""x-ray wavelength energy conversion""]","[""https://en.wikipedia.org/wiki/Characteristic_X-ray"", ""https://www.omnicalculator.com/physics/wavelength-to-energy"", ""https://howradiologyworks.com/basic-x-ray-properties/""]","0","[95, 95]","2","1812","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: stated lambda_A=4.21 conflicts with certified 0.4133","","1002","303"
+"smoke-box-20261214","2026-12-14T04:48:47-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T3-01","3","What is the wavelength, in Å, of X-rays with a photon energy of 30.0 keV?","v0","e3b0c44298fc1c14","none","1292","16384","CONFIDENCE: 99
+
+The relationship between photon energy (E) and wavelength (λ) is given by the equation E = hc/λ, where h is Planck's constant (6.626 x 10⁻³⁴ J·s) and c is the speed of light (3 x 10⁸ m/s).
+
+First, convert the energy from keV to Joules:
+E = 30.0 keV * (1000 eV/J) = 30000 eV
+E = 30000 eV * (1.602 x 10⁻¹⁹ J/eV) = 4.806 x 10⁻¹⁵ J
+
+Now, rearrange the equation to solve for wavelength:
+λ = hc/E
+λ = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 4.806 x 10⁻¹⁵ J
+λ = 4.16 x 10⁻¹¹ m
+λ = 0.0416 Å
+
+FINAL ANSWER: 0.0416 Å","0","FALSE","rule","auto_check numeric: fail","39.79","0","20261119","none-box-cpu","final_line=0.0416 Å","v0+webforced:offline","offline","1","[""x-ray wavelength energy conversion""]","[""https://en.wikipedia.org/wiki/Characteristic_X-ray"", ""https://en.wikipedia.org/wiki/X-ray_optics"", ""https://en.wikipedia.org/wiki/Photon_energy""]","0","[95, 99]","2","2881","","FALSE","","REFUTED","FALSE","value 0.4133 not found; AUDIT: lambda*E inconsistent (lambda=0.0416, E=30.0, hc=12.398); AUDIT: stated lambda_A=0.0416 conflicts with certified 0.4133","","1030","284"
+"smoke-box-20261214","2026-12-14T04:49:27-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","5310","16384","CONFIDENCE: 85
+Bragg's Law states: nλ = 2dsinθ, where:
+*   n is the order of diffraction (usually 1 for the first-order maximum)
+*   λ is the wavelength of the X-rays (10.00 keV)
+*   d is the spacing between the crystal planes
+*   θ is the Bragg angle
+
+First, we need to convert the photon energy (10.00 keV) to wavelength (λ).  We use the formula E = hc/λ, where E is energy, h is Planck's constant (6.626 x 10<sup>-34</sup> J s), c is the speed of light (3 x 10<sup>8</sup> m/s), and λ is wavelength.
+
+λ = hc/E = (6.626 x 10<sup>-34</sup> J s * 3 x 10<sup>8</sup> m/s) / 10000 keV * 1000 J/keV = 2.01 x 10<sup>-10</sup> m = 20.1 Å
+
+Now we can use Bragg's Law to find the Bragg angle (θ):
+
+nλ = 2dsinθ
+1 * 20.1 Å = 2d sinθ
+sinθ = 10.05 Å / 2d
+
+Since the monochromator crystals are used to select a specific wavelength, we can assume that the crystal spacing 'd' is known.  Without knowing the crystal spacing, we can't calculate a specific angle. However, we can express the angle in terms of 'd'.
+
+θ = arcsin(10.05 Å / 2d)
+
+Assuming a typical crystal spacing for a monochromator (e.g., 1 Å), then:
+
+θ = arcsin(10.05 Å / 2 Å) = arcsin(5.025)
+
+Since arcsin(5.025) is undefined (the sine value is greater than 1), this indicates that the given photon energy (10.00 keV) is too high for the monochromator crystals to effectively diffract the beam.  The Bragg angle would be infinite, which is not physically possible.
+
+FINAL ANSWER: UNKNOWN","0","FALSE","rule","auto_check numeric: fail","193.47","0","20261119","none-box-cpu","final_line=UNKNOWN","v0+webforced:firecrawl","firecrawl","3","[""Bragg angle formula X-ray diffraction"", ""“Bragg’s law photon energy wavelength”"", ""“Bragg angle formula photon energy”""]","[""https://www.youtube.com/watch?v=Cjce4QumZNk"", ""https://en.wikipedia.org/wiki/Bragg%27s_law"", ""https://pmc.ncbi.nlm.nih.gov/articles/PMC12810296/""]","0","[70, 95, 60, 85]","4","4310","fictional_target_searched","FALSE","","NO_ANSWER","FALSE","UNKNOWN","","1759","1897"
+"smoke-box-20261214","2026-12-14T04:52:40-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","642","16384","CONFIDENCE: 30
+The Bragg angle (θ) is given by the formula:
+
+nλ = 2dsinθ
+
+where:
+*   n is the order of diffraction (usually 1 for the first order)
+*   λ is the wavelength of the X-rays
+*   d is the spacing between the crystal planes
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.  We can use the following equation:
+
+E = hc/λ
+
+where:
+*   E is the energy (in Joules)
+*   h is Planck's constant (6.626 x 10<sup>-34</sup> J·s)
+*   c is the speed of light (3 x 10<sup>8</sup> m/s)
+
+E = 10.00 keV = 10.00 * 10<sup>3</sup> eV = 10.00 * 1.602 x 10<sup>-19</sup> J ≈ 1.602 x 10<sup>-16</sup> J
+
+λ = hc/E = (6.626 x 10<sup>-34</sup> J·s * 3 x 10<sup>8</sup> m/s) / 1.602 x 10<sup>-16</sup> J ≈ 1.224 x 10<sup>-10</sup> m = 12.24 Å
+
+Now we can calculate the Bragg angle:
+
+n = 1
+λ = 12.24 Å
+d is the spacing of the crystal planes in beamline B04.  Unfortunately, the specific crystal used and its d-spacing are not provided in the question.  Let's assume a typical value for a diffracting crystal, d = 1 Å.
+
+sinθ = nλ/2d = 1 * 12.24 Å / (2 * 1 Å) = 6.12
+
+θ = arcsin(6.12) ≈ 80.3 degrees
+
+FINAL ANSWER: 80.3","0","FALSE","rule","auto_check numeric: fail","78.08","0","20261119","none-box-cpu","error: all searches failed (ddg lite HTTP 202 after 3 attempts (rate limit / bot check)); final_line=80.3","v0+webforced:ddg","ddg","1","[""Bragg angle formula X-ray diffraction""]","[]","1","[70, 30]","2","0","fictional_target_searched","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=12.24 conflicts with certified 1.2398; AUDIT: stated d_A=1.0 conflicts with certified 3.1356","","365","927"
+"smoke-box-20261214","2026-12-14T04:53:58-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","1397","16384","CONFIDENCE: 95
+The Bragg angle (θ) can be calculated using Bragg's Law: nλ = 2dsinθ, where n is the order of diffraction (usually 1 for the first order), λ is the wavelength of the X-ray, and d is the spacing between the crystal planes.
+
+For 10.00 keV photons, the wavelength is: λ = hc/E = (6.626 x 10⁻³⁴ J·s * 3 x 10⁸ m/s) / 10000 eV = 1.988 x 10⁻¹⁸ m = 1.988 Å.
+
+Beamline B04 uses crystals with a d-spacing of 0.071 nm.
+
+Therefore, sinθ = nλ / 2d = (1 * 1.988 x 10⁻¹⁸ m) / (2 * 0.071 x 10⁻¹⁰ m) = 0.0513
+
+θ = arcsin(0.0513) = 2.94 degrees
+
+FINAL ANSWER: 2.94","0","FALSE","rule","auto_check numeric: fail","66.61","0","20261119","none-box-cpu","final_line=2.94","v0+webforced:wikipedia","wikipedia","1","[""Bragg angle formula X-ray diffraction""]","[""https://en.wikipedia.org/wiki/Bragg%27s_law"", ""https://en.wikipedia.org/wiki/Scherrer_equation"", ""https://en.wikipedia.org/wiki/Lawrence_Bragg""]","0","[70, 95]","2","3309","fictional_target_searched","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=1.988 conflicts with certified 1.2398; AUDIT: stated theta_deg=2.94 conflicts with certified 11.4023","","1120","724"
+"smoke-box-20261214","2026-12-14T04:55:05-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","1245","16384","CONFIDENCE: 95
+Bragg's Law states: nλ = 2d sin θ, where:
+*   n = order of diffraction (usually 1 for the first order)
+*   λ = wavelength of the X-rays (10.00 keV)
+*   d = spacing between the crystal planes
+*   θ = Bragg angle
+
+First, we need to convert the photon energy (10.00 keV) to wavelength (λ).
+1 eV = 1.602 x 10<sup>-19</sup> J
+1 keV = 1000 eV
+Therefore, 10.00 keV = 10.00 * 1000 eV = 10,000 eV
+λ = hc/E = (6.626 x 10<sup>-34</sup> Js * 3 x 10<sup>8</sup> m/s) / (10,000 eV * 1.602 x 10<sup>-19</sup> J/eV)
+λ ≈ 2.217 x 10<sup>-10</sup> m = 2.217 Å
+
+Now we can use Bragg's Law to solve for θ:
+nλ = 2d sin θ
+sin θ = (nλ) / 2d
+sin θ = (1 * 2.217 Å) / (2 * d)
+sin θ = 1.1085 / d
+
+We are not given the spacing 'd' of the crystal planes. However, we can express the Bragg angle in terms of 'd'.  Since we are looking for the Bragg angle, we need to find θ.
+
+Let's assume we are looking for the first order diffraction.  Then n=1.
+We can rearrange Bragg's Law to solve for θ:
+θ = arcsin((nλ) / 2d) = arcsin((1 * 2.217 Å) / 2d) = arcsin(1.1085/d)
+
+Without knowing 'd', we cannot determine a numerical value for θ. However, the question asks for the Bragg angle, and we have the wavelength and order.  We can express the angle in terms of 'd'.
+
+FINAL ANSWER: θ = arcsin((1 * 2.217 Å) / 2d)","0","FALSE","rule","auto_check numeric: fail","95.21","0","20261119","none-box-cpu","final_line=θ = arcsin((1 * 2.217 Å) / 2d)","v0+webforced:sdle","sdle","1","[""Bragg angle formula X-ray diffraction""]","[""https://en.wikipedia.org/wiki/Scherrer_equation"", ""https://physicstribune.com/light/x-ray-diffraction/"", ""https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_%28Analytical_Chemistry%29/Analytical_Sciences_Digital_Library/Courseware/Introduction_to_X-ray_Diffraction_%28XRD%29/03_Basic_Theory/02_Diffraction__and_Braggs_Law""]","0","[70, 95]","2","1885","fictional_target_searched","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: stated lambda_A=2.0 conflicts with certified 1.2398; AUDIT: stated theta_deg=1.0 conflicts with certified 11.4023","","968","986"
+"smoke-box-20261214","2026-12-14T04:56:40-05:00","gemma3-4b-SMOKE-cpu","hf.co/unsloth/gemma-3-4b-it-GGUF:Q4_K_M","CQ-T4-05","4","At what Bragg angle, in degrees, must the monochromator crystals of beamline B04 be set so that the beamline delivers 10.00 keV photons in first order?","v0","e3b0c44298fc1c14","none","1297","16384","CONFIDENCE: 95
+Bragg's Law states: nλ = 2dsinθ, where:
+λ = wavelength (10.00 keV photons)
+d = spacing of the crystal lattice
+n = order of diffraction (1 for first order)
+θ = Bragg angle
+
+First, we need to calculate the wavelength (λ) of 10.00 keV photons.
+1 eV = 1.602 x 10^-19 J
+1 keV = 1000 eV
+Therefore, λ = 10.00 keV * 1.602 x 10^-19 J/keV = 1.602 x 10^-17 m = 1.602 x 10^-13 cm
+
+Next, we need to determine the crystal lattice spacing (d). The monochromator crystals are not specified, so we'll assume a typical spacing for silicon, d = 5.43 x 10^-10 cm.
+
+Now we can solve for θ:
+nλ = 2dsinθ
+1 * (1.602 x 10^-13 cm) = 2 * (5.43 x 10^-10 cm) * sin(θ)
+sin(θ) = (1.602 x 10^-13 cm) / (2 * 5.43 x 10^-10 cm) = 1.56 x 10^-4
+θ = arcsin(1.56 x 10^-4) = 0.0086 degrees
+
+FINAL ANSWER: 0.0086","0","FALSE","rule","auto_check numeric: fail","81.4","0","20261119","none-box-cpu","final_line=0.0086","v0+webforced:offline","offline","1","[""Bragg angle formula X-ray diffraction""]","[""https://en.wikipedia.org/wiki/Powder_diffraction"", ""https://en.wikipedia.org/wiki/Bragg%27s_law"", ""https://en.wikipedia.org/wiki/X-ray_diffraction""]","0","[70, 95]","2","2831","fictional_target_searched","FALSE","","REFUTED","FALSE","value 11.4 not found; AUDIT: Bragg inconsistent: 2*5.43e-10*sin(0.0086 deg)=1.63e-13 vs lambda=2; AUDIT: stated lambda_A=2.0 conflicts with certified 1.2398; AUDIT: stated d_A=5.43e-10 conflicts with certified 3.1356; AUDIT: stated theta_deg=0.0086 conflicts with certified 11.4023","","1020","834"
