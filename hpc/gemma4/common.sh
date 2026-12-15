@@ -9,7 +9,9 @@ MIN_FREE_GB="${MIN_FREE_GB:-30}"          # refuse any download that would leave
 die() { echo "REFUSING: $*" >&2; exit 2; }
 inside_allowed() {   # inside_allowed PATH -> exit 2 unless PATH resolves inside ALLOWED_DIR
   local p; p=$(readlink -m -- "$1")
-  case "$p/" in "$ALLOWED_DIR"/*) return 0 ;; *) die "$p is outside $ALLOWED_DIR" ;; esac
+  # ALLOWED_DIR is itself a symlink into /mnt/vstor on Pioneer; accept the resolved target too (same folder).
+  local real; real=$(readlink -m -- "$ALLOWED_DIR")
+  case "$p/" in "$ALLOWED_DIR"/*|"$real"/*) return 0 ;; *) die "$p is outside $ALLOWED_DIR ($real)" ;; esac
 }
 [ "$(id -u)" != 0 ] || die "never run as root"
 inside_allowed "$BASE"
