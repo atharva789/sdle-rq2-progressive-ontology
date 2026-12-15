@@ -195,6 +195,8 @@ Work on CWRU Pioneer is constrained by the skills and notes in [`hpc/`](hpc/):
 - [`hpc/recon_commands.sh`](hpc/recon_commands.sh) — the read-only recon command block
 - [`hpc/skills/`](hpc/skills/) — four skills: `hpc-safety-rules`, `hpc-readonly-recon`, `hpc-ondemand-sessions`, `hpc-ollama-client`
 
+- [`pioneer-bookkeeping/`](pioneer-bookkeeping/) — log of every action on Pioneer that leaves something behind, with rollback steps
+
 Raw recon transcripts and OnDemand observation dumps are **not** in this repository (other users’ job details). Quoted, scrubbed evidence remains in `hpc/research.md`. Nothing in this repository launches a cluster session by itself; sessions wait on an approved plan.
 
 ## Repository layout
