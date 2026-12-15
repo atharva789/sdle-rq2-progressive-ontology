@@ -4,6 +4,59 @@ A running record of every experiment, design decision and new idea. Times are US
 
 ---
 
+## E6: Gemma 4 switch, native tool calling, two serving paths, confidence normalization (2026-12-15, 12:00–12:45 AM ET, box only)
+
+Requested by Atharva on Dec 14 at 11:55 PM ET. Built box-side while he ran read-only Pioneer recon. Nothing ran on Pioneer.
+
+### What was built
+- **Models.**
+  - Subjects: Gemma 4 E2B-it and Gemma 4 26B-A4B-it (MoE). On Ollama: `gemma4:e2b-it-qat` and `gemma4:26b-a4b-it-qat` (official QAT Q4). On HF: `google/gemma-4-E2B-it` and `google/gemma-4-26B-A4B-it`.
+  - Judge: unchanged (mistral-small3.2:24b).
+  - The gemma4 Ollama entries require Ollama ≥ 0.30, so we pin 0.40.22.
+- **Native tool calling** (`client/native_tools.py`, `client/hf_backend.py`):
+  - Ollama `/api/chat` tools and HF `apply_chat_template(tools=…)`, with `parse_response` plus our own Gemma 4 parser.
+  - The same limits and arms as before, plus the optional `normgate` arm.
+- **Two serving paths** (`hpc/gemma4/*.sh`): user-space Ollama (pinned, sha256-checked, loopback-only, `OLLAMA_NOPRUNE=1`, HOME redirected for the server process) and an HF venv (pinned torch/transformers/accelerate/bitsandbytes, every cache inside ALLOWED_DIR, uv Python 3.12 because the system python3 is 3.6.8). Both have path guards and a 30 GB disk floor.
+- **Comparison harness** (`compare/compare_backends.py`): latency, tokens/s, tool-call parse success and answer agreement, using a shared search cache.
+- **Confidence normalization** (`analysis/confidence.py`):
+  - Causal Welford running normal per row, plus an offline version.
+  - AUROC raw vs normalized, ECE, Brier, near-constant and overlap tests.
+  - Rows get `confidence_final`, `conf_z_online` and `conf_norm_online`. The Sheet export gets 3 appended columns.
+- **Launcher** `hpc/gemma4/run_gemma4.sh`: one GPU job runs everything.
+  - The Gemma 3 launcher and docs are kept (`client/run_rq2_web.sh`, `docs/HPC_WEB_RUN_gemma3.md`).
+
+### Verified on the box
+- **Unit tests: 34 pass**, 1 skipped by default. The skipped test is the real Gemma 4 chat template; it passes in the HF venv with the downloaded tokenizer. The tool-response render and `parse_response` agree with our parser.
+- **Mock end-to-end (`tests/test_runner_e2e.sh`): E2E OK.** It now includes a native-protocol run with gated, forced and normgate arms and confidence columns.
+- `vermin`: the whole runner path is Python 3.6-compatible.
+- **Setup chain**, run against a scratch ALLOWED_DIR: uv 0.13.15, Python 3.12, zstandard unpack (the box has no `zstd`, like the worst case on Pioneer), and Ollama 0.40.22 runs. The path guards refuse `/tmp` and `..` escapes.
+- **Real Gemma 4 E2B (Q8_0 GGUF, Ollama 0.40.22, box CPU; SMOKE).**
+  - A native forced call returned a well-formed `web_search` call (`{"query": "Diamond Light Source beamline I15 X-ray wavelength"}`), with no parse errors.
+  - The box CPU was shared with another process, so generation ran at < 1 token/s. The 2-CQ smoke run did not finish in the time box (see `results/smoke-box-gemma4-20261215/`).
+- The Ollama registry blob download fails from the box (a sandbox network rule on the CDN redirect). The box smoke used the Unsloth Q8_0 GGUF via a `RENDERER gemma4 / PARSER gemma4` Modelfile. Pioneer reaches `registry.ollama.ai`, so `pull_models.sh` uses the official tags.
+
+### Design decisions
+- D11: **QAT Q4 Ollama weights by default.** They are official Google weights, the smallest download (lab disk ≈ 57 GB free), and the best 4-bit quality. bf16 on HF is used for E2B only, as the comparison.
+- D12: **No HF 26B.** bf16 needs ≈ 55 GB of VRAM. bitsandbytes cannot quantize the fused MoE experts (checked in the safetensors index), and there is no official 4-bit transformers checkpoint.
+- D13: **Forced = instruction + retry on both paths.** Neither Ollama nor the Gemma 4 template supports `tool_choice=required`, and prefill-forcing exists only on HF, so it would confound the comparison.
+- D14: **`think:false` for Gemma 4 on Ollama**, to match HF's `enable_thinking=False`. Thinking is a separate future arm.
+- D15: **One GPU session** (L40S: 26B + judge ≈ 36 GB) with the runner inside the job, on loopback. There is no CPU client session, because compute nodes have outbound HTTPS.
+- D16: **The running normal is a reporting/gating device, not a discrimination booster.** Within a stationary model it is monotone, so AUROC is unchanged (unit-tested). It is reported next to raw confidence, with degeneracy tests first.
+
+### New ideas raised (to keep)
+- Native vs text protocol on the same Gemma 4 model: does the tool interface change *when* the model searches?
+- A serving-path effect on correctness (QAT Q4 GGUF vs bf16 HF), measured with identical search results.
+- A running-normalized confidence gate (`normgate`) vs the raw self-report gate (`--gate conf:T`).
+- A thinking-on arm (`--think true`) as a follow-up.
+
+### Open decisions for Atharva
+1. Path B disk: after path A, the 30 GB floor blocks the HF venv + E2B bf16 (≈ 17 GB). Options: free space, lower the floor, or skip path B.
+2. Policies for the full run: `gated,forced` (default), or add `normgate`?
+3. Firecrawl credits for ≈ 200–250 searches.
+4. If the Code Server form can't request a GPU, attach with `srun --jobid … --overlap --pty bash`.
+
+---
+
 ## E5: Web-search condition, implementation and box tests (2026-12-14, 4:15–5:10 AM ET)
 
 **Origin.** Atharva asked for this on a voice call late on Dec 13, 2026, roughly in his words:
@@ -48,7 +101,7 @@ Observations to test at scale (hypotheses, n = 4):
 1. **The gate fails closed for the 4B.** It never chooses to search and is confidently wrong. If this holds on Pioneer, the gated web rung equals v0 for the 4B, and the interesting contrast becomes gated vs forced.
 2. **Retrieval helps look-up CQs, not arithmetic CQs.** T3-01 and T4-05 got the right formula from search, but the 4B still failed the computation. This matches the Nov 20 finding that L3 (formulas) unlocked nothing.
 3. **Contamination is real, not hypothetical.** On T2-01, the forced arms of ddg and sdle answered "wiggler" from Diamond's real I15. That is the right XRDBL answer for the wrong reason.
-4. Timing: CPU smoke rows took 4–35 s for gated and 17–190 s for forced. GPU figures are estimated in [HPC_WEB_RUN.md](HPC_WEB_RUN.md).
+4. Timing: CPU smoke rows took 4–35 s for gated and 17–190 s for forced. GPU figures are estimated in [HPC_WEB_RUN_gemma3.md](HPC_WEB_RUN_gemma3.md).
 
 Fixes made after the smoke test (before commit):
 - Stripping of curly quotes in queries.

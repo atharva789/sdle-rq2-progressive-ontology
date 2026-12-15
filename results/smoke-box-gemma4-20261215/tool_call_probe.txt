@@ -1,0 +1,1 @@
+213.6 {"content": "", "tool_calls": [{"id": "call_wgs1qp13", "name": "web_search", "arguments": {"query": "Diamond Light Source beamline I15 X-ray wavelength"}}], "malformed": false, "eval_count": 26, "prompt_eval_count": 286, "done_reason": "stop", "eval_duration_s": 177.101196}

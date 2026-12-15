@@ -16,12 +16,14 @@ import sys
 SHEET_COLUMNS = ["Timestamp (ET)", "Run ID", "Model", "CQ ID", "Tier", "Competency question", "Condition",
                  "Ontology version", "Layers loaded", "Search backend", "Search policy", "Tool calls", "Search queries",
                  "Answer satisfaction (rule/judge)", "Score 0-2", "Judge score", "Formal verdict", "Judge-formal agree",
-                 "Contamination flag", "Final answer line", "Latency (s)", "Notes"]
+                 "Contamination flag", "Final answer line", "Latency (s)", "Notes",
+                 "Protocol", "Confidence (final)", "Confidence normalized (online Phi(z))"]   # appended for Gemma 4 runs
 
 
 def to_sheet(r):
     cond = r.get("condition") or r.get("ontology_version", "")
-    policy = "forced" if "webforced" in cond else ("gated" if "+web" in cond else "none")
+    policy = ("forced" if "webforced" in cond else "normgate" if "webnormgate" in cond else
+              "gated" if "+web" in cond else "none")
     notes = r.get("notes", "")
     final = ""
     for part in notes.split("; "):
@@ -33,7 +35,8 @@ def to_sheet(r):
             "; ".join(json.loads(r["search_queries"])) if r.get("search_queries") else "",
             r.get("satisfied", ""), r.get("score_0_2", ""), r.get("judge_score", ""), r.get("formal_verdict", ""),
             r.get("judge_formal_agree", ""), r.get("contamination_flag", ""), final, r.get("latency_s", ""),
-            "; ".join(p for p in notes.split("; ") if not p.startswith("final_line="))[:400]]
+            "; ".join(p for p in notes.split("; ") if not p.startswith("final_line="))[:400],
+            r.get("protocol", "text" if "+web" in cond else "plain") or "", r.get("confidence_final", ""), r.get("conf_norm_online", "")]
 
 
 def main():

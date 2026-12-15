@@ -168,8 +168,23 @@ v0 (no tools) -> v0+web (model MAY search, only when uncertain) -> v1 L0 -> v2 +
 |---|---|
 | [`docs/WEB_SEARCH.md`](docs/WEB_SEARCH.md) | Exact loop and prompts, backends, budgets, contamination, network fallback, secrets |
 | [`docs/FORMAL_VERIFICATION.md`](docs/FORMAL_VERIFICATION.md) | What is and is not verifiable; verdicts; retro-check on rq2-20261120 |
-| [`docs/HPC_WEB_RUN.md`](docs/HPC_WEB_RUN.md) | Step-by-step Pioneer run, resources, time estimate |
+| [`docs/HPC_WEB_RUN_gemma3.md`](docs/HPC_WEB_RUN_gemma3.md) | Step-by-step Pioneer run for Gemma 3 (Gemma 4: see below) |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Experiment log: every run, design decision and new idea |
+
+## Gemma 4 switch (Dec 15, 2026)
+
+- **Models.** Subjects are Gemma 4 E2B-it and Gemma 4 26B-A4B-it (MoE), served as `gemma4:e2b-it-qat` and `gemma4:26b-a4b-it-qat` on a user-space Ollama 0.40.22. The judge is still mistral-small3.2:24b.
+- **Native tool calling.** The model calls a real `web_search` function ([`client/native_tools.py`](client/native_tools.py)), through Ollama tools or HF `apply_chat_template(tools=…)`. Limits, arms and logging are the same as the text protocol, and the confidence self-report stays in the final answer.
+- **Two serving paths** ([`hpc/gemma4/`](hpc/gemma4/)): (A) user-space Ollama and (B) HF transformers. Both have pinned, guarded setup scripts that write only inside the allowed directory and stop before the lab disk drops under 30 GB free. A comparison harness ([`compare/`](compare/)) runs the two side by side.
+- **Confidence normalization** ([`analysis/confidence.py`](analysis/confidence.py)):
+  - A causal running normal Φ(z) per model, plus a post-hoc version.
+  - AUROC, ECE, and near-constant and overlap tests.
+  - Normalization is monotone within a stationary model, so it can only help across drift.
+
+| Doc | Contents |
+|---|---|
+| [`docs/GEMMA4.md`](docs/GEMMA4.md) | Models and tags, native tool calling, serving paths, GPU memory reasoning, confidence normalization |
+| [`docs/HPC_WEB_RUN.md`](docs/HPC_WEB_RUN.md) | Gemma 4 Pioneer run steps (path A and path B), resources, time |
 
 ## HPC safety skills
 

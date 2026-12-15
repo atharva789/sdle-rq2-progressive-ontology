@@ -1,0 +1,132 @@
+{
+ "run_id": "smoke-box-gemma4-20261215",
+ "started_et": "2026-12-15T00:10:52-05:00",
+ "argv": [
+  "client/run_rq2_web.py",
+  "--url",
+  "http://127.0.0.1:11536",
+  "--model-tag",
+  "gemma4-e2b-q8-local:latest",
+  "--model-name",
+  "gemma4-e2b-it (Q8_0 GGUF, box CPU SMOKE)",
+  "--judge-url",
+  "http://127.0.0.1:11536",
+  "--judge-model",
+  "gemma4-e2b-q8-local:latest",
+  "--out-dir",
+  "results/smoke-box-gemma4-20261215",
+  "--run-id",
+  "smoke-box-gemma4-20261215",
+  "--cqs",
+  "CQ-T1-04,CQ-T2-01",
+  "--protocol",
+  "native",
+  "--policies",
+  "gated,forced",
+  "--backends",
+  "ddg",
+  "--skip-ontology",
+  "--confidence-all",
+  "--no-judge-all",
+  "--num-ctx",
+  "8192",
+  "--num-predict",
+  "512",
+  "--keep-loaded"
+ ],
+ "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+ "cqs_sha256": "25e98910f2fa20c2271554c184adc6819eac267db08c990546c9158d9a5c6d99",
+ "hpc_job_id": "",
+ "host": "grok-bot-vm-170634728",
+ "protocol": "web-v1 (client/agent_loop.py)",
+ "system_web": "You answer questions about X-ray diffraction and synchrotron beamlines.\nYou can use a web search tool, but only when you need it. Search only if you are not confident that you can answer correctly from what you already know; if you are confident, answer directly without searching.\nBegin every reply with one line:\nCONFIDENCE: <a whole number from 0 to 100: the probability that you can answer correctly without (further) searching>\nThen do exactly one of the following.\n(a) To search, write one line\nSEARCH: <a short web search query>\nand stop. Write nothing after the SEARCH line; the results will be sent to you.\n(b) To answer, be concise. For calculations, show the steps briefly.\nEnd your reply with exactly one line of the form\nFINAL ANSWER: <the answer only: a value with its unit, or the names asked for>\nIf you cannot determine the answer, end with\nFINAL ANSWER: UNKNOWN\nYou can search at most 3 times for this question. Web results may be incomplete or wrong.",
+ "system_web_forced": "You answer questions about X-ray diffraction and synchrotron beamlines.\nYou can use a web search tool. You must search at least once before you answer: your first reply must contain a SEARCH line. After that, search again only if you still need to.\nBegin every reply with one line:\nCONFIDENCE: <a whole number from 0 to 100: the probability that you can answer correctly without (further) searching>\nThen do exactly one of the following.\n(a) To search, write one line\nSEARCH: <a short web search query>\nand stop. Write nothing after the SEARCH line; the results will be sent to you.\n(b) To answer, be concise. For calculations, show the steps briefly.\nEnd your reply with exactly one line of the form\nFINAL ANSWER: <the answer only: a value with its unit, or the names asked for>\nIf you cannot determine the answer, end with\nFINAL ANSWER: UNKNOWN\nYou can search at most 3 times for this question. Web results may be incomplete or wrong.",
+ "policies": "gated,forced",
+ "max_calls": 3,
+ "budget_chars": 6000,
+ "gate": "none",
+ "search_mode": "live",
+ "formal_facts_sha256": "733e4d8c6bf76e51e91facb373ea0fe6c56c0ae872f67bb9bd5499d474610210",
+ "preflight": {
+  "ddg": "3 results in 0.7s"
+ },
+ "backends": {
+  "ddg": "standard SERP scrape (DuckDuckGo Lite), snippets only, no key"
+ },
+ "protocol_native": true,
+ "serving": "ollama",
+ "confidence_all": true,
+ "conf_key": "model",
+ "normgate_threshold": 0.25,
+ "system_native": "You answer questions about X-ray diffraction and synchrotron beamlines.\nYou have a web_search tool. Call it only if you are not confident that you can answer correctly from what you already know; if you are confident, answer directly without calling it.\nYou can call web_search at most 3 times for this question.\nWhen you answer, be concise; for calculations, show the steps briefly. End your answer with exactly two lines:\nCONFIDENCE: <a whole number from 0 to 100: the probability that your answer is correct>\nFINAL ANSWER: <the answer only: a value with its unit, or the names asked for>\nIf you cannot determine the answer, end with\nCONFIDENCE: 0\nFINAL ANSWER: UNKNOWN",
+ "tool_schema": {
+  "type": "function",
+  "function": {
+   "name": "web_search",
+   "description": "Search the public web. Returns up to 3 results (title, URL and the most relevant passages), at most 6000 characters in total. Results may be incomplete or wrong.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "A short web search query (a few keywords)."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ "ollama_version": "0.40.22",
+ "model": {
+  "name": "gemma4-e2b-q8-local:latest",
+  "model": "gemma4-e2b-q8-local:latest",
+  "modified_at": "2026-12-15T00:03:51.342004402-05:00",
+  "size": 5048353059,
+  "digest": "bac59625bd50ae38e46639bef6de626ce09eb615bd58e244515278f713f15a2f",
+  "details": {
+   "parent_model": "gemma-4-E2B-it-Q8_0.gguf",
+   "format": "gguf",
+   "family": "gemma4",
+   "families": [
+    "gemma4"
+   ],
+   "parameter_size": "4.6B",
+   "quantization_level": "Q8_0",
+   "context_length": 131072,
+   "embedding_length": 1536,
+   "runner": "llamacpp"
+  },
+  "capabilities": [
+   "completion",
+   "tools",
+   "thinking"
+  ]
+ },
+ "judge": {
+  "name": "gemma4-e2b-q8-local:latest",
+  "model": "gemma4-e2b-q8-local:latest",
+  "modified_at": "2026-12-15T00:03:51.342004402-05:00",
+  "size": 5048353059,
+  "digest": "bac59625bd50ae38e46639bef6de626ce09eb615bd58e244515278f713f15a2f",
+  "details": {
+   "parent_model": "gemma-4-E2B-it-Q8_0.gguf",
+   "format": "gguf",
+   "family": "gemma4",
+   "families": [
+    "gemma4"
+   ],
+   "parameter_size": "4.6B",
+   "quantization_level": "Q8_0",
+   "context_length": 131072,
+   "embedding_length": 1536,
+   "runner": "llamacpp"
+  },
+  "capabilities": [
+   "completion",
+   "tools",
+   "thinking"
+  ]
+ }
+}

@@ -150,3 +150,22 @@ See [EXPERIMENTS.md](EXPERIMENTS.md) entry E5 for the results table. In short:
 - End-to-end runner test against a mock Ollama with **real** backends (`tests/test_runner_e2e.sh`): live, resume and relay.
 - Live preflight of all five backends.
 - A real-model smoke test with Gemma 3 4B Q4_K_M on the box CPU, labelled SMOKE and not a result (`results/smoke-box-20261214/`).
+
+
+## 9. Native tool calling (Gemma 4, Dec 15)
+
+- Gemma 4 has real tool calling. In Ollama ≥ 0.30 the gemma4 renderer/parser reports the capabilities `tools` and `thinking`. Gemma 3 in Ollama 0.13.5 had no tools capability (`2).
+- So `--protocol native` (`client/native_tools.py`) runs the same experiment through the model's own function calling: tool `web_search(query)`, results as role=tool messages, and the same limits, backends, cache, arms (gated, forced = instruction + one retry, optional normgate) and logging.
+- The final answer still carries `CONFIDENCE:` and `FINAL ANSWER:`.
+- The text protocol stays available, and stays the comparable one for Gemma 3 vs Gemma 4.
+- Serving: user-space Ollama (path A) or HF transformers (path B). Full details, parsing, resources and the comparison harness are in [GEMMA4.md](GEMMA4.md).
+
+## 10. Confidence normalization
+
+- Every row can carry the model's final self-reported confidence (`--confidence-all` adds the line to the v0 and ontology prompts too).
+- Each row also gets a causal running-normal score (`conf_z_online`, `conf_norm_online` = Φ(z) against that model's earlier answers).
+- `analysis/confidence.py` compares raw, offline-normalized and online-normalized confidence:
+  - AUROC for judge correctness
+  - ECE and Brier
+  - near-constant and overlap tests
+- Normalization is monotonic within a stationary key, so it cannot add discrimination there. It can only re-align scales that drift across models, conditions or ontology versions. See [GEMMA4.md `6](GEMMA4.md).

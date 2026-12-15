@@ -29,6 +29,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 import run_rq2 as base                                   # noqa: E402
 import agent_loop                                         # noqa: E402
+import native_tools                                       # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'analysis'))
+from confidence import RunningNormal                       # noqa: E402
 from search import backends as sb                         # noqa: E402
 from search.cache import SearchCache, PendingSearch       # noqa: E402
 from verify import formal                                 # noqa: E402
@@ -36,7 +39,9 @@ from verify import formal                                 # noqa: E402
 WEB_COLUMNS = base.COLUMNS + ["condition", "search_backend", "tool_calls", "search_queries", "search_urls",
                               "search_errors", "confidence_reports", "turns", "retrieved_chars", "contamination_flag",
                               "rule_pass", "judge_score", "formal_verdict", "formal_pass", "formal_detail",
-                              "judge_formal_agree", "prompt_tokens_max", "eval_tokens_total"]
+                              "judge_formal_agree", "prompt_tokens_max", "eval_tokens_total",
+                              "protocol", "serving", "confidence_final", "conf_z_online", "conf_norm_online",
+                              "normgate_triggered", "tool_parse_errors"]
 
 REAL_OVERLAP_IDS = ["I09", "I15", "P02", "P07"]       # XRDBL's invented beamline ids that also exist at real facilities
 # Real facilities: long names case-insensitive; acronyms case-sensitive (avoids 'diamond anvil cell', 'Compact Light Source (CLS)')
@@ -129,6 +134,18 @@ def main():
     ap.add_argument("--search-cache", default="", help="default <out-dir>/search_cache.jsonl")
     ap.add_argument("--no-judge-all", action="store_true", help="judge only judge-CQs (old behaviour)")
     ap.add_argument("--no-preflight", action="store_true")
+    ap.add_argument("--protocol", default="text", choices=["text", "native"],
+                    help="text = SEARCH: line protocol (agent_loop); native = model's own tool calling (native_tools)")
+    ap.add_argument("--serving", default="ollama", choices=["ollama", "hf"], help="subject model served by Ollama (--url) or in-process HF")
+    ap.add_argument("--hf-model", default="", help="HF repo id or local snapshot dir (serving=hf)")
+    ap.add_argument("--hf-quant", default="none", choices=["none", "8bit", "4bit"])
+    ap.add_argument("--confidence-all", action="store_true",
+                    help="also ask for a CONFIDENCE line in the v0/ontology prompts (needed for confidence analysis)")
+    ap.add_argument("--conf-key", default="model", help="running-normal key: model or model,condition")
+    ap.add_argument("--normgate-threshold", type=float, default=0.25, help="policy normgate: search if Phi(z) < this")
+    ap.add_argument("--normgate-min-n", type=int, default=5)
+    ap.add_argument("--think", default="auto", choices=["auto", "false", "true", "omit"],
+                    help="Ollama 'think' field for the subject: auto = false for gemma4* tags (Gemma 4 thinks by default in Ollama), else omitted")
     ap.add_argument("--rubric0", default="Wrong, missing, UNKNOWN, or no FINAL ANSWER line.")
     args = ap.parse_args()
     args.deadline = args.deadline or None
@@ -153,7 +170,7 @@ def main():
     args.rubric0 = inp.get("rubric_scores", {}).get("0", args.rubric0)
     web_versions = [w.strip() for w in args.web_versions.split(",") if w.strip()]
     policies = [p.strip() for p in args.policies.split(",") if p.strip()]
-    assert all(p in ("gated", "forced") for p in policies), policies
+    assert all(p in ("gated", "forced", "normgate") for p in policies), policies
     if not os.path.isdir(args.out_dir):
         os.makedirs(args.out_dir)
     sink = WebSink(args.out_dir)
@@ -179,10 +196,22 @@ def main():
                 continue
         bks[b] = bk
     meta["backends"] = {b: bk.kind for b, bk in bks.items()}
+    hf = None
+    meta.update({"protocol_native": args.protocol == "native", "serving": args.serving, "confidence_all": args.confidence_all,
+                 "conf_key": args.conf_key, "normgate_threshold": args.normgate_threshold,
+                 "system_native": native_tools.system_native(False, args.max_calls),
+                 "tool_schema": native_tools.WEB_SEARCH_TOOL})
+    if args.serving == "hf":
+        import hf_backend
+        hf = hf_backend.HFChat(args.hf_model or args.model_tag, quant=args.hf_quant, max_new_tokens=args.num_predict,
+                               seed=args.seed)
+        meta["hf"] = hf.info
     try:
         meta["ollama_version"] = base.http_json(base_url + "/api/version", timeout=20, retries=2).get("version")
         tags = base.http_json(base_url + "/api/tags", timeout=30, retries=2)
         found = [m for m in tags.get("models", []) if args.model_tag in (m.get("name"), m.get("model"))]
+        if hf is not None:
+            found = found or [{"name": args.model_tag, "serving": "hf"}]
         if not found:
             sys.exit("model %s not present on %s (the runner never pulls)" % (args.model_tag, base_url))
         meta["model"] = found[0]
@@ -198,11 +227,18 @@ def main():
     opts = {"num_ctx": args.num_ctx, "temperature": 0, "seed": args.seed, "num_predict": args.num_predict,
             "top_k": 1, "top_p": 1.0, "repeat_penalty": 1.0}
 
+    think_val = {"false": False, "true": True, "omit": None}.get(args.think, False if "gemma4" in args.model_tag.lower() else None)
+    meta["think"] = think_val
+
     def chat(messages, stop=None):
+        if hf is not None:
+            return hf.plain(messages, stop=stop)
         o = dict(opts)
         if stop:
             o["stop"] = stop
         payload = {"model": args.model_tag, "stream": False, "keep_alive": "30m", "messages": messages, "options": o}
+        if think_val is not None:
+            payload["think"] = think_val
         t0 = time.time()
         r = base.http_json(base_url + "/api/chat", payload, timeout=args.timeout, deadline=args.deadline)
         return {"content": (r.get("message") or {}).get("content", ""), "prompt_eval_count": r.get("prompt_eval_count"),
@@ -238,13 +274,35 @@ def main():
                 "formal_verdict": fv["verdict"], "formal_pass": "" if fv["formal_pass"] is None else ("TRUE" if fv["formal_pass"] else "FALSE"),
                 "formal_detail": fv["detail"], "judge_formal_agree": agree}, sat
 
+    CONF_ALL = ("Immediately before the FINAL ANSWER line, write one line\n"
+                "CONFIDENCE: <a whole number from 0 to 100: the probability that your answer is correct>")
+    conf_fields = [k.strip() for k in args.conf_key.split(",") if k.strip()]
+    rnorm = RunningNormal(min_n=args.normgate_min_n)
+    cpath = os.path.join(args.out_dir, "results.csv")
+    if os.path.exists(cpath):          # causal replay of earlier rows (resume)
+        with open(cpath, newline="", encoding="utf-8") as f:
+            for r0 in sorted(csv.DictReader(f), key=lambda r: r.get("timestamp_et", "")):
+                if r0.get("confidence_final") and "error" not in (r0.get("notes") or ""):
+                    rnorm.update("|".join(r0.get(k, "") for k in conf_fields), float(r0["confidence_final"]))
+
+    def add_conf(row, answer):
+        c = native_tools.last_confidence(answer)
+        if c is None:
+            return
+        key = "|".join(str(row.get(k, "")) for k in conf_fields)
+        z, p = rnorm.score_then_update(key, float(c))
+        row.update({"confidence_final": c, "conf_z_online": "" if z is None else round(z, 4),
+                    "conf_norm_online": "" if p is None else round(p, 4)})
+
     def base_row(cq, cond, ver):
         v = vmap[ver]
         return {"run_id": args.run_id, "timestamp_et": base.now_et(), "model": args.model_name, "model_tag": args.model_tag,
                 "cq_id": cq["id"], "cq_tier": cq["tier"], "cq_text": cq["question"], "ontology_version": ver,
                 "ontology_hash": v["sha256"][:16], "layers_loaded": "+".join(v["layers"]) if v["layers"] else "none",
                 "num_ctx": args.num_ctx, "temperature": 0, "seed": args.seed, "hpc_job_id": args.hpc_job_id,
-                "condition": cond, "search_backend": "none", "tool_calls": 0}
+                "condition": cond, "search_backend": "none", "tool_calls": 0,
+                "protocol": "plain" if cond == ver else args.protocol,
+                "serving": args.serving + ((":" + args.hf_quant) if args.serving == "hf" else "")}
 
     def user_msg(cq, ver):
         return ("QUESTION: %s" % cq["question"]) if ver == "v0" else \
@@ -253,6 +311,8 @@ def main():
     def run_plain(cq, ver):
         row, notes = base_row(cq, ver, ver), []
         system = base.SYSTEM_V0 if ver == "v0" else base.SYSTEM_ONTO
+        if args.confidence_all:
+            system = system + "\n" + CONF_ALL
         t0 = time.time()
         try:
             r = chat([{"role": "system", "content": system}, {"role": "user", "content": user_msg(cq, ver)}])
@@ -272,6 +332,7 @@ def main():
             notes.append("no FINAL ANSWER line")
         s, sat = score(cq, ans, notes)
         row.update(s); row["notes"] = "; ".join(notes)
+        add_conf(row, ans)
         sink.append(row)
         sink._jsonl(trace_path, {"run_id": args.run_id, "model": args.model_name, "cq_id": cq["id"], "condition": ver,
                                  "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_msg(cq, ver)[-400:]},
@@ -280,18 +341,34 @@ def main():
         return sat
 
     def cond_name(ver, policy, bname):
-        return "%s+%s:%s" % (ver, "web" if policy == "gated" else "webforced", bname)
+        return "%s+%s:%s" % (ver, {"gated": "web", "forced": "webforced", "normgate": "webnormgate"}[policy], bname)
 
     def run_web(cq, ver, bname, policy):
         cond = cond_name(ver, policy, bname)
         row, notes = base_row(cq, cond, ver), []
         row["search_backend"] = bname
-        system = agent_loop.system_web(ver != "v0", args.max_calls, policy)
         t0 = time.time()
+        gkey = "|".join(str(row.get(k, "")) for k in conf_fields)
+
+        def normgate(c):
+            z, p = rnorm.score(gkey, float(c))
+            return (p is not None and p < args.normgate_threshold), {"conf": c, "z": z, "phi": p,
+                                                                     "threshold": args.normgate_threshold}
         try:
-            ans, tr = agent_loop.run_agent(lambda m: chat(m, stop=["SEARCH RESULTS for"]), user_msg(cq, ver), system,
-                                           bks[bname], cache, max_calls=args.max_calls, gate_conf=gate_conf,
-                                           policy=policy)
+            if args.protocol == "native":
+                system = native_tools.system_native(ver != "v0", args.max_calls, "forced" if policy == "forced" else "gated")
+                nchat = (hf.tools if hf is not None else
+                         native_tools.ollama_tool_chat(base.http_json, base_url, args.model_tag, opts,
+                                                       timeout=args.timeout, deadline=args.deadline, think=think_val))
+                ans, tr = native_tools.run_native_agent(nchat, user_msg(cq, ver), system, bks[bname], cache,
+                                                        max_calls=args.max_calls, policy=policy, normgate=normgate)
+            else:
+                if policy == "normgate":
+                    raise ValueError("policy normgate needs --protocol native")
+                system = agent_loop.system_web(ver != "v0", args.max_calls, policy)
+                ans, tr = agent_loop.run_agent(lambda m: chat(m, stop=["SEARCH RESULTS for"]), user_msg(cq, ver), system,
+                                               bks[bname], cache, max_calls=args.max_calls, gate_conf=gate_conf,
+                                               policy=policy)
         except (base.Stop, PendingSearch):
             raise
         except Exception as e:
@@ -316,7 +393,15 @@ def main():
             notes.append("turn limit reached")
         if tr.get("force_reminders"):
             notes.append("force reminder sent")
-        if tr["gate_nudges"]:
+        if tr.get("normgate"):
+            row["normgate_triggered"] = "TRUE" if tr["normgate"]["triggered"] else "FALSE"
+            if tr["normgate"]["triggered"]:
+                notes.append("normgate triggered (phi=%.3f)" % tr["normgate"]["phi"])
+        if args.protocol == "native":
+            row["tool_parse_errors"] = len(tr.get("parse_errors") or []) + tr.get("malformed_turns", 0)
+            if tr.get("unknown_tool_calls"):
+                notes.append("bad tool calls=%d" % tr["unknown_tool_calls"])
+        if tr.get("gate_nudges"):
             notes.append("gate nudges=%d" % tr["gate_nudges"])
         if any(t["done_reason"] == "length" for t in turns):
             notes.append("hit num_predict limit")
@@ -326,6 +411,7 @@ def main():
             notes.append("no FINAL ANSWER line")
         s, sat = score(cq, ans, notes)
         row.update(s); row["notes"] = "; ".join(notes)
+        add_conf(row, ans)
         sink.append(row)
         sink._jsonl(trace_path, {"run_id": args.run_id, "model": args.model_name, "cq_id": cq["id"], "condition": cond,
                                  "trace": {k: v for k, v in tr.items() if k != "messages"}, "messages": tr["messages"]})
@@ -389,7 +475,7 @@ def main():
         base.log("stopping cleanly: %s" % e)
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN); signal.signal(signal.SIGINT, signal.SIG_IGN)
-        if not args.keep_loaded:
+        if not args.keep_loaded and hf is None:
             try:
                 base.http_json(base_url + "/api/generate", {"model": args.model_tag, "keep_alive": 0}, timeout=30, retries=0)
                 base.log("unloaded %s" % args.model_tag)

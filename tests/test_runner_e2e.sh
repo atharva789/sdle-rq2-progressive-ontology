@@ -37,4 +37,23 @@ test -s "$OUT/relay/pending_queries.jsonl" && echo "   pending queries: $(wc -l 
 python3 -m search.fulfil_pending --pending "$OUT/relay/pending_queries.jsonl" --cache "$OUT/relay/search_cache.jsonl" | sed 's/^/   /'
 run "$OUT/relay" --backends wikipedia --search-mode relay --skip-ontology --policies gated | grep summary | sed 's/^/   /'
 python3 -c "import csv;r=[x for x in csv.DictReader(open('$OUT/relay/results.csv',newline='')) if '+web' in x['condition']];assert len(r)==2,len(r);print('   relay rows completed:',len(r))"
+echo "== native tool calling (gated, forced, normgate; offline corpus; confidence normalization)"
+run "$OUT/native" --backends offline --protocol native --policies gated,forced,normgate --skip-ontology --confidence-all \
+    --normgate-min-n 2 --cqs CQ-T1-04,CQ-T2-01,CQ-T3-01 | grep summary | sed 's/^/   /'
+python3 - "$OUT/native" <<'PY'
+import csv, json, sys
+d = sys.argv[1]
+rows = list(csv.DictReader(open(d + "/results.csv", newline="")))
+assert len(rows) == 3 * 4, len(rows)                          # v0 + gated + forced + normgate per CQ
+web = [r for r in rows if "+web" in r["condition"]]
+assert all(r["protocol"] == "native" and int(r["tool_calls"]) == 1 for r in web), [(r["protocol"], r["tool_calls"]) for r in web]
+assert all(r["confidence_final"] for r in rows), [r["confidence_final"] for r in rows]
+assert sum(1 for r in rows if r["conf_norm_online"]) >= 8, [r["conf_norm_online"] for r in rows]
+assert all(r["tool_parse_errors"] == "0" for r in web)
+tr = [json.loads(l) for l in open(d + "/traces.jsonl")]
+t = [x for x in tr if "+web:" in x["condition"]][0]
+assert t["messages"][2]["tool_calls"][0]["function"]["name"] == "web_search" and t["messages"][3]["role"] == "tool"
+print("   native rows OK:", sorted({r["condition"] for r in rows}))
+PY
+python3 analysis/confidence.py "$OUT/native/results.csv" --label satisfied | head -8 | sed 's/^/   /'
 echo "E2E OK"

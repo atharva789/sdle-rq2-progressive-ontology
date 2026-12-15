@@ -111,5 +111,15 @@ If a package is truly needed: `python3 -m venv $ALLOWED_DIR/sdle-rq2/venv` and `
 - Search happens ONLY in the client session (Code Server, pioneer-cpu). GPU Ollama nodes never need internet.
 - First run `python3 -m search.preflight` (read-only: DNS + HTTPS HEAD + one query per backend; writes nothing without `--out`). Exit 3 means no outbound HTTP. Then use `SEARCH_MODE=relay` (store-and-forward through the box) or report the web arms as blocked. **Never** use tunnels, SOCKS or proxies to get around cluster network policy.
 - The Firecrawl key lives only in `$ALLOWED_DIR/secrets/firecrawl_api_key` (dir 700, file 600). Write it with `read -s` and never put it on a command line (`ps` is visible to other users) or in git.
-- Launcher: `client/run_rq2_web.sh` (same envelope as `run_rq2.sh`: ALLOWED_DIR-only writes, deadline, SIGTERM-safe, unloads models). Full steps: `docs/HPC_WEB_RUN.md`.
+- Launcher: `client/run_rq2_web.sh` (same envelope as `run_rq2.sh`: ALLOWED_DIR-only writes, deadline, SIGTERM-safe, unloads models). Full steps (Gemma 3): `docs/HPC_WEB_RUN_gemma3.md`.
 - DuckDuckGo rate-limits (HTTP 202). The backend waits ≥ 2 s between calls and backs off; do not raise the request rate.
+
+
+## Gemma 4 runs (Dec 2026): user-space Ollama inside the GPU job
+
+- Gemma 4 needs Ollama ≥ 0.30, and the OnDemand Ollama Server app is likely older. Use the pinned user-space binary instead: `hpc/gemma4/setup_ollama_userspace.sh` (once), then in the GPU job `hpc/gemma4/serve_ollama_userspace.sh` → `source sdle-rq2/run/ollama-$SLURM_JOB_ID.env`.
+- The server listens on 127.0.0.1 only, uses `OLLAMA_NOPRUNE=1` (never touches others' blobs in `ollama-models`), and gets a process-only `HOME=sdle-rq2/ollama-home` (no `~/.ollama` writes).
+- Stop it with `hpc/gemma4/stop_ollama_userspace.sh` before cancelling the session.
+- `pull_models.sh` and `setup_hf_venv.sh` refuse to download if fewer than `MIN_FREE_GB` (30) would be left. The lab disk is shared and nearly full.
+- System `python3` (3.6.8) is enough for the runner. HF needs the uv Python 3.12 or a `module load` in that shell only (never `module save`).
+- Full steps: `docs/HPC_WEB_RUN.md`. Design: `docs/GEMMA4.md`.

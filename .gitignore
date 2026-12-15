@@ -48,3 +48,19 @@ results/*
 secrets/
 *firecrawl*key*
 !results/smoke-box-20261214/
+
+# Gemma 4 HPC setup artefacts (created inside the sdle-rq2 checkout on Pioneer by hpc/gemma4/*.sh)
+ollama-bin/
+ollama-home/
+venv-hf/
+venv-tools/
+venv-hf.lock.txt
+hf-home/
+uv-*/
+uv-python/
+tmp/
+cache/
+logs/
+run/
+downloads/
+!results/smoke-box-gemma4-20261215/
