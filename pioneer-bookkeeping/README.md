@@ -25,4 +25,6 @@ Each entry should give:
 |---|---|---|---|
 | [OLLAMA_USERSPACE_SETUP.md](OLLAMA_USERSPACE_SETUP.md) | Dec 15, 2026, from 00:33 | Ollama 0.40.22 downloaded from the official GitHub release and unpacked into `sdle-rq2/ollama-bin`, a server started on `127.0.0.1:11530` inside Code Server job 4424188, and the two Gemma 4 models pulled into the existing `ollama-models` store | [ROLLBACK.md](ROLLBACK.md) |
 
+| [GEMMA3_MODEL_REMOVAL.md](GEMMA3_MODEL_REMOVAL.md) | Dec 23, 2026, ~01:41 | Removed Gemma 3 4B and 27B Ollama manifests and 8 exclusive blobs (~20.75 GB freed); verified Gemma 4 and Mistral judge intact | n/a (re-pull from HF if needed) |
+
 New entries go in this table as they happen.
