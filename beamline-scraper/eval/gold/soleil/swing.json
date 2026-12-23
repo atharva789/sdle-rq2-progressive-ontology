@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "facility": "SOLEIL",
+  "beamline": {
+    "name": "SWING",
+    "acronym": "SWING",
+    "code": null
+  },
+  "source": {
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/swing",
+    "fetched_at": "2026-12-23T08:20:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 5,
+        "max": 16,
+        "values": [],
+        "unit": "keV",
+        "condition": null,
+        "evidence": {
+          "cell": 1,
+          "quote": "Between ~5 and 16 keV"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 200,
+        "horizontal_unit": "µm",
+        "vertical": 20,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": "minimum",
+        "condition": "KB",
+        "evidence": {
+          "cell": 4,
+          "quote": "200 x 20 to 500 x 200 μm^2 (KB)"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 500,
+        "horizontal_unit": "µm",
+        "vertical": 200,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": "maximum",
+        "condition": "KB",
+        "evidence": {
+          "cell": 4,
+          "quote": "200 x 20 to 500 x 200 μm^2 (KB)"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 20,
+        "horizontal_unit": "µm",
+        "vertical": 20,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": null,
+        "condition": "micro-focus",
+        "evidence": {
+          "cell": 4,
+          "quote": "20 x 20 µm^2 (micro-focus)"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "extracted",
+    "entries": [
+      {
+        "mention": "EigerX4M",
+        "role": "SAXS",
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 7,
+          "quote": "EigerX4M in vacuum"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "techniques": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "sample_environment": {
+    "status": "not_stated",
+    "entries": []
+  }
+}

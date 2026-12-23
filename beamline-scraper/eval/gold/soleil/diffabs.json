@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "facility": "SOLEIL",
+  "beamline": {
+    "name": "DIFFABS",
+    "acronym": "DIFFABS",
+    "code": null
+  },
+  "source": {
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/diffabs",
+    "fetched_at": "2026-12-23T08:20:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 3,
+        "max": 23,
+        "values": [],
+        "unit": "keV",
+        "condition": "standard beam mode",
+        "evidence": {
+          "cell": 0,
+          "quote": "3-23 keV for standard beam mode"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 3,
+        "max": 19,
+        "values": [],
+        "unit": "keV",
+        "condition": "microbeam mode",
+        "evidence": {
+          "cell": 0,
+          "quote": "3-19 keV for microbeam mode"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 250,
+        "horizontal_unit": "µm",
+        "vertical": 300,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": null,
+        "condition": "standard mode",
+        "evidence": {
+          "cell": 6,
+          "quote": "~250x300μm^2 FWHM"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 10,
+        "horizontal_unit": "µm",
+        "vertical": 10,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": null,
+        "condition": "microbeam mode",
+        "evidence": {
+          "cell": 6,
+          "quote": "~10x10μm^2 FWHM"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "extracted",
+    "entries": [
+      {
+        "mention": "CIRPAD",
+        "role": "2D detector",
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 7,
+          "quote": "2D detectors : CIRPAD and XPAD S140"
+        },
+        "flags": []
+      },
+      {
+        "mention": "XPAD S140",
+        "role": "2D detector",
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 7,
+          "quote": "2D detectors : CIRPAD and XPAD S140"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "techniques": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "sample_environment": {
+    "status": "not_stated",
+    "entries": []
+  }
+}

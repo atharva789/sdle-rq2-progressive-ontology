@@ -1,0 +1,42 @@
+[
+  {
+    "name": "cristal.html",
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/cristal",
+    "final_url": "https://www.synchrotron-soleil.fr/en/beamlines/cristal",
+    "status": 200,
+    "bytes": 85861,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "diffabs.html",
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/diffabs",
+    "final_url": "https://www.synchrotron-soleil.fr/en/beamlines/diffabs",
+    "status": 200,
+    "bytes": 59030,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "psiche.html",
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/psiche",
+    "final_url": "https://www.synchrotron-soleil.fr/en/beamlines/psiche",
+    "status": 200,
+    "bytes": 70023,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "swing.html",
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/swing",
+    "final_url": "https://www.synchrotron-soleil.fr/en/beamlines/swing",
+    "status": 200,
+    "bytes": 134621,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "proxima-1.html",
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/proxima-1",
+    "final_url": "https://www.synchrotron-soleil.fr/en/beamlines/proxima-1",
+    "status": 200,
+    "bytes": 100816,
+    "expected": "BEAMLINE"
+  }
+]

@@ -1,4 +1,4 @@
-"""Queue-driven crawl loop and immutable result assembly."""
+"""Queue-driven crawl loop, detector linking, and immutable result assembly."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from beamline_scraper.config import FacilityConfig
 from beamline_scraper.detector_table import parse_detector_table
 from beamline_scraper.extract import compute_energy_conflicts, extract_beamline
 from beamline_scraper.html import parse_html
+from beamline_scraper.link_detectors import link_beamline_detectors
 from beamline_scraper.links import beamline_links, normalise_url, parse_directory_rows
 from beamline_scraper.llm import LLMProtocol
 from beamline_scraper.models import (
@@ -107,7 +108,7 @@ def _handle_fetched(
 
 
 def crawl(start_url: str, config: FacilityConfig, deps: CrawlDeps) -> CrawlResult:
-    """Run the deterministic crawl loop from start_url and return an immutable CrawlResult."""
+    """Run the deterministic crawl loop from start_url, link detectors, and return CrawlResult."""
     queue: deque[str] = deque([start_url])
     seen: set[str] = set()
     state = _CrawlState()
@@ -127,12 +128,16 @@ def crawl(start_url: str, config: FacilityConfig, deps: CrawlDeps) -> CrawlResul
             queue.extend(config.seed_urls)
 
     all_dir_rows = tuple(state.dir_rows)
+    all_detectors = tuple(state.detectors)
+    beamlines = _attach_directory_rows(state.beamlines, all_dir_rows)
+    linked_beamlines, links = link_beamline_detectors(beamlines, all_detectors, config)
     return CrawlResult(
         facility=config.facility,
         start_url=start_url,
-        beamlines=_attach_directory_rows(state.beamlines, all_dir_rows),
-        detectors=tuple(state.detectors),
+        beamlines=linked_beamlines,
+        detectors=all_detectors,
         directory_rows=all_dir_rows,
+        links=links,
         skipped=tuple(state.skipped),
         errors=tuple(state.errors),
         traces=tuple(state.traces),

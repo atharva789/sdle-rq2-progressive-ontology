@@ -85,12 +85,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_eval(args: argparse.Namespace) -> int:
-    from beamline_scraper.eval_score import format_score_report, score_run_dir
+    from beamline_scraper.eval_score import format_full_report, score_run_dir
 
     run_dir = Path(args.run_dir)
     gold_dir = Path(args.gold) if args.gold else default_chess_config_path().parents[1] / "eval" / "gold"
     summary = score_run_dir(run_dir, gold_dir)
-    print(format_score_report(summary))
+    print(format_full_report(summary))
     return 0
 
 

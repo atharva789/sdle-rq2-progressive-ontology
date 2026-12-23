@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "facility": "SOLEIL",
+  "beamline": {
+    "name": "PSICHÉ",
+    "acronym": "PSICHÉ",
+    "code": null
+  },
+  "source": {
+    "url": "https://www.synchrotron-soleil.fr/en/beamlines/psiche",
+    "fetched_at": "2026-12-23T08:20:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 15,
+        "max": 100,
+        "values": [],
+        "unit": "keV",
+        "condition": "white beam",
+        "evidence": {
+          "cell": 0,
+          "quote": "15-100 keV for white beam"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 15,
+        "max": 50,
+        "values": [],
+        "unit": "keV",
+        "condition": "monochromatic beam",
+        "evidence": {
+          "cell": 0,
+          "quote": "15-50 keV for monochromatic beam"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 25,
+        "max": 120,
+        "values": [],
+        "unit": "keV",
+        "condition": "pink beam imaging",
+        "evidence": {
+          "cell": 0,
+          "quote": "25-120 keV for pink beam imaging"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "detectors": {
+    "status": "extracted",
+    "entries": [
+      {
+        "mention": "Pilatus CdTe 2M",
+        "role": null,
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 6,
+          "quote": "Pilatus CdTe 2M"
+        },
+        "flags": []
+      },
+      {
+        "mention": "Perkin-Elmer (now Varex) flat panel",
+        "role": null,
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 6,
+          "quote": "Perkin-Elmer (now Varex) flat panel"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "techniques": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "sample_environment": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "pressure",
+        "min": null,
+        "max": null,
+        "unit": null,
+        "description": "Diamond anvil cells",
+        "evidence": {
+          "cell": 4,
+          "quote": "Diamond anvil cells"
+        },
+        "flags": []
+      },
+      {
+        "kind": "temperature",
+        "min": null,
+        "max": 1400,
+        "unit": "°C",
+        "description": "Tomography furnace",
+        "evidence": {
+          "cell": 4,
+          "quote": "Tomography furnace (<1400 °C"
+        },
+        "flags": []
+      }
+    ]
+  }
+}

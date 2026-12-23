@@ -4,6 +4,15 @@ A running record of every experiment, design decision and new idea. Times are US
 
 ---
 
+## E8: CHESS Beamline Scraper — Steps 6–8 (2026-12-23, 3:20–3:35 AM ET, box only)
+
+Completed Steps 6–8 of `beamline-scraper/`:
+- **Step 6 (Remaining Groups & Detector Linking):** Added prompts (invented NOVA/ORION beamlines only), verification checks 1–6, and 2× retry extraction for `beam_size`, `detectors`, `techniques`, and `sample_environment`. Built `link_detectors.py` (config prefix->family maps, `RT-41`/`RT41` normalization, strict size & generation agreement so `Eiger 500k` != `Eiger 1M` and `Eiger2` != `Eiger`), wired into `crawl.py` and `store.py` (`links.jsonl` + `report.md`).
+- **Step 7 (Eval & Comparisons):** Extended `eval_score.py` / `eval/score.py` to score all 5 groups with counts beside percentages, added `baselines.py` regex baselines for both `energy` and `beam_size`, and added `format_comparison_report` for `regex_only` vs `gemma4:e2b` vs `gemma4:e4b`.
+- **Step 8 (Second Facility — Synchrotron SOLEIL):** PETRA III, ALS, and APS returned HTTP 403 (respected as final). Fetched 5 SOLEIL beamlines (`CRISTAL`, `DIFFABS`, `PSICHÉ`, `SWING`, `PROXIMA-1`) into `tests/fixtures/soleil/`, hand-labelled `eval/gold/soleil/`, added `config/soleil.toml`, and documented the two minimal generalizable code changes (`<dl>/<dt>/<dd>` cell extraction in `html.py` and multilingual/area regex patterns in `baselines.py`) in `beamline-scraper/README.md`.
+
+---
+
 ## E7: CHESS Beamline Scraper — Steps 1–5 (2026-12-23, 1:40–1:50 AM ET, box only)
 
 Started the new `beamline-scraper/` project to extract validated beamline and detector JSON specs from synchrotron facility websites. **First target:** CHESS (`www.chess.cornell.edu`). **Diamond Light Source** is out of scope for v1 because its site refuses scripted requests (HTTP 403) and needs permission first.

@@ -27,6 +27,7 @@ def _build_report(result: CrawlResult) -> str:
         f"- Start URL: {result.start_url}",
         f"- Beamlines extracted: {len(result.beamlines)}",
         f"- Detectors parsed: {len(result.detectors)}",
+        f"- Detector links: {len(result.links)}",
         f"- Skipped pages: {len(result.skipped)}",
         f"- Failed URLs: {len(result.errors)}",
         "",
@@ -34,19 +35,20 @@ def _build_report(result: CrawlResult) -> str:
     conflicts = [(b.beamline.name, c) for b in result.beamlines for c in b.conflicts]
     if conflicts:
         lines.append("## Conflicts")
-        for name, c in conflicts:
-            lines.append(f"- {name} ({c.field}): page={c.page} vs directory={c.directory}")
+        lines.extend(f"- {name} ({c.field}): page={c.page} vs directory={c.directory}" for name, c in conflicts)
+        lines.append("")
+    if result.links:
+        lines.append("## Detector Links")
+        lines.extend(f"- {lk.beamline}: {lk.mention} -> {lk.status} ({', '.join(lk.candidate_ids) or 'none'})" for lk in result.links)
         lines.append("")
     if result.errors:
         lines.append("## Failed URLs")
-        for err in result.errors:
-            lines.append(f"- {err.url}: {err.kind} (status={err.status_code}) — {err.message}")
+        lines.extend(f"- {e.url}: {e.kind} (status={e.status_code}) — {e.message}" for e in result.errors)
         lines.append("")
     rejected = [(b.beamline.name, r) for b in result.beamlines for r in b.rejected]
     if rejected:
         lines.append("## Rejected Entries")
-        for name, rej in rejected:
-            lines.append(f"- {name} [{rej.group}]: {'; '.join(rej.reasons)}")
+        lines.extend(f"- {name} [{r.group}]: {'; '.join(r.reasons)}" for name, r in rejected)
         lines.append("")
     return "\n".join(lines)
 

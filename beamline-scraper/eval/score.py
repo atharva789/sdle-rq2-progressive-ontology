@@ -5,7 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from beamline_scraper.eval_score import format_score_report, score_run_dir
+from beamline_scraper.eval_score import format_full_report, score_run_dir
 
 
 def main() -> int:
@@ -14,7 +14,7 @@ def main() -> int:
         return 2
     run_dir = Path(sys.argv[1])
     gold_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent / "gold"
-    print(format_score_report(score_run_dir(run_dir, gold_dir)))
+    print(format_full_report(score_run_dir(run_dir, gold_dir)))
     return 0
 
 

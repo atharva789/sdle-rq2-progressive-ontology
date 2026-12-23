@@ -1,4 +1,4 @@
-"""Step 5 end-to-end tests: local server crawl, atomic store, and CLI exit codes."""
+"""End-to-end tests: local server crawl (all 5 groups + detector linking), atomic store, CLI exit codes."""
 
 from __future__ import annotations
 
@@ -74,15 +74,27 @@ def test_e2e_directory_two_beamlines_detectors_and_404(tmp_path: Path) -> None:
     fast_gold = BeamlineRecord.model_validate_json((GOLD_DIR / "fast.json").read_text(encoding="utf-8"))
     fmb_gold = BeamlineRecord.model_validate_json((GOLD_DIR / "fmb.json").read_text(encoding="utf-8"))
 
+    def fake_ollama(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        usr = body["messages"][1]["content"]
+        rec = fast_gold if ("18 - 52 keV" in usr or "RAMS2" in usr or "2.25 mm" in usr) else fmb_gold
+        low = usr.lower()
+        if "photon energy" in low:
+            entries = [e.model_dump() for e in rec.energy.entries]
+        elif "beam size" in low:
+            entries = [e.model_dump() for e in rec.beam_size.entries]
+        elif "detector" in low:
+            entries = [e.model_dump() for e in rec.detectors.entries]
+        elif "technique" in low:
+            entries = [e.model_dump() for e in rec.techniques.entries]
+        else:
+            entries = [e.model_dump() for e in rec.sample_environment.entries]
+        return httpx.Response(200, json={"message": {"content": json.dumps({"entries": entries})}, "done_reason": "stop"})
+
     respx.get("http://localhost:11434/api/tags").mock(
         return_value=httpx.Response(200, json={"models": [{"name": "gemma4:e2b", "digest": "sha256:test"}]})
     )
-    respx.post("http://localhost:11434/api/chat").mock(
-        side_effect=[
-            httpx.Response(200, json={"message": {"content": json.dumps({"entries": [e.model_dump() for e in fast_gold.energy.entries]})}, "done_reason": "stop"}),
-            httpx.Response(200, json={"message": {"content": json.dumps({"entries": [e.model_dump() for e in fmb_gold.energy.entries]})}, "done_reason": "stop"}),
-        ]
-    )
+    respx.post("http://localhost:11434/api/chat").mock(side_effect=fake_ollama)
     respx.get("https://www.chess.cornell.edu/robots.txt").mock(return_value=httpx.Response(200, text=""))
     respx.get("https://www.chess.cornell.edu/users/beamlines").mock(return_value=httpx.Response(200, text=mini_dir))
     respx.get("https://www.chess.cornell.edu/users/fast-beamline").mock(
@@ -105,7 +117,9 @@ def test_e2e_directory_two_beamlines_detectors_and_404(tmp_path: Path) -> None:
     assert len(run_dirs) == 1
     run_dir = run_dirs[0]
     beamlines = [json.loads(ln) for ln in (run_dir / "beamlines.jsonl").read_text(encoding="utf-8").splitlines() if ln]
+    links = [json.loads(ln) for ln in (run_dir / "links.jsonl").read_text(encoding="utf-8").splitlines() if ln]
     assert len(beamlines) == 2
+    assert len(links) == 6
     assert "404" in (run_dir / "report.md").read_text(encoding="utf-8")
 
     eval_code = main(["eval", "--run", str(run_dir)])

@@ -67,12 +67,16 @@ def _extract_cells(root: Node) -> tuple[PageCell, ...]:
             cols = tr.css("th, td")
             if len(cols) != 2:
                 continue
-            label = _clean_node_text(cols[0])
-            value = _clean_node_text(cols[1])
-            if not label and not value:
-                continue
-            cells.append(PageCell(index=idx, label=label, value=value))
-            idx += 1
+            label, value = _clean_node_text(cols[0]), _clean_node_text(cols[1])
+            if label or value:
+                cells.append(PageCell(index=idx, label=label, value=value))
+                idx += 1
+    for dl in root.css("dl"):
+        for dt, dd in zip(dl.css("dt"), dl.css("dd")):
+            label, value = _clean_node_text(dt), _clean_node_text(dd)
+            if label or value:
+                cells.append(PageCell(index=idx, label=label, value=value))
+                idx += 1
     return tuple(cells)
 
 
