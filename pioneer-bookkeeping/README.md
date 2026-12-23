@@ -28,3 +28,4 @@ Each entry should give:
 | [GEMMA3_MODEL_REMOVAL.md](GEMMA3_MODEL_REMOVAL.md) | Dec 23, 2026, ~01:41 | Removed Gemma 3 4B and 27B Ollama manifests and 8 exclusive blobs (~20.75 GB freed); verified Gemma 4 and Mistral judge intact | n/a (re-pull from HF if needed) |
 
 New entries go in this table as they happen.
+- [BEAMLINE_SCRAPER_STEP5_E2E.md](BEAMLINE_SCRAPER_STEP5_E2E.md) — 2026-12-23 live Pioneer L40S E2E test of `gemma4:e2b-it-qat` on CHESS Step 5 energy extraction (job `4461893`, ~2–3 min, zero installs).

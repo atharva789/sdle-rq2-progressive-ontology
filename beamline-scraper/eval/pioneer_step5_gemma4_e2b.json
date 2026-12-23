@@ -1,0 +1,309 @@
+{
+  "model": "gemma4:e2b-it-qat",
+  "host": "http://127.0.0.1:11530",
+  "timestamp": "2026-12-23T08:23:20Z",
+  "results": [
+    {
+      "name": "biosaxs",
+      "url": "https://www.chess.cornell.edu/users/biosaxs",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "8-15 keV"
+          },
+          "flags": []
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 24.35,
+          "done_reason": "stop",
+          "prompt_eval_count": 692,
+          "eval_count": 193,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"8-15 keV\"\n      },\n      \"min\": 8,\n      \"max\": 15,\n      \"values\": [],\n      \"flags\": []\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"\u00c5^-1\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"q = 0.006 - 0.65 \u00c5^-1\"\n      },\n      \"min\": 0.006,\n      \"max\": 0.65,\n      \"values\": [],\n      \"flags\": []\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 1
+        },
+        {
+          "attempt": 2,
+          "duration_s": 1.518,
+          "done_reason": "stop",
+          "prompt_eval_count": 728,
+          "eval_count": 70,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"8-15 keV\"\n      },\n      \"flags\": []\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "fast",
+      "url": "https://www.chess.cornell.edu/users/fast",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "18 - 52 keV for Si(111)"
+          },
+          "min": 18,
+          "max": 52,
+          "values": [],
+          "condition": "Double-crystal monochromator, Si(111)",
+          "flags": []
+        },
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "50 - 80 keV for Si(220)"
+          },
+          "min": 50,
+          "max": 80,
+          "values": [],
+          "condition": "Double-crystal monochromator, Si(220)",
+          "flags": []
+        },
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "17-40 keV for 30 \u00c5 stripe"
+          },
+          "min": 17,
+          "max": 40,
+          "values": [],
+          "condition": "Multilayer monochromator, 30 \u00c5 stripe",
+          "flags": []
+        },
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "40 - 88 keV for 15 \u00c5 stripe"
+          },
+          "min": 40,
+          "max": 88,
+          "values": [],
+          "condition": "Multilayer monochromator, 15 \u00c5 stripe",
+          "flags": []
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 3.114,
+          "done_reason": "stop",
+          "prompt_eval_count": 732,
+          "eval_count": 438,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"18 - 52 keV for Si(111)\"\n      },\n      \"min\": 18,\n      \"max\": 52,\n      \"values\": [],\n      \"condition\": \"Double-crystal monochromator, Si(111)\",\n      \"flags\": []\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"50 - 80 keV for Si(220)\"\n      },\n      \"min\": 50,\n      \"max\": 80,\n      \"values\": [],\n      \"condition\": \"Double-crystal monochromator, Si(220)\",\n      \"flags\": []\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"17-40 keV for 30 \u00c5 stripe\"\n      },\n      \"min\": 17,\n      \"max\": 40,\n      \"values\": [],\n      \"condition\": \"Multilayer monochromator, 30 \u00c5 stripe\",\n      \"flags\": []\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"40 - 88 keV for 15 \u00c5 stripe\"\n      },\n      \"min\": 40,\n      \"max\": 88,\n      \"values\": [],\n      \"condition\": \"Multilayer monochromator, 15 \u00c5 stripe\",\n      \"flags\": []\n    }\n  ]\n}",
+          "accepted_count": 4,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "flexx",
+      "url": "https://www.chess.cornell.edu/users/flexx",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "12-16 keV at 0.7% bandwidth"
+          },
+          "min": 12,
+          "max": 16
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.57,
+          "done_reason": "stop",
+          "prompt_eval_count": 675,
+          "eval_count": 89,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"12-16 keV at 0.7% bandwidth\"\n      },\n      \"min\": 12,\n      \"max\": 16\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "fmb",
+      "url": "https://www.chess.cornell.edu/users/fmb",
+      "accepted": [
+        {
+          "kind": "discrete",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "Discrete energy side-bounce monochromatic beam at 9.7, 15.9, 18.6 and 22.5 keV"
+          },
+          "flags": []
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 1.531,
+          "done_reason": "stop",
+          "prompt_eval_count": 693,
+          "eval_count": 96,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"discrete\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"Discrete energy side-bounce monochromatic beam at 9.7, 15.9, 18.6 and 22.5 keV\"\n      },\n      \"flags\": []\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "hmf",
+      "url": "https://www.chess.cornell.edu/users/hmf",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 3,
+            "quote": "2.7 to 72 keV"
+          },
+          "min": 2.7,
+          "max": 72
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.576,
+          "done_reason": "stop",
+          "prompt_eval_count": 668,
+          "eval_count": 85,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 3,\n        \"quote\": \"2.7 to 72 keV\"\n      },\n      \"min\": 2.7,\n      \"max\": 72\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "pipoxs",
+      "url": "https://www.chess.cornell.edu/users/pipoxs",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 1,
+            "quote": "Si(111) for 4.0 - 30 keV"
+          },
+          "min": 4.0,
+          "max": 30
+        },
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 1,
+            "quote": "Si(311) for 7.0 - 58 keV"
+          },
+          "min": 7.0,
+          "max": 58
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 1.882,
+          "done_reason": "stop",
+          "prompt_eval_count": 695,
+          "eval_count": 173,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 1,\n        \"quote\": \"Si(111) for 4.0 - 30 keV\"\n      },\n      \"min\": 4.0,\n      \"max\": 30\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 1,\n        \"quote\": \"Si(311) for 7.0 - 58 keV\"\n      },\n      \"min\": 7.0,\n      \"max\": 58\n    }\n  ]\n}",
+          "accepted_count": 2,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "qm2",
+      "url": "https://www.chess.cornell.edu/users/qm2",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 4,
+            "quote": "6 keV to 70 keV"
+          },
+          "min": 6,
+          "max": 70
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.47,
+          "done_reason": "stop",
+          "prompt_eval_count": 679,
+          "eval_count": 82,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 4,\n        \"quote\": \"6 keV to 70 keV\"\n      },\n      \"min\": 6,\n      \"max\": 70\n    }\n  ]\n}",
+          "accepted_count": 1,
+          "rejected_count": 0
+        }
+      ]
+    },
+    {
+      "name": "smb",
+      "url": "https://www.chess.cornell.edu/users/smb",
+      "accepted": [
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 4,
+            "quote": "Monochromatic X-rays: 40-80 keV"
+          },
+          "min": 40,
+          "max": 80
+        },
+        {
+          "kind": "range",
+          "unit": "keV",
+          "evidence": {
+            "cell": 4,
+            "quote": "White beam x-rays: 50>200 keV"
+          },
+          "min": 50,
+          "max": 200
+        }
+      ],
+      "rejected": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 1.949,
+          "done_reason": "stop",
+          "prompt_eval_count": 690,
+          "eval_count": 167,
+          "raw_content": "{\n  \"entries\": [\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 4,\n        \"quote\": \"Monochromatic X-rays: 40-80 keV\"\n      },\n      \"min\": 40,\n      \"max\": 80\n    },\n    {\n      \"kind\": \"range\",\n      \"unit\": \"keV\",\n      \"evidence\": {\n        \"cell\": 4,\n        \"quote\": \"White beam x-rays: 50>200 keV\"\n      },\n      \"min\": 50,\n      \"max\": 200\n    }\n  ]\n}",
+          "accepted_count": 2,
+          "rejected_count": 0
+        }
+      ]
+    }
+  ]
+}
