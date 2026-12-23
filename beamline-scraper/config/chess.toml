@@ -1,0 +1,87 @@
+facility = "CHESS"
+allowed_hosts = ["www.chess.cornell.edu", "chess.cornell.edu"]
+seed_urls = [
+    "https://www.chess.cornell.edu/users/beamlines",
+    "https://www.chess.cornell.edu/users/resources/detectors",
+]
+directory_url = "https://www.chess.cornell.edu/users/beamlines"
+detectors_url = "https://www.chess.cornell.edu/users/resources/detectors"
+beamline_link_pattern = "beamline"
+max_pages = 30
+rate_limit_seconds = 2.0
+timeout_seconds = 20.0
+user_agent = "beamline-scraper/0.1"
+classify_fallback = false
+
+[ollama]
+base_url = "http://localhost:11434"
+model = "gemma4:e2b"
+temperature = 0.0
+seed = 42
+num_ctx = 8192
+num_predict = 1500
+timeout_seconds = 120.0
+max_group_chars = 12000
+
+[classify]
+spec_labels = [
+    "photon energy range",
+    "energy range",
+    "spot size",
+    "detector",
+    "detectors",
+    "monochromator",
+    "monochromators",
+    "energy resolution",
+    "resolution",
+    "flux",
+    "sample environment",
+    "sample environments",
+    "temperature range",
+]
+
+[routing.labels]
+energy = ["photon energy range", "energy range"]
+energy_fallback = ["monochromator", "monochromators"]
+beam_size = ["spot size"]
+detectors = ["detector", "detectors"]
+techniques = ["description", "techniques"]
+techniques_contains = ["capabilities"]
+sample_environment = ["sample environment", "sample environments", "temperature range"]
+
+[routing.content_terms]
+detectors = [
+    "detector",
+    "pilatus",
+    "eiger",
+    "dexela",
+    "vortex",
+    "retiga",
+    "mar",
+    "maia",
+    "ge rt",
+    "ge-41",
+    "rt-41",
+    "rt41",
+    "ccd",
+    "cmos",
+    "xspress",
+    "sdd",
+]
+sample_environment = [
+    "sample environment",
+    "cryostat",
+    "furnace",
+    "load frame",
+    "pressure",
+    "magnetic field",
+    "cryostream",
+    "helium",
+    "tesla",
+]
+
+[detector_families]
+PIL = "Pilatus"
+EIG = "Eiger"
+DEX = "Dexela"
+GE = "GE"

@@ -4,6 +4,20 @@ A running record of every experiment, design decision and new idea. Times are US
 
 ---
 
+## E7: CHESS Beamline Scraper — Steps 1–5 (2026-12-23, 1:40–1:50 AM ET, box only)
+
+Started the new `beamline-scraper/` project to extract validated beamline and detector JSON specs from synchrotron facility websites. **First target:** CHESS (`www.chess.cornell.edu`). **Diamond Light Source** is out of scope for v1 because its site refuses scripted requests (HTTP 403) and needs permission first.
+
+### What was built (Steps 1–5, stopped for review)
+- **Step 1 (Fixtures & Gold):** Politely fetched and saved 14 live CHESS HTML fixtures (+ 1 expected 404 dead link `/users/structural-materials-beamline`) in `beamline-scraper/tests/fixtures/chess/`, and hand-labelled all 8 beamline gold files (`eval/gold/*.json`) plus all 28 detector table rows (`eval/gold/detectors.json`) from page text before running any model.
+- **Step 2 (Config, Models, Fetch, HTML):** `config/chess.toml`, frozen Pydantic models, polite HTTPS-only allowlisted fetcher (`robots.txt`, 2s delay, 20s timeout, retries on 429/5xx/timeout, final 403/blocked handling, SHA-256 HTML cache + `--refresh`), and `<main>`-only HTML parser preserving `^13` superscripts and `µ`, `×`, `Å`.
+- **Step 3 (Classify, Links, Crawl):** 14/14 required classification cases (100%), directory link extractor finding all 9 distinct URLs (8 beamlines + 1 404) including `<area>` image-map links, directory table parser (8 rows), and deterministic queue crawl loop.
+- **Step 4 (Detector Table):** Deterministic column-by-header-name parser matching 28/28 gold rows without any model.
+- **Step 5 (Ollama Client, Energy Group, Verifier, Store, CLI, Eval):** Deterministic Ollama `/api/chat` client (`num_ctx=8192`, `think=false`, `temperature=0`, `seed=42`, chunking >12,000 chars, `done_reason=="length"` failure), `energy` group prompt with invented NOVA beamline example, verification checks 1–6 with 2× retry, atomic `runs/<timestamp>/` output writer, CLI exit codes 0/2/3/4, regex baseline, and `eval/score.py`.
+- **Results:** 32/32 tests passing (95% coverage), 0 file/function line-count violations. Regex energy baseline scores 100.0% precision (13/13) and 100.0% recall (13/13) across the 8 CHESS fixtures (FAST: 4 energy entries; FMB: 4 discrete values). Local Ollama is not running on the box, so live Gemma 4 E2B/E4B evaluation is ready to run on Pioneer once reviewed.
+
+---
+
 ## E6: Gemma 4 switch, native tool calling, two serving paths, confidence normalization (2026-12-15, 12:00–12:45 AM ET, box only)
 
 Requested by Atharva on Dec 14 at 11:55 PM ET. Built box-side while he ran read-only Pioneer recon. Nothing ran on Pioneer.

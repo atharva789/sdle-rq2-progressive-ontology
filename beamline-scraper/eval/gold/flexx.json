@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "facility": "CHESS",
+  "beamline": {
+    "name": "XBio / FlexX beamline",
+    "acronym": "XBio / FlexX",
+    "code": "7B2"
+  },
+  "source": {
+    "url": "https://www.chess.cornell.edu/macchess/mx/flexx_beamline",
+    "fetched_at": "2026-12-23T06:40:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 12,
+        "max": 16,
+        "values": [],
+        "unit": "keV",
+        "condition": "0.7% bandwidth",
+        "evidence": {
+          "cell": 3,
+          "quote": "12-16 keV at 0.7% bandwidth"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 16,
+        "horizontal_unit": "µm",
+        "vertical": 25,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": true,
+        "qualifier": null,
+        "condition": "with microfocusing CRL",
+        "evidence": {
+          "cell": 5,
+          "quote": "16 µm (H) × 25 µm (V) with microfocusing CRL"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 100,
+        "horizontal_unit": "µm",
+        "vertical": null,
+        "vertical_unit": null,
+        "shape": "circular",
+        "axes_labelled": true,
+        "qualifier": null,
+        "condition": "with collimator",
+        "evidence": {
+          "cell": 5,
+          "quote": "100 µm circular diameter with collimator"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "techniques": {
+    "status": "extracted",
+    "entries": [
+      {
+        "name": "Standard cryocrystallography",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "Standard cryocrystallography"
+        },
+        "flags": []
+      },
+      {
+        "name": "Serial crystallography at room temperature",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "Serial crystallography at room temperature"
+        },
+        "flags": []
+      },
+      {
+        "name": "Diffuse scattering",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "Diffuse scattering"
+        },
+        "flags": []
+      },
+      {
+        "name": "High-flux MX",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "High-flux MX"
+        },
+        "flags": []
+      },
+      {
+        "name": "High-pressure MX",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "High-pressure MX (cryocooling; diamond anvil cell (MX-DAC))"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "sample_environment": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "pressure",
+        "min": null,
+        "max": null,
+        "unit": null,
+        "description": "diamond anvil cell (MX-DAC) with cryocooling",
+        "evidence": {
+          "cell": 0,
+          "quote": "High-pressure MX (cryocooling; diamond anvil cell (MX-DAC))"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "directory_row": {
+    "energy_text": "9-16 keV",
+    "partner": "CHEXS\nMacCHESS"
+  },
+  "conflicts": [
+    {
+      "field": "energy",
+      "page": "12-16 keV",
+      "directory": "9-16 keV"
+    }
+  ],
+  "rejected": [],
+  "raw_cells": []
+}

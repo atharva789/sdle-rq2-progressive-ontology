@@ -1,0 +1,6 @@
+.venv/
+.pytest_cache/
+.coverage
+runs/
+__pycache__/
+*.pyc

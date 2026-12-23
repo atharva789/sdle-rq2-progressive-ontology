@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "facility": "CHESS",
+  "beamline": {
+    "name": "Functional Materials Beamline",
+    "acronym": "FMB",
+    "code": "3B"
+  },
+  "source": {
+    "url": "https://www.chess.cornell.edu/users/functional-materials-beamline",
+    "fetched_at": "2026-12-23T06:40:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "discrete",
+        "min": null,
+        "max": null,
+        "values": [
+          9.7,
+          15.9,
+          18.6,
+          22.5
+        ],
+        "unit": "keV",
+        "condition": "Discrete energy side-bounce monochromatic beam",
+        "evidence": {
+          "cell": 3,
+          "quote": "9.7, 15.9, 18.6 and 22.5 keV"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 15,
+        "horizontal_unit": "µm",
+        "vertical": 0.8,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": true,
+        "qualifier": null,
+        "condition": "Focusing with CRLs (9.7 keV)",
+        "evidence": {
+          "cell": 5,
+          "quote": "Focusing with CRLs to 0.8 µm vertical and 15 µm horizontal (9.7 keV)"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 0.1,
+        "horizontal_unit": "mm",
+        "vertical": 0.1,
+        "vertical_unit": "mm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": "minimum",
+        "condition": "Bulk SAXS/WAXS",
+        "evidence": {
+          "cell": 5,
+          "quote": "Bulk SAXS/WAXS: down to 0.1 x 0.1 mm2"
+        },
+        "flags": []
+      },
+      {
+        "horizontal": 2,
+        "horizontal_unit": "mm",
+        "vertical": 2,
+        "vertical_unit": "mm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": "maximum",
+        "condition": "Full field imaging",
+        "evidence": {
+          "cell": 5,
+          "quote": "Full field imaging up to 2x2mm2"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "techniques": {
+    "status": "extracted",
+    "entries": [
+      {
+        "name": "SAXS/WAXS microscopy",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "simultaneous SAXS/WAXS microsopy"
+        },
+        "flags": []
+      },
+      {
+        "name": "GISAXS/GIWAXS",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "GISAXS/GIWAXS"
+        },
+        "flags": []
+      },
+      {
+        "name": "Phase contrast imaging",
+        "availability": "available",
+        "evidence": {
+          "cell": 0,
+          "quote": "phase contrast imaging"
+        },
+        "flags": []
+      },
+      {
+        "name": "X-ray tomography",
+        "availability": "in_development",
+        "evidence": {
+          "cell": 0,
+          "quote": "Techniques in ongoing development for routine use are X-ray tomography in absorption and phase-contrast modes"
+        },
+        "flags": []
+      },
+      {
+        "name": "X-ray Fluorescence microscopy and tomography",
+        "availability": "in_development",
+        "evidence": {
+          "cell": 0,
+          "quote": "X-ray Fluorescence microscopy and tomography"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "sample_environment": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "custom",
+        "min": null,
+        "max": null,
+        "unit": null,
+        "description": "Custom in-situ processing sample environments and beamline-compatible 3D printing",
+        "evidence": {
+          "cell": 2,
+          "quote": "Ability to accommodate custom in-situ processing sample environments"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "directory_row": {
+    "energy_text": "9-29 keV",
+    "partner": "MSN-C"
+  },
+  "conflicts": [
+    {
+      "field": "energy",
+      "page": "9.7-22.5 keV",
+      "directory": "9-29 keV"
+    }
+  ],
+  "rejected": [],
+  "raw_cells": []
+}

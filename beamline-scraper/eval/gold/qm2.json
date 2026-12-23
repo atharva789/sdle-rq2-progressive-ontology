@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "facility": "CHESS",
+  "beamline": {
+    "name": "QM2 Beamline",
+    "acronym": "QM^2",
+    "code": "4B"
+  },
+  "source": {
+    "url": "https://www.chess.cornell.edu/users/qm2-beamline",
+    "fetched_at": "2026-12-23T06:40:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 6,
+        "max": 70,
+        "values": [],
+        "unit": "keV",
+        "condition": "Fully tunable diamond <111> DCM",
+        "evidence": {
+          "cell": 4,
+          "quote": "6 keV to 70 keV"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 200,
+        "horizontal_unit": "µm",
+        "vertical": 500,
+        "vertical_unit": "µm",
+        "shape": "rectangular",
+        "axes_labelled": false,
+        "qualifier": null,
+        "condition": null,
+        "evidence": {
+          "cell": 7,
+          "quote": "200 microns x 500 microns"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "not_stated",
+    "entries": []
+  },
+  "techniques": {
+    "status": "extracted",
+    "entries": [
+      {
+        "name": "Resonant Elastic X-ray Scattering (REXS)",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "Resonant Elastic X-ray Scattering (REXS)"
+        },
+        "flags": []
+      },
+      {
+        "name": "High Dynamic Range Reciprocal Space Mapping (HDRM)",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "High Dynamic Range Reciprocal Space Mapping (HDRM)"
+        },
+        "flags": []
+      },
+      {
+        "name": "Low-Temperature Crystallography",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "Low-Temperature Crystallography"
+        },
+        "flags": []
+      },
+      {
+        "name": "Diffuse Scattering and 3D-PDF",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "Diffuse Scattering and 3D-PDF"
+        },
+        "flags": []
+      },
+      {
+        "name": "Non-Resonant Magnetic Scattering",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "Non-Resonant Magnetic Scattering"
+        },
+        "flags": []
+      },
+      {
+        "name": "Coherent Bragg Rod Analysis (CoBRA)",
+        "availability": "available",
+        "evidence": {
+          "cell": 3,
+          "quote": "Coherent Bragg Rod Analysis (CoBRA)"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "sample_environment": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "temperature",
+        "min": 3.5,
+        "max": 500,
+        "unit": "K",
+        "description": "Temperature Range",
+        "evidence": {
+          "cell": 5,
+          "quote": "3.5K - 500K"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "directory_row": {
+    "energy_text": "6-52 keV",
+    "partner": "CHEXS"
+  },
+  "conflicts": [
+    {
+      "field": "energy",
+      "page": "6-70 keV",
+      "directory": "6-52 keV"
+    }
+  ],
+  "rejected": [],
+  "raw_cells": []
+}

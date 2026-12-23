@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "facility": "CHESS",
+  "beamline": {
+    "name": "FAST Beamline (ID3A)",
+    "acronym": "FAST",
+    "code": "3A"
+  },
+  "source": {
+    "url": "https://www.chess.cornell.edu/users/fast-beamline",
+    "fetched_at": "2026-12-23T06:40:00Z",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "energy": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "range",
+        "min": 18,
+        "max": 52,
+        "values": [],
+        "unit": "keV",
+        "condition": "Double-crystal monochromator, Si(111)",
+        "evidence": {
+          "cell": 3,
+          "quote": "18 - 52 keV for Si(111)"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 50,
+        "max": 80,
+        "values": [],
+        "unit": "keV",
+        "condition": "Double-crystal monochromator, Si(220)",
+        "evidence": {
+          "cell": 3,
+          "quote": "50 - 80 keV for Si(220)"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 17,
+        "max": 40,
+        "values": [],
+        "unit": "keV",
+        "condition": "Multilayer monochromator, 30 Å stripe",
+        "evidence": {
+          "cell": 3,
+          "quote": "17-40 keV for 30 Å stripe"
+        },
+        "flags": []
+      },
+      {
+        "kind": "range",
+        "min": 40,
+        "max": 88,
+        "values": [],
+        "unit": "keV",
+        "condition": "Multilayer monochromator, 15 Å stripe",
+        "evidence": {
+          "cell": 3,
+          "quote": "40 - 88 keV for 15 Å stripe"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "beam_size": {
+    "status": "extracted",
+    "entries": [
+      {
+        "horizontal": 2.25,
+        "horizontal_unit": "mm",
+        "vertical": 1,
+        "vertical_unit": "mm",
+        "shape": "rectangular",
+        "axes_labelled": true,
+        "qualifier": "maximum",
+        "condition": null,
+        "evidence": {
+          "cell": 5,
+          "quote": "maximum 2.25 mm (h) x 1 mm (v)"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "detectors": {
+    "status": "extracted",
+    "entries": [
+      {
+        "mention": "Dual-panel Dexela 2923",
+        "role": null,
+        "link": "ambiguous",
+        "candidate_ids": [
+          "DEX1",
+          "DEX2"
+        ],
+        "evidence": {
+          "cell": 2,
+          "quote": "Dual-panel Dexela 2923"
+        },
+        "flags": []
+      },
+      {
+        "mention": "GE RT-41",
+        "role": null,
+        "link": "exact",
+        "candidate_ids": [
+          "GE2"
+        ],
+        "evidence": {
+          "cell": 2,
+          "quote": "GE RT-41"
+        },
+        "flags": []
+      },
+      {
+        "mention": "CdTe Eiger 500k",
+        "role": null,
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 2,
+          "quote": "CdTe Eiger 500k"
+        },
+        "flags": []
+      },
+      {
+        "mention": "Retiga 4000DC",
+        "role": "scintillator-coupled",
+        "link": "exact",
+        "candidate_ids": [
+          "QIMAGE1"
+        ],
+        "evidence": {
+          "cell": 2,
+          "quote": "scintillator-coupled Retiga 4000DC"
+        },
+        "flags": []
+      },
+      {
+        "mention": "Manta G-1236",
+        "role": "scintillator-coupled",
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 2,
+          "quote": "scintillator-coupled Manta G-1236"
+        },
+        "flags": []
+      },
+      {
+        "mention": "PointGrey Grasshopper",
+        "role": "optical DIC",
+        "link": "unmatched",
+        "candidate_ids": [],
+        "evidence": {
+          "cell": 2,
+          "quote": "PointGrey Grasshopper for optical DIC"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "techniques": {
+    "status": "extracted",
+    "entries": [
+      {
+        "name": "Near field high-energy diffraction microscopy",
+        "availability": "available",
+        "evidence": {
+          "cell": 2,
+          "quote": "Near field high-energy diffraction microscopy"
+        },
+        "flags": []
+      },
+      {
+        "name": "Far-field high-energy diffraction microscopy",
+        "availability": "available",
+        "evidence": {
+          "cell": 2,
+          "quote": "Far-field high-energy diffraction microscopy"
+        },
+        "flags": []
+      },
+      {
+        "name": "μ-computed tomography",
+        "availability": "available",
+        "evidence": {
+          "cell": 2,
+          "quote": "μ-computed tomography"
+        },
+        "flags": []
+      },
+      {
+        "name": "Area detector-based powder diffraction",
+        "availability": "available",
+        "evidence": {
+          "cell": 2,
+          "quote": "Area detector-based powder diffraction"
+        },
+        "flags": []
+      },
+      {
+        "name": "High-speed diffraction (kHz-MHz)",
+        "availability": "in_development",
+        "evidence": {
+          "cell": 2,
+          "quote": "High-speed diffraction (kHz-MHz)*"
+        },
+        "flags": []
+      },
+      {
+        "name": "Acoustic emission",
+        "availability": "in_development",
+        "evidence": {
+          "cell": 2,
+          "quote": "Acoustic emission*"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "sample_environment": {
+    "status": "extracted",
+    "entries": [
+      {
+        "kind": "mechanical",
+        "min": null,
+        "max": 2,
+        "unit": "kN",
+        "description": "RAMS2 uniaxial tensile/compressive/cyclic loading with optional furnace up to 800C",
+        "evidence": {
+          "cell": 2,
+          "quote": "RAMS2 : uniaxial tensile, compressive, and cyclic loading up to 1 kN (compression)/2 kN (tension), with optional furnace add-on for thermomechanical tests up to 800C"
+        },
+        "flags": []
+      },
+      {
+        "kind": "mechanical",
+        "min": null,
+        "max": 5,
+        "unit": "kN",
+        "description": "CCLF uniaxial tensile/compressive/cyclic loading",
+        "evidence": {
+          "cell": 2,
+          "quote": "CCLF: uniaxial tensile, compressive, and cyclic loading up to 5 kN"
+        },
+        "flags": []
+      },
+      {
+        "kind": "mechanical",
+        "min": null,
+        "max": 2.5,
+        "unit": "kN",
+        "description": "Bose electromagnetic load frame high-cycle fatigue",
+        "evidence": {
+          "cell": 2,
+          "quote": "Bose electromagnetic load frame: high-cycle fatigue loading up to 100 Hz and 2.5 kN"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "directory_row": {
+    "energy_text": "20-70 keV",
+    "partner": "CHEXS"
+  },
+  "conflicts": [
+    {
+      "field": "energy",
+      "page": "17-88 keV",
+      "directory": "20-70 keV"
+    }
+  ],
+  "rejected": [],
+  "raw_cells": []
+}

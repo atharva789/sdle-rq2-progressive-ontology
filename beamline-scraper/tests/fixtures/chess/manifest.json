@@ -1,0 +1,122 @@
+[
+  {
+    "name": "directory.html",
+    "url": "https://www.chess.cornell.edu/users/beamlines",
+    "final_url": "https://www.chess.cornell.edu/users/beamlines",
+    "status": 200,
+    "bytes": 42812,
+    "expected": "DIRECTORY"
+  },
+  {
+    "name": "detectors.html",
+    "url": "https://www.chess.cornell.edu/users/resources/detectors",
+    "final_url": "https://www.chess.cornell.edu/users/resources/detectors",
+    "status": 200,
+    "bytes": 38762,
+    "expected": "DETECTORS"
+  },
+  {
+    "name": "biosaxs.html",
+    "url": "https://www.chess.cornell.edu/users/biosaxs-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/biosaxs-beamline",
+    "status": 200,
+    "bytes": 28169,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "flexx.html",
+    "url": "https://www.chess.cornell.edu/macchess/mx/flexx_beamline",
+    "final_url": "https://www.chess.cornell.edu/macchess/mx/flexx_beamline",
+    "status": 200,
+    "bytes": 29514,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "pipoxs.html",
+    "url": "https://www.chess.cornell.edu/users/pipoxs-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/pipoxs-beamline",
+    "status": 200,
+    "bytes": 36953,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "fast.html",
+    "url": "https://www.chess.cornell.edu/users/fast-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/fast-beamline",
+    "status": 200,
+    "bytes": 59458,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "qm2.html",
+    "url": "https://www.chess.cornell.edu/users/qm2-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/qm2-beamline",
+    "status": 200,
+    "bytes": 28215,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "hmf.html",
+    "url": "https://www.chess.cornell.edu/hmf-beamline-id5",
+    "final_url": "https://www.chess.cornell.edu/hmf-beamline-id5",
+    "status": 200,
+    "bytes": 31804,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "smb.html",
+    "url": "https://www.chess.cornell.edu/structural-materials-beamline",
+    "final_url": "https://www.chess.cornell.edu/structural-materials-beamline",
+    "status": 200,
+    "bytes": 26772,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "fmb.html",
+    "url": "https://www.chess.cornell.edu/users/functional-materials-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/functional-materials-beamline",
+    "status": 200,
+    "bytes": 27885,
+    "expected": "BEAMLINE"
+  },
+  {
+    "name": "smb_users.html",
+    "url": "https://www.chess.cornell.edu/users/structural-materials-beamline",
+    "final_url": "https://www.chess.cornell.edu/users/structural-materials-beamline",
+    "status": 404,
+    "bytes": 31602,
+    "expected": "404"
+  },
+  {
+    "name": "other_home.html",
+    "url": "https://www.chess.cornell.edu/",
+    "final_url": "https://www.chess.cornell.edu/",
+    "status": 200,
+    "bytes": 34978,
+    "expected": "OTHER"
+  },
+  {
+    "name": "other_resources.html",
+    "url": "https://www.chess.cornell.edu/users/resources",
+    "final_url": "https://www.chess.cornell.edu/users/resources",
+    "status": 200,
+    "bytes": 27851,
+    "expected": "OTHER"
+  },
+  {
+    "name": "other_pubs_2025.html",
+    "url": "https://www.chess.cornell.edu/about/publications/2025",
+    "final_url": "https://www.chess.cornell.edu/about/publications/2025",
+    "status": 200,
+    "bytes": 71102,
+    "expected": "OTHER"
+  },
+  {
+    "name": "other_hmf_landing.html",
+    "url": "https://www.chess.cornell.edu/high-magnetic-field-x-ray-beamline",
+    "final_url": "https://www.chess.cornell.edu/high-magnetic-field-x-ray-beamline",
+    "status": 200,
+    "bytes": 48519,
+    "expected": "OTHER"
+  }
+]
